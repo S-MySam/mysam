@@ -6,7 +6,7 @@
 <title>MySam Particuliers — Outils carrière gratuits</title>
 <link rel="canonical" href="https://my-sam.pro/particuliers.html">
 <meta property="og:title" content="MySam Particuliers — Outils carrière gratuits">
-<meta name="description" content="Scorer votre CV, le créer avec l'IA, vous entraîner à l'entretien, faire le point sur votre parcours. Gratuit, avec un humain en option.">
+<meta name="description" content="Scorer votre CV, le créer avec l'IA et vous entraîner à l'entretien gratuitement. Un expert MySam vous accompagne en option payante.">
 <meta name="theme-color" content="#faf9ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,6 +297,11 @@ img{max-width:100%;display:block}
 
 /* ---------- Compte ---------- */
 .perks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bl-steps{list-style:none;counter-reset:bl;margin:20px 0 0;padding:0;display:grid;gap:18px}
+.bl-steps li{counter-increment:bl;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px}
+.bl-steps li::before{content:counter(bl);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--ll);color:var(--mp);font-weight:700;display:grid;place-items:center}
+.bl-steps b{color:var(--td)}
+.bl-steps span{color:var(--tm);font-size:16px}
 .perks li{display:flex;gap:12px;align-items:flex-start}
 .perks svg{width:20px;height:20px;flex:none;color:var(--mp);margin-top:3px}
 dialog.sheet{width:min(560px,calc(100% - 32px));border:0;border-radius:20px;padding:0;color:var(--td);box-shadow:var(--shadow)}
@@ -419,7 +424,7 @@ dialog.sheet::backdrop{background:rgba(26,16,48,.55)}
       <ul>
         <li><a href="mailto:mysam.officiel@gmail.com">mysam.officiel@gmail.com</a></li>
         <li><a href="tel:+33669255304">06 69 25 53 04</a></li>
-        <li><span>Du lundi au vendredi, 9 h – 18 h</span></li>
+        <li><span>Du lundi au samedi, 9 h – 18 h</span></li>
       </ul>
     </div>
     <div>
@@ -475,6 +480,7 @@ dialog.sheet::backdrop{background:rgba(26,16,48,.55)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/avis.js"></script>
 <script>
 (function(){
 "use strict";
@@ -506,10 +512,10 @@ var I = {
 
 /* ---------- Les 4 chemins de l'accueil ---------- */
 var ROUTES = [
-  { id:"score", label:"Scorer mon CV", hint:"Une note sur 100 et les 3 corrections qui comptent", tag:"free" },
-  { id:"cv", label:"Créer mon CV avec l’IA", hint:"Import ou formulaire, 5 couleurs, export PDF", tag:"free" },
-  { id:"entretien", label:"M’entraîner à l’entretien", hint:"Clark, l’IA de MySam, joue le recruteur", tag:"acc" },
-  { id:"bilan", label:"Faire le point sur mon parcours", hint:"Auto-bilan de compétences et plan d’action", tag:"free" }
+  { id:"score", label:"Scorer mon CV", hint:"Obtenez une note sur 100 et les 3 corrections à faire.", tag:"free" },
+  { id:"cv", label:"Créer mon CV avec l’IA", hint:"L’IA rédige votre CV et vous le téléchargez en PDF.", tag:"free" },
+  { id:"entretien", label:"M’entraîner à l’entretien", hint:"Clark joue le recruteur et vous dit quoi améliorer.", tag:"acc" },
+  { id:"bilan", label:"Faire le point sur mon parcours", hint:"Un expert MySam fait le bilan de votre parcours avec vous.", tag:"paid" }
 ];
 
 var PAGES = {
@@ -528,10 +534,9 @@ var PAGES = {
     spec:["Gratuit avec votre compte","Questions adaptées au poste","Bilan noté sur 10"],
     human:{ objet:"Entretien blanc", text:"Pour un vrai entretien blanc, un conseiller MySam joue le recruteur, en face à face ou en visio." },
     next:["ecrire","score"] },
-  bilan:{ title:"Faire le point sur mon parcours", tag:"free",
-    lead:"Un auto-bilan de compétences en 3 étapes : vos atouts, ce qui vous motive, puis un plan d’action concret.",
-    spec:["Gratuit","3 étapes","Plan d’action par l’IA avec votre compte"],
-    human:{ objet:"Bilan accompagné", text:"Faites ce bilan avec un coach MySam : des entretiens structurés pour aller au fond de vos motivations et de vos blocages." },
+  bilan:{ title:"Faire le point sur mon parcours", tag:"paid",
+    lead:"Un expert MySam fait le point avec vous sur vos compétences et vos motivations puis construit avec vous un plan d’action.",
+    spec:["Avec un expert MySam","Présentiel ou à distance","Sur rendez-vous"],
     next:["score","entretien"] },
   ecrire:{ title:"Écrire ma lettre ou mon profil LinkedIn", tag:"acc", label:"Lettre et LinkedIn",
     lead:"Clark rédige une première version à partir de votre parcours. Vous la relisez, vous l’ajustez, vous la copiez.",
@@ -543,7 +548,7 @@ var PAGES = {
     spec:["Sur rendez-vous","Présentiel ou à distance","Résiliation à tout moment"] },
   compte:{ title:"Mon compte", tag:"acc",
     lead:"Un compte gratuit qui débloque tous les outils IA de MySam. Un prénom et un e-mail suffisent.",
-    spec:["Gratuit","Scoring, CV par l’IA, entretien, lettre, bilan","Effaçable à tout moment"] }
+    spec:["Gratuit","Scoring, CV par l’IA, entretien, lettre","Effaçable à tout moment"] }
 };
 
 var SEARCH = [
@@ -552,7 +557,7 @@ var SEARCH = [
   { label:"M’entraîner à l’entretien", meta:"Avec compte", route:"entretien", keys:"entretien simulation recruteur oral questions entrainer preparer embauche clark" },
   { label:"Lettre de motivation", meta:"Avec compte", route:"ecrire", keys:"lettre motivation candidature ecrire rediger" },
   { label:"Profil LinkedIn", meta:"Avec compte", route:"ecrire", keys:"linkedin profil titre resume reseau" },
-  { label:"Faire le point sur mon parcours", meta:"Gratuit", route:"bilan", keys:"bilan competences orientation reconversion metier projet motivations valeurs soft skills" },
+  { label:"Faire le point sur mon parcours", meta:"Payant", route:"bilan", keys:"bilan competences orientation reconversion metier projet motivations valeurs soft skills" },
   { label:"Être accompagné par un humain", meta:"Payant", route:"humain", keys:"humain coach conseiller rendez vous rdv accompagnement tarif prix payant essentiel pro aide" },
   { label:"Mon compte", meta:"Gratuit", route:"compte", keys:"compte connexion connecter se connecter inscription inscrire membre espace" },
   { label:"Programme Zodiac", meta:"MySam", href:"zodiac.html", keys:"zodiac eloigne emploi insertion reinsertion mission locale france travail ccas cap emploi siae" },
@@ -727,6 +732,7 @@ function nextRow(id){
   if (!r){ var p = PAGES[id]; r = { id:id, label:p.label || p.title, hint:p.spec[1], tag:p.tag }; }
   return routeRow(r, false, true);
 }
+function avisInvite(el, action){ if (el && window.MySamAvis) MySamAvis.invite(el, action); }
 function mentionHTML(h){
   return '<aside class="mention" aria-label="Accompagnement humain"><p><strong>Besoin d’un humain&nbsp;?</strong> '+esc(h.text)+' '+tagHTML("paid")+'</p>'+
     '<a class="btn btn--ghost" href="#humain" data-route="humain" data-objet="'+esc(h.objet)+'">Prendre rendez-vous</a></aside>';
@@ -735,7 +741,7 @@ function mentionHTML(h){
 function viewHome(named){
   return '<section class="hero wrap" aria-labelledby="q">'+
     '<h1 class="display" id="q">Par où voulez‑vous commencer&nbsp;?'+I.spark+'</h1>'+
-    '<p class="lead">Tous les outils sont gratuits. Pour un avis humain, factuel et plus poussé, passez à l’accompagnement avec un conseiller (option payante).</p>'+
+    '<p class="lead">Tous les outils en ligne sont gratuits. L’option payante vous donne en plus l’avis humain et factuel d’un expert MySam.</p>'+
     '<ul class="routes" role="list">'+ROUTES.map(function(r){ return routeRow(r, named === r.id); }).join("")+'</ul>'+
     '<div class="shortcut" role="search">'+
       '<label class="field-label" for="q-search">Vous savez déjà ce que vous cherchez&nbsp;?</label>'+
@@ -909,6 +915,7 @@ function renderScore(box, r, old){
   var raw = $("#sc-raw", box), s = store.get("score", null); if (raw && s) raw.textContent = s.texte;
   if (!old && !reduce.matches) box.firstChild.classList.add("enter");
   if (!old) box.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" });
+  if (!old && !bad) avisInvite(box.firstChild, "Score de CV");
 }
 
 /* =========================================================
@@ -1136,7 +1143,7 @@ function showCV(root, cv, fresh){
   var np = $("#cv-nophoto", root); if (np) np.addEventListener("click", function(){ cv.photo = ""; store.set("cv", cv); showCV(root, cv); });
   $("#cv-new", root).addEventListener("click", function(){ startCV(root, ""); root.scrollIntoView({ block:"start" }); });
   $("#cv-pdf", root).addEventListener("click", function(){ cvPDF($("#cv-pdf", root), cv, $("#cv-pst", root)); });
-  if (fresh){ if (!reduce.matches) root.firstChild.classList.add("enter"); toast("Votre CV est prêt."); root.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" }); }
+  if (fresh){ if (!reduce.matches) root.firstChild.classList.add("enter"); toast("Votre CV est prêt."); root.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" }); avisInvite(root, "CV créé avec MySam"); }
 }
 
 /* PDF : une seule page A4, image fidèle + couche de texte invisible lisible par les logiciels de recrutement */
@@ -1234,6 +1241,7 @@ function mountEntretien(root){
     $(".rp", end).textContent = txt;
     $("#iv-again", end).addEventListener("click", reset);
     store.set("entretien", { quand:new Date().toISOString(), poste:$("#iv-job", root).value.trim() });
+    avisInvite(end, "Entraînement à l’entretien");
     end.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" });
   }
   function reset(){ msgs = []; asked = 0; box.innerHTML = ""; $("#iv-end", root).hidden = true; $("#iv-form", root).hidden = false; $("#iv-chat", root).hidden = true; $("#iv-setup", root).hidden = false; setStatus($("#iv-st2", root), ""); }
@@ -1298,6 +1306,7 @@ function mountEcrire(root){
         var out = $("#wr-out", root), ta = $("#wr-text", root); out.hidden = false; ta.value = "";
         var txt = await aiChat(sys, [{ role:"user", content:ask }], { maxTokens:1200, onText:function(t){ ta.value = t; } });
         ta.value = String(txt).trim(); setStatus(st, "");
+        avisInvite(out, kind === "lettre" ? "Lettre de motivation" : "Profil LinkedIn");
         out.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" });
       } catch(e){ setStatus(st, aiError(e), "error"); }
       finally { busy(btn, false); }
@@ -1313,84 +1322,19 @@ function mountEcrire(root){
 }
 
 /* =========================================================
-   OUTIL 5 — Auto-bilan de compétences
+   OUTIL 5 — Bilan avec un expert (payant)
    ========================================================= */
 var SOFT = ["Communication","Organisation","Esprit d’équipe","Adaptabilité","Créativité","Rigueur","Leadership","Écoute","Gestion du stress","Autonomie","Curiosité","Persévérance","Sens du service","Esprit critique"];
 var VALS = ["Utilité sociale","Autonomie","Sécurité de l’emploi","Créativité","Reconnaissance","Équilibre vie pro et perso","Apprendre en continu","Travail collectif","Rémunération","Impact environnemental","Liberté d’organisation","Stabilité"];
 function mountBilan(root){
-  var b = store.get("bilan", { step:1, tech:"", soft:[], vals:[], situation:"", q1:"", q2:"", q3:"", res:null });
-  function save(){ store.set("bilan", b); }
-  function chips(list, sel, max, name){
-    return '<div class="chips" role="group" aria-label="'+name+'">'+list.map(function(v){ var on = sel.indexOf(v) > -1; return '<button type="button" class="chip" aria-pressed="'+on+'"'+(!on && sel.length >= max ? " disabled" : "")+' data-v="'+esc(v)+'">'+esc(v)+'</button>'; }).join("")+'</div>';
-  }
-  function paint(){
-    var html = '<section class="tool" aria-labelledby="bl-t"><ol class="steps" aria-hidden="true">'+[1,2,3].map(function(i){ return "<li"+(i <= b.step ? " data-on" : "")+"></li>"; }).join("")+'</ol>';
-    if (b.step === 1){
-      html += '<p class="steplabel">Étape 1 sur 3</p><h2 class="h2" id="bl-t">Autoévaluation</h2><p class="muted" style="margin:8px 0 24px">Vos compétences techniques, vos qualités, et ce qui compte pour vous.</p><div class="stack">'+
-        '<label class="f"><span>Vos compétences techniques</span><textarea class="textarea" id="bl-tech" rows="4" placeholder="Logiciels, langues, savoir-faire métier, permis…">'+esc(b.tech)+'</textarea></label>'+
-        '<div><p class="f" style="margin:0"><span>Vos 5 qualités principales <em>('+b.soft.length+' sur 5)</em></span></p>'+chips(SOFT, b.soft, 5, "Qualités")+'</div>'+
-        '<div><p class="f" style="margin:0"><span>Vos 3 valeurs essentielles au travail <em>('+b.vals.length+' sur 3)</em></span></p>'+chips(VALS, b.vals, 3, "Valeurs")+'</div>'+
-        '</div><div class="actions"><button class="btn btn--primary" type="button" data-go="2">Étape suivante'+I.arrow+'</button></div>';
-    } else if (b.step === 2){
-      html += '<p class="steplabel">Étape 2 sur 3</p><h2 class="h2" id="bl-t">Motivations et blocages</h2><p class="muted" style="margin:8px 0 24px">Répondez sans chercher la bonne réponse : il n’y en a pas.</p><div class="stack">'+
-        '<label class="f"><span>Votre situation aujourd’hui</span><select class="select" id="bl-sit">'+["","En poste","En recherche d’emploi","Étudiant·e ou en alternance","En reconversion","Autre"].map(function(o){ return '<option value="'+esc(o)+'"'+(o===b.situation?" selected":"")+'>'+(o||"Choisir…")+'</option>'; }).join("")+'</select></label>'+
-        '<label class="f"><span>Dans quelles situations vous sentez-vous le plus utile ou motivé·e&nbsp;?</span><textarea class="textarea" id="bl-q1" rows="3">'+esc(b.q1)+'</textarea></label>'+
-        '<label class="f"><span>Qu’est-ce qui vous freine aujourd’hui&nbsp;?</span><textarea class="textarea" id="bl-q2" rows="3">'+esc(b.q2)+'</textarea></label>'+
-        '<label class="f"><span>À quoi ressemblerait votre semaine de travail idéale dans 2 ans&nbsp;?</span><textarea class="textarea" id="bl-q3" rows="3">'+esc(b.q3)+'</textarea></label>'+
-        '</div><div class="actions"><button class="btn btn--primary" type="button" data-go="3">Étape suivante'+I.arrow+'</button><button class="btn btn--ghost" type="button" data-go="1">Retour</button></div>';
-    } else {
-      html += '<p class="steplabel">Étape 3 sur 3</p><h2 class="h2" id="bl-t">Votre plan d’action</h2>';
-      if (!b.res){
-        html += '<p class="muted" style="margin:8px 0 0;max-width:52ch">Clark relit vos réponses et vous propose vos atouts clés, vos axes de progression, des pistes de métiers et des étapes avec des délais réalistes.</p>'+
-          '<div class="actions"><button class="btn btn--primary" type="button" id="bl-gen">Générer mon plan d’action'+I.arrow+'</button><button class="btn btn--ghost" type="button" data-go="2">Retour</button></div><p class="status" id="bl-st" aria-live="polite"></p>';
-      } else {
-        var r = b.res;
-        html += '<div class="out" style="margin-top:24px">'+
-          '<div><h3>Vos atouts clés</h3><ul>'+r.atouts.map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("")+'</ul></div>'+
-          '<div><h3>Vos axes de progression</h3><ul>'+r.axes.map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("")+'</ul></div>'+
-          '<div><h3>Des pistes à explorer</h3><ul>'+r.pistes.map(function(x){ return '<li class="piste"><b>'+esc(x.metier)+'</b>'+esc(x.pourquoi)+'</li>'; }).join("")+'</ul></div>'+
-          '<div><h3>Votre plan</h3><ol class="plan">'+r.plan.map(function(x){ return "<li><b>"+esc(x.etape)+"</b><span>"+esc(x.delai)+"</span></li>"; }).join("")+'</ol></div>'+
-        '</div>'+(r.conseil ? '<p style="margin:32px 0 0;max-width:60ch"><strong>À faire cette semaine :</strong> '+esc(r.conseil)+'</p>' : '')+
-        '<div class="actions"><a class="btn btn--primary" href="#humain" data-route="humain" data-objet="Bilan accompagné">Approfondir avec un coach'+I.arrow+'</a><button class="btn btn--ghost" type="button" id="bl-reset">Refaire mon bilan</button></div>';
-      }
-    }
-    html += '<p class="small muted" style="margin:32px 0 0;max-width:64ch">Cet auto-bilan est un outil de réflexion personnel. Il ne remplace pas un bilan de compétences encadré par le Code du travail, finançable par le CPF.</p></section>';
-    root.innerHTML = html; wire();
-  }
-  function grab(){
-    var g = function(id){ var e = $("#"+id, root); return e ? e.value : null; };
-    if (g("bl-tech") !== null) b.tech = g("bl-tech");
-    if (g("bl-sit") !== null){ b.situation = g("bl-sit"); b.q1 = g("bl-q1"); b.q2 = g("bl-q2"); b.q3 = g("bl-q3"); }
-    save();
-  }
-  function wire(){
-    $$(".chip", root).forEach(function(c){ c.addEventListener("click", function(){
-      var v = c.getAttribute("data-v"), grp = c.closest(".chips").getAttribute("aria-label"), list = grp === "Qualités" ? b.soft : b.vals;
-      var i = list.indexOf(v); if (i > -1) list.splice(i,1); else list.push(v);
-      grab(); paint(); var again = $$(".chip", root).filter(function(x){ return x.getAttribute("data-v") === v && x.closest(".chips").getAttribute("aria-label") === grp; })[0]; if (again) again.focus({ preventScroll:true });
-    }); });
-    $$("[data-go]", root).forEach(function(x){ x.addEventListener("click", function(){ grab(); b.step = +x.getAttribute("data-go"); save(); paint(); root.scrollIntoView({ block:"start", behavior: reduce.matches ? "auto" : "smooth" }); }); });
-    ["bl-tech","bl-q1","bl-q2","bl-q3","bl-sit"].forEach(function(id){ var e = $("#"+id, root); if (e) e.addEventListener("change", grab); });
-    var reset = $("#bl-reset", root); if (reset) reset.addEventListener("click", function(){ b = { step:1, tech:"", soft:[], vals:[], situation:"", q1:"", q2:"", q3:"", res:null }; save(); paint(); });
-    var gen = $("#bl-gen", root); if (gen) gen.addEventListener("click", function(){
-      var st = $("#bl-st", root);
-      if (!b.tech.trim() && !b.soft.length){ setStatus(st, "Complétez au moins l’étape 1 pour obtenir un plan utile.", "error"); return; }
-      requireAccount(async function(){
-        busy(gen, true); setStatus(st, "Clark prépare votre plan… comptez 15 à 30 secondes.");
-        try {
-          var d = await aiJSON("Tu es Clark, conseiller en évolution professionnelle chez MySam. Tu t’appuies uniquement sur les réponses de la personne, en français, en vouvoyant, avec des formulations simples et concrètes. Tu ne poses aucun diagnostic psychologique.",
-            "Réponses de l’auto-bilan :\nSituation : " + (b.situation||"non précisée") + "\nCompétences techniques : " + (b.tech||"non précisées") + "\nQualités choisies : " + b.soft.join(", ") + "\nValeurs choisies : " + b.vals.join(", ") + "\nCe qui motive : " + (b.q1||"-") + "\nCe qui freine : " + (b.q2||"-") + "\nSemaine idéale dans 2 ans : " + (b.q3||"-") +
-            '\n\nFormat JSON attendu : {"atouts":["3 atouts clés, 15 mots max"],"axes":["2 ou 3 axes de progression, 15 mots max"],"pistes":[{"metier":"","pourquoi":"1 phrase reliée aux réponses"}],"plan":[{"etape":"action concrète","delai":"délai réaliste, ex. Dans les 2 semaines"}],"conseil":"une action gratuite à faire cette semaine"}. 3 pistes, 3 ou 4 étapes.', 1500);
-          var a = function(x){ return Array.isArray(x) ? x : []; };
-          b.res = { atouts:a(d.atouts).map(String).slice(0,3), axes:a(d.axes).map(String).slice(0,3),
-            pistes:a(d.pistes).slice(0,3).map(function(p){ return { metier:String(p.metier||""), pourquoi:String(p.pourquoi||"") }; }),
-            plan:a(d.plan).slice(0,4).map(function(p){ return { etape:String(p.etape||""), delai:String(p.delai||"") }; }), conseil:String(d.conseil||"") };
-          save(); paint();
-        } catch(e){ setStatus(st, aiError(e), "error"); busy(gen, false); }
-      });
-    });
-  }
-  paint();
+  root.innerHTML = '<section class="tool" aria-labelledby="bl-t"><h2 class="h3" id="bl-t">Comment ça se passe</h2>'+
+    '<ol class="bl-steps">'+
+      '<li><b>Un premier échange</b><span>Vous racontez votre parcours et ce qui vous questionne.</span></li>'+
+      '<li><b>Le point sur vos compétences et vos motivations</b><span>L’expert vous aide à voir ce que vous savez faire et ce qui compte pour vous.</span></li>'+
+      '<li><b>Un plan d’action concret</b><span>Des pistes de métiers et les prochaines étapes à suivre.</span></li>'+
+    '</ol>'+
+    '<div class="actions"><a class="btn btn--primary" href="#humain" data-route="humain" data-objet="Bilan accompagné">Demander mon bilan'+I.arrow+'</a></div>'+
+    '<p class="small muted" style="margin:24px 0 0;max-width:64ch">Ce bilan n’est pas un bilan de compétences encadré par le Code du travail. Il n’est pas finançable par le CPF.</p></section>';
 }
 
 /* =========================================================
@@ -1419,7 +1363,7 @@ function mountHumain(root){
         '<label class="f"><span>Un mot sur votre besoin <em>(facultatif)</em></span><textarea class="textarea" id="rdv-msg" rows="3"></textarea></label>'+
       '</div><div class="actions"><button class="btn btn--primary" type="submit">Préparer mon e-mail'+I.arrow+'</button></div>'+
       '<p class="status" id="rdv-st" aria-live="polite"></p></form>'+
-      '<p class="small" style="margin:24px 0 0;color:var(--tm)">Vous préférez appeler&nbsp;? <a href="tel:+33669255304">06 69 25 53 04</a>, du lundi au vendredi, 9 h – 18 h. Ou écrivez à <a href="mailto:mysam.officiel@gmail.com">mysam.officiel@gmail.com</a>.</p>'+
+      '<p class="small" style="margin:24px 0 0;color:var(--tm)">Vous préférez appeler&nbsp;? <a href="tel:+33669255304">06 69 25 53 04</a>, du lundi au samedi, 9 h – 18 h. Ou écrivez à <a href="mailto:mysam.officiel@gmail.com">mysam.officiel@gmail.com</a>.</p>'+
     '</section>'+
     '<aside class="mention" style="background:var(--ow)"><p><strong>Programme Zodiac.</strong> Pour les personnes très éloignées de l’emploi, en lien avec France Travail, la Mission Locale, les CCAS, CAP Emploi et les SIAE.</p><a class="btn btn--ghost" href="zodiac.html">Découvrir Zodiac</a></aside>';
   state.objet = "";
@@ -1441,10 +1385,10 @@ function mountHumain(root){
    Mon compte
    ========================================================= */
 function mountCompte(root){
-  var perks = ["Scorer votre CV","Générer votre CV avec l’IA (2 par jour)","Vous entraîner à l’entretien avec Clark","Rédiger lettre de motivation et profil LinkedIn","Recevoir le plan d’action de votre auto-bilan"];
+  var perks = ["Scorer votre CV","Générer votre CV avec l’IA (2 par jour)","Vous entraîner à l’entretien avec Clark","Rédiger lettre de motivation et profil LinkedIn"];
   if (!state.account){
     root.innerHTML = '<section class="tool"><h2 class="h3" style="margin-bottom:16px">Ce que débloque votre compte</h2><ul class="perks">'+perks.map(function(p){ return "<li>"+I.check+"<span>"+p+"</span></li>"; }).join("")+'</ul>'+
-      '<p class="muted" style="margin:24px 0 0">Gratuit, réservé aux membres. Seul l’accompagnement par un conseiller est payant.</p>'+
+      '<p class="muted" style="margin:24px 0 0">Gratuit, réservé aux membres. Le bilan et l’accompagnement avec un expert MySam sont payants.</p>'+
       '<div class="actions"><button class="btn btn--primary" type="button" id="acc-go">Créer mon compte'+I.arrow+'</button></div></section>';
     $("#acc-go", root).addEventListener("click", function(){ requireAccount(function(){ mountCompte(root); }); });
     return;
@@ -1454,11 +1398,10 @@ function mountCompte(root){
   var items = [];
   if (sc && sc.res) items.push('<li class="offer" style="grid-template-columns:1fr auto"><div><b>Dernier score : '+sc.res.score+'/100</b><div class="small muted">'+d(sc.quand)+(sc.job ? " · " + esc(sc.job) : "")+'</div></div><a class="btn btn--ghost btn--s" href="#score" data-route="score">Voir</a></li>');
   if (cv && cv.nom !== undefined) items.push('<li class="offer" style="grid-template-columns:1fr auto"><div><b>CV enregistré</b><div class="small muted">'+esc([cv.nom, cv.poste].filter(Boolean).join(" · "))+'</div></div><a class="btn btn--ghost btn--s" href="#cv" data-route="cv">Ouvrir</a></li>');
-  if (bl && bl.res) items.push('<li class="offer" style="grid-template-columns:1fr auto"><div><b>Plan d’action de votre bilan</b><div class="small muted">'+esc(bl.res.pistes.map(function(p){ return p.metier; }).join(", "))+'</div></div><a class="btn btn--ghost btn--s" href="#bilan" data-route="bilan">Voir</a></li>');
   if (iv) items.push('<li class="offer" style="grid-template-columns:1fr auto"><div><b>Dernier entretien d’entraînement</b><div class="small muted">'+d(iv.quand)+(iv.poste ? " · " + esc(iv.poste) : "")+'</div></div><a class="btn btn--ghost btn--s" href="#entretien" data-route="entretien">Refaire</a></li>');
   root.innerHTML = '<section class="tool"><h2 class="h2">Bonjour '+esc(state.account.prenom)+'</h2><p class="muted" style="margin:8px 0 0">'+esc(state.account.email)+(state.account.situation ? " · " + esc(state.account.situation) : "")+'</p>'+
     '<h3 class="h3" style="margin-top:32px">Vos résultats</h3>'+(items.length ? '<ul class="offers" role="list" style="margin-top:16px">'+items.join("")+'</ul>' : '<p class="muted">Rien pour l’instant. Commencez par un outil ci-dessous.</p>')+
-    '<h3 class="h3" style="margin-top:32px">Vos outils</h3><ul class="routes routes--s" role="list" style="margin-top:16px">'+["score","cv","entretien","ecrire","bilan"].map(nextRow).join("")+'</ul>'+
+    '<h3 class="h3" style="margin-top:32px">Vos outils</h3><ul class="routes routes--s" role="list" style="margin-top:16px">'+["score","cv","entretien","ecrire"].map(nextRow).join("")+'</ul>'+
     '<div class="actions" style="margin-top:40px"><button class="btn btn--ghost btn--s" type="button" id="acc-out">Se déconnecter</button><button class="btn btn--ghost btn--s" type="button" id="acc-del">Effacer toutes mes données</button></div><p class="status" id="acc-st" aria-live="polite"></p></section>';
   $("#acc-out", root).addEventListener("click", function(){ state.account = null; store.del("compte"); paintAccountLink(); toast("Vous êtes déconnecté·e."); mountCompte(root); });
   var armed = false;
