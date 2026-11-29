@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+html{overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --dp:#3B1F6B;--mp:#5A2FA3;--sp:#7B4FCF;
@@ -761,6 +762,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
         <a href="mentions-legales.html">Mentions l&eacute;gales</a>
         <a href="politique-confidentialite.html">Confidentialit&eacute;</a>
         <a href="cgu.html">CGU</a>
+        <a href="studio/">MySam Studio</a>
       </div>
     </div>
   </div>
@@ -1012,7 +1014,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   var history=[];
   var started=false;
 
-  var CLARK_SYSTEM='Tu es Clark, le guide sympathique de MySam. Tu aides les visiteurs \u00e0 trouver le bon service. MySam propose : 1) G\u00e9n\u00e9rateur CV IA (page accompagnement.html), 2) Bilan de comp\u00e9tences (RDV en ligne), 3) Pr\u00e9paration aux candidatures (RDV), 4) Solutions RH pour entreprises (contact), 5) Programme Zodiac pour personnes tr\u00e8s \u00e9loign\u00e9es de l\'emploi, 6) Aurora pour petits commerces. Sois chaleureux, bref (2-3 phrases max par r\u00e9ponse), et propose toujours une action concr\u00e8te avec un lien ou une suggestion.';
+  var CLARK_SYSTEM='Tu es Clark, le guide sympathique de MySam. Tu aides les visiteurs \u00e0 trouver le bon service. MySam propose : 1) Outils carri\u00e8re gratuits : scorer son CV, cr\u00e9er son CV avec l\u2019IA, s\u2019entra\u00eener \u00e0 l\u2019entretien, faire le point sur son parcours (page particuliers.html), 2) Bilan de comp\u00e9tences (RDV en ligne), 3) Pr\u00e9paration aux candidatures (RDV), 4) Solutions RH pour entreprises (contact), 5) Programme Zodiac pour personnes tr\u00e8s \u00e9loign\u00e9es de l\'emploi, 6) Aurora pour petits commerces. Sois chaleureux, bref (2-3 phrases max par r\u00e9ponse), et propose toujours une action concr\u00e8te avec un lien ou une suggestion.';
 
   var flows={
     start:{msg:'Salut\u00a0! Je suis Clark, le guide MySam\u00a0\ud83d\udd77\ufe0f\nQu\'est-ce qui t\'am\u00e8ne\u00a0?',options:[{txt:'Je cherche un emploi',next:'emploi'},{txt:'Je veux am\u00e9liorer mon profil',next:'profil'},{txt:'Mon entreprise a besoin d\'aide',next:'entreprise'},{txt:'Mon commerce a besoin de visibilit\u00e9',next:'aurora'},{txt:'Je suis loin de l\'emploi',next:'zodiac'}]},
@@ -1046,7 +1048,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
       b.addEventListener('click',function(){
         addMsg(o.txt,'user');
         optsEl.innerHTML='';
-        if(o.next==='__acc'){window.location.href='accompagnement.html';}
+        if(o.next==='__acc'){window.location.href='particuliers.html#cv';}
         else if(o.next==='__rdv'){window.location.href='rendezvous.html';}
         else if(o.next==='__aurora'){window.location.href='aurora.html';}
         else if(o.next==='__contact'){window.location.href='contact.html';}
