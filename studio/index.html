@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySam Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="L'espace de pilotage interne de MySam.">
+<meta name="theme-color" content="#3b1f6b">
+<link rel="icon" href="../assets/Logo%20MySam.png">
+<link rel="apple-touch-icon" href="../assets/Logo%20MySam.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Porte d'entrée de MySam Studio. Le Studio lui-même vit sur Claude (données privées + assistant IA).
+   Pour changer d'adresse, modifier STUDIO_URL en bas de la page. */
+*,*::before,*::after{box-sizing:border-box}
+:root{--dp:#3b1f6b;--mp:#5a2fa3;--ll:#ede7ff;--lm:#c9b8f0;--or:#ff6b35;--oh:#ff8459;--td:#1a1030}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--dp);color:#fff;font:17px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--or);color:var(--td)}
+a{color:inherit}
+:focus-visible{outline:2px solid #ffb08f;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,5vw,56px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:8px;background:#fff;object-fit:contain}
+.logo b{font-weight:600;font-size:19px}
+.top a.back{font-size:15px;color:var(--lm);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.top a.back:hover{color:#fff}
+main{flex:1;display:flex;align-items:center;padding:32px clamp(20px,5vw,56px) 56px}
+.in{max-width:640px}
+h1{font:600 clamp(44px,9vw,84px)/1 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--lm)}
+p.lead{margin:22px 0 0;font-size:clamp(17px,2.2vw,20px);color:var(--lm);max-width:34ch}
+ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px;color:#e4dbff;font-size:16px}
+ul li{display:flex;gap:12px;align-items:baseline}
+ul li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--or);transform:translateY(-3px)}
+.acts{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--or);color:var(--td);font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.btn:hover{background:var(--oh);transform:translateY(-1px)}
+.note{margin:28px 0 0;font-size:14px;color:var(--lm);max-width:52ch}
+footer{padding:20px clamp(20px,5vw,56px) 28px;font-size:14px;color:var(--lm)}
+@media(max-width:520px){.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><img src="../assets/Logo%20MySam.png" alt="" width="40" height="40"><b>MySam</b></a>
+  <a class="back" href="../index.html">Retour au site</a>
+</header>
+<main>
+  <div class="in">
+    <h1>MySam <span>Studio</span></h1>
+    <p class="lead">L'espace de pilotage de Sam : tous les clients et leurs projets au même endroit.</p>
+    <ul>
+      <li>Clients, projets, fonctionnalités demandées et tâches</li>
+      <li>La semaine en un coup d'œil, ce qui est en retard</li>
+      <li>Un assistant IA par projet, qui connaît tout le dossier</li>
+    </ul>
+    <div class="acts">
+      <a class="btn" id="open" href="https://claude.ai/artifact/UqbMzLbhpxMv9icxgoCE2s">Ouvrir le Studio
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <p class="note">Espace interne réservé à l'équipe MySam. Il s'ouvre sur Claude, connecté avec le compte MySam.</p>
+  </div>
+</main>
+<footer>MySam Conseil &amp; Service · <a href="../index.html">my-sam.pro</a></footer>
+</body>
+</html>
