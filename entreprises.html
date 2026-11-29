@@ -43,7 +43,7 @@
 
     /* Hero */
     .hero{background:var(--dp);color:#fff;padding:clamp(3.5rem,10vw,6rem) 2rem}
-    .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+    .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
     .hero-brow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
     .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:700;line-height:1.2;margin-bottom:1.2rem}
     .hero h1 em{font-style:normal;color:var(--lm)}
@@ -74,7 +74,10 @@
     /* Model */
     .model{padding:clamp(3rem,8vw,5rem) 2rem}
     .model-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-    .model-card{border:2px solid var(--bd);border-radius:16px;padding:1.8rem;text-align:center}
+    .model-grid{list-style:none;padding:0}
+    .model-card{border:2px solid var(--bd);border-radius:16px;padding:1.8rem;text-align:center;position:relative}
+    .model-num{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:1.05rem}
+    .cta-tags{justify-content:center;margin:0 auto 1.2rem}
     .model-card h4{color:var(--dp);font-weight:700;margin-bottom:8px}
     .model-card p{color:var(--tm);font-size:.88rem;line-height:1.6}
 
@@ -146,16 +149,6 @@
                   <div><div class="stat-n">100%</div><div class="stat-l">D&eacute;di&eacute; &agrave; votre succ&egrave;s</div></div>
                 </div>
               </div>
-              <div class="hero-card">
-                <div class="hero-card-ico">🏢</div>
-                <h3>Conseil &amp; Accompagnement RH</h3>
-                <p>Vous cherchez &agrave; structurer votre strat&eacute;gie RH, renforcer votre communication ou accompagner vos &eacute;quipes&nbsp;? MySam intervient sur des enjeux vari&eacute;s.</p>
-                <div class="card-tags">
-                  <span class="tag">Strat&eacute;gie RH</span><span class="tag">Communication interne</span>
-                  <span class="tag">Formation</span><span class="tag">Team Building</span>
-                </div>
-                <a href="contact.html" class="btn btn-or">Nous contacter &rarr;</a>
-              </div>
             </div>
         </section>
 
@@ -186,15 +179,21 @@
 
         <section class="model">
             <h2 class="section-title">Un accompagnement progressif</h2>
-            <div class="model-grid">
-                <div class="model-card"><h4>Diagnostic</h4><p>Un premier &eacute;change pour comprendre vos enjeux et objectifs.</p></div>
-                <div class="model-card"><h4>Accompagnement</h4><p>Un plan d&rsquo;action concret, avec un suivi r&eacute;gulier.</p></div>
-                <div class="model-card"><h4>Retainer</h4><p>Un partenariat continu pour s&eacute;curiser vos r&eacute;sultats dans la dur&eacute;e.</p></div>
-            </div>
+            <p class="section-sub">En 3 &eacute;tapes.</p>
+            <ol class="model-grid">
+                <li class="model-card"><span class="model-num">1</span><h4>Diagnostic</h4><p>Un premier &eacute;change pour comprendre vos enjeux et objectifs.</p></li>
+                <li class="model-card"><span class="model-num">2</span><h4>Accompagnement</h4><p>Un plan d&rsquo;action concret, avec un suivi r&eacute;gulier.</p></li>
+                <li class="model-card"><span class="model-num">3</span><h4>Suivi dans la dur&eacute;e</h4><p>On reste &agrave; vos c&ocirc;t&eacute;s apr&egrave;s la mission pour que les r&eacute;sultats tiennent dans le temps.</p></li>
+            </ol>
         </section>
 
         <section class="cta">
             <h2>Discutons de votre projet</h2>
+            <p>Vous cherchez &agrave; structurer votre strat&eacute;gie RH, renforcer votre communication ou accompagner vos &eacute;quipes&nbsp;? MySam intervient sur des enjeux vari&eacute;s.</p>
+            <div class="card-tags cta-tags">
+              <span class="tag">Strat&eacute;gie RH</span><span class="tag">Communication interne</span>
+              <span class="tag">Formation</span><span class="tag">Team Building</span>
+            </div>
             <p>Chaque organisation est diff&eacute;rente&nbsp;: parlons de vos besoins pour construire un accompagnement sur mesure.</p>
             <a href="contact.html" class="btn btn-or">Nous contacter &rarr;</a>
         </section>
