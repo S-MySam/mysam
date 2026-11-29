@@ -48,5 +48,41 @@ window.MYSAM_APPS = [
     bouton: "ouvrir",
     version: "v1",
     statut: "Avec compte gratuit"
+  },
+  {
+    nom: "The Board",
+    description: "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
+    visuel: "assets/mysam-ia/the-board.webp",
+    lien: "ia/the-board/",
+    bouton: "ouvrir",
+    version: "v1",
+    statut: "Site"
+  },
+  {
+    nom: "Creator Intelligence · LinkedIn",
+    description: "Repérez les sujets qui montent sur LinkedIn et analysez vos posts face à ceux de vos concurrents.",
+    visuel: "assets/mysam-ia/creator-intelligence.webp",
+    lien: "ia/creator-intelligence/",
+    bouton: "ouvrir",
+    version: "v2",
+    statut: "En test"
+  },
+  {
+    nom: "Creator Intelligence · Instagram",
+    description: "Comparez des profils Instagram et suivez les tendances. Les chiffres de cette démo sont simulés.",
+    visuel: "assets/mysam-ia/sam-analyser.webp",
+    lien: "ia/sam-analyser/",
+    bouton: "ouvrir",
+    version: "v1",
+    statut: "Démo"
+  },
+  {
+    nom: "Concept de site My Sam",
+    description: "Une autre façon de présenter MySam où chacun choisit son point de départ. Avec un CV commenté section par section.",
+    visuel: "assets/mysam-ia/mon-cv.webp",
+    lien: "ia/mon-cv/",
+    bouton: "ouvrir",
+    version: "v1",
+    statut: "Maquette"
   }
 ];

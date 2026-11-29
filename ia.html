@@ -73,6 +73,12 @@ ul{list-style:none}
 .head-count{margin-top:40px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.62)}
 
 /* APPLIS */
+.why{padding:88px 0 0}
+.why-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.why h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1;color:var(--dp)}
+.why p{font-size:1.06rem;line-height:1.75;color:var(--tm);max-width:62ch}
+.why p+p{margin-top:16px}
+@media(max-width:860px){.why{padding-top:64px}.why-in{grid-template-columns:minmax(0,1fr);gap:20px}}
 .apps{padding:96px 0 112px}
 .feat{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
 .shot{display:block;position:relative;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px -20px rgba(26,16,48,.45),0 2px 6px rgba(26,16,48,.08);aspect-ratio:16/10}
@@ -186,6 +192,16 @@ footer :focus-visible{outline-color:var(--lm)}
     </div>
   </header>
 
+  <section class="why" aria-labelledby="why-t">
+    <div class="container why-in">
+      <h2 id="why-t">D&rsquo;o&ugrave; viennent ces applis</h2>
+      <div>
+        <p>MySam IA est un terrain de test commun. Ces applis sont des projets d&rsquo;&eacute;tude sur l&rsquo;usage de l&rsquo;IA et du digital au quotidien. Elles naissent de besoins r&eacute;els rep&eacute;r&eacute;s avec les personnes que j&rsquo;accompagne, pendant mes &eacute;tudes ou en &eacute;changeant avec la communaut&eacute;.</p>
+        <p>Rien n&rsquo;est fig&eacute;. Chacun peut les essayer et dire ce qui coince. Ce sont vos retours qui d&eacute;cident de la version suivante. Une entreprise qui arrive ici voit notre fa&ccedil;on de travailler&nbsp;: tester vite, &eacute;couter et am&eacute;liorer avec ceux qui s&rsquo;en servent.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="apps" aria-label="Les applis">
     <div class="container">
       <div id="feat"></div>
@@ -217,7 +233,7 @@ footer :focus-visible{outline-color:var(--lm)}
           <div class="logo-mark"><img src="assets/Logo MySam.png" class="logo-img" alt="MySam" width="40" height="40"/></div>
           <div><span class="logo-text">MySam</span><span class="logo-sub">Conseil &amp; Service</span></div>
         </a>
-        <p>MySam accompagne entreprises, particuliers et publics fragilis&eacute;s vers des solutions concr&egrave;tes, humaines et durables. Lanc&eacute; en 2025.</p>
+        <p>MySam accompagne entreprises, particuliers et publics fragilis&eacute;s vers des solutions concr&egrave;tes, humaines et durables.</p>
       </div>
       <div class="ft-col">
         <h4>Univers</h4>
