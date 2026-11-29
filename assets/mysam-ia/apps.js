@@ -21,5 +21,32 @@ window.MYSAM_APPS = [
     bouton: "ouvrir",
     version: "v1",
     statut: "En test"
+  },
+  {
+    nom: "Scorer mon CV",
+    description: "Déposez votre CV : une note sur 100, ce qui marche déjà et les 3 corrections qui comptent. La lecture est vérifiée comme par un logiciel de recrutement.",
+    visuel: "assets/mysam-ia/scorer-mon-cv.webp",
+    lien: "particuliers.html#score",
+    bouton: "ouvrir",
+    version: "v2",
+    statut: "Gratuit"
+  },
+  {
+    nom: "Créer mon CV avec l’IA",
+    description: "Importez votre CV ou remplissez le formulaire : l’IA reformule, vous choisissez la mise en page et vous téléchargez un PDF d’une page.",
+    visuel: "assets/mysam-ia/creer-mon-cv.webp",
+    lien: "particuliers.html#cv",
+    bouton: "ouvrir",
+    version: "v2",
+    statut: "Gratuit"
+  },
+  {
+    nom: "M’entraîner à l’entretien",
+    description: "Clark, l’IA de MySam, joue le recruteur : 5 questions adaptées au poste, un retour après chaque réponse et un bilan noté sur 10.",
+    visuel: "assets/mysam-ia/entretien-clark.webp",
+    lien: "particuliers.html#entretien",
+    bouton: "ouvrir",
+    version: "v1",
+    statut: "Avec compte gratuit"
   }
 ];
