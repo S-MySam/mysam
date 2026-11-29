@@ -6,6 +6,7 @@
 <title>Actualités — MySam</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
+html{overflow-x:clip}
 :root{--dp:#3B1F6B;--mp:#5A2FA3;--sp:#7B4FCF;--ll:#EDE7FF;--or:#FF6B35;--wh:#FFFFFF;--td:#1A1030;--tm:#4A3870;--tl:#8270AA;--bd:#E0D8F5}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter, sans-serif;color:var(--td);background:var(--wh)}
@@ -26,6 +27,9 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 .ft-brand{flex:2}
 .ft-col{flex:1}
 .ft-links a{color:rgba(255,255,255,.8);text-decoration:none}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px 4px;border:none;background:none}
+.hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
+@media(max-width:768px){.nav-links,.nav-acts .btn:not(.btn-or){display:none}.hburg{display:flex}.nav-in{gap:10px}.nav-acts .btn-or{padding:10px 14px;font-size:.85rem;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -49,6 +53,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       <a href="connexion.html" class="btn">Se connecter</a>
       <a href="contact.html" class="btn btn-or">Contactez-nous</a>
     </div>
+    <button class="hburg" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <main class="container">
@@ -79,5 +84,6 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     </div>
   </div>
 </footer>
+<script src="assets/nav-mobile.js"></script>
 </body>
 </html>
