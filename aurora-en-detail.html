@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora en détail — MySam</title>
+<meta name="description" content="Comment se passe le programme Aurora, étape par étape : premier échange, diagnostic sur place, plan d’action, formation de l’équipe et bilan.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --dp: #3B1F6B; --mp: #5A2FA3; --sp: #7B4FCF;
+        --ll: #EDE7FF; --lm: #C9B8F0;
+        --or: #FF6B35; --oh: #E85520;
+        --wh: #FFFFFF; --ow: #FAF9FF;
+        --td: #1A1030; --tm: #4A3870; --tl: #8270AA;
+        --bd: #E0D8F5;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;line-height:1.6;color:#333;background:#fff}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px}
+    a{text-decoration:none}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .25s ease;white-space:nowrap}
+    .btn-or{background:var(--or);color:var(--wh)}.btn-or:hover{background:var(--oh);transform:translateY(-2px)}
+    .btn-pu{background:var(--mp);color:var(--wh)}.btn-pu:hover{background:var(--dp);transform:translateY(-2px)}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:box-shadow .3s}
+    .nav.s{box-shadow:0 4px 32px rgba(59,31,107,.10)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+    .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .logo-mark{width:40px;height:40px;border-radius:8px;overflow:hidden}
+    .logo-img{width:40px;height:40px;object-fit:contain;display:block}
+    .logo-text{font-weight:700;font-size:1.2rem;color:var(--dp)}
+    .logo-sub{font-size:.65rem;color:var(--tl);font-weight:400;letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1}
+    .nav-links{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;list-style:none}
+    .nav-links a{padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:500;color:var(--tm);transition:all .2s}
+    .nav-links a:hover,.nav-links a.act{color:var(--mp);background:var(--ll)}
+    .nav-acts{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .nav-login{font-size:.875rem;font-weight:500;color:var(--mp);padding:8px 12px;border-radius:8px;transition:all .2s}
+    .nav-login:hover{background:var(--ll)}
+    .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;border:none;background:none}
+    .hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
+    @media(max-width:768px){.nav-links,.nav-login{display:none}.hburg{display:flex}}
+    main{padding-top:72px}
+
+    .hero{background:linear-gradient(135deg,var(--dp) 0%,var(--or) 100%);color:#fff;padding:clamp(3rem,10vw,5rem) 2rem;text-align:center}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,3.2rem);font-weight:700;margin-bottom:1rem}
+    .hero-subtitle{font-size:clamp(1rem,3vw,1.2rem);color:rgba(255,255,255,.92);max-width:640px;margin:0 auto 2rem}
+
+    .steps{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow)}
+    .section-title{text-align:center;font-size:clamp(1.8rem,5vw,2.4rem);color:var(--dp);margin-bottom:1rem;font-weight:700}
+    .section-sub{text-align:center;color:var(--tm);max-width:600px;margin:0 auto 3rem;font-size:1rem}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+    .step-card{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:2rem;text-align:center;box-shadow:0 4px 20px rgba(74,26,111,.08);transition:transform .3s,box-shadow .3s}
+    .step-card:hover{transform:translateY(-8px);box-shadow:0 10px 30px rgba(74,26,111,.18)}
+    .step-icon{font-size:2.8rem;margin-bottom:1rem}
+    .step-card h3{font-size:1.15rem;color:var(--dp);margin-bottom:.7rem;font-weight:700}
+    .step-card p{font-size:.9rem;color:var(--tm);line-height:1.6}
+
+    .why{padding:clamp(3rem,8vw,4rem) 2rem;max-width:760px;margin:0 auto;text-align:center}
+    .why p{font-size:1rem;line-height:1.8;color:#333;margin-bottom:1.2rem}
+    .why strong{color:var(--oh)}
+
+    .cta{background:var(--dp);color:#fff;padding:clamp(3rem,8vw,5rem) 2rem;text-align:center}
+    .cta h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:1rem;font-weight:700}
+    .cta p{font-size:1.05rem;margin-bottom:2rem;color:rgba(255,255,255,.9);max-width:600px;margin-left:auto;margin-right:auto}
+
+    footer{background:var(--td);color:rgba(255,255,255,.75);padding:60px 0 28px}
+    .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:48px}
+    .ft-brand .logo-text{color:var(--wh)}
+    .ft-brand>p{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:260px;margin-top:10px}
+    .ft-social{display:flex;gap:10px;margin-top:16px}
+    .soc{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.82rem;color:rgba(255,255,255,.6);cursor:pointer;transition:all .2s;text-decoration:none}
+    .soc:hover{background:var(--mp);border-color:var(--mp);color:var(--wh)}
+    .ft-col h4{font-size:.85rem;font-weight:700;color:var(--wh);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+    .ft-col ul{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .ft-col ul a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s}
+    .ft-col ul a:hover{color:var(--lm)}
+    .ft-contacts{display:flex;flex-direction:column;gap:12px}
+    .fci{display:flex;align-items:flex-start;gap:10px}
+    .fci-ico{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+    .fci strong{display:block;font-size:.78rem;font-weight:600;color:var(--wh)}
+    .fci span{font-size:.78rem;color:rgba(255,255,255,.45)}
+    .ft-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .ft-bot p{font-size:.78rem;color:rgba(255,255,255,.3)}
+    .ft-links{display:flex;gap:20px}
+    .ft-links a{font-size:.78rem;color:rgba(255,255,255,.3);transition:color .2s}
+    .ft-links a:hover{color:rgba(255,255,255,.7)}
+    @media(max-width:1024px){.ft-grid{grid-template-columns:1fr 1fr;gap:28px}}
+    @media(max-width:768px){.ft-grid{grid-template-columns:1fr;gap:24px}}
+
+    .ad-in{max-width:1120px;margin:0 auto}
+    .ad-hero{background:linear-gradient(135deg,var(--dp) 0%,var(--or) 100%);color:#fff;padding:clamp(3rem,9vw,5rem) 1.5rem;text-align:center}
+    .ad-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,7vw,3.2rem);font-weight:700;margin-bottom:1rem;line-height:1.1}
+    .ad-h2{font-family:'Playfair Display',serif;text-align:center;font-size:clamp(1.7rem,5vw,2.3rem);color:var(--dp);margin-bottom:.8rem;line-height:1.15}
+    .ad-sub{text-align:center;color:var(--tm);max-width:620px;margin:0 auto 2.6rem;font-size:1rem;line-height:1.7}
+    .ad-v{padding:clamp(3rem,8vw,5rem) 1.5rem;background:var(--ow)}
+    .vflow{position:relative}
+    .vlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+    .vsteps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:18px;row-gap:26px;position:relative;z-index:1}
+    .vs{background:#fff;border:1.5px solid var(--bd);border-radius:16px;padding:22px 18px 18px;position:relative;box-shadow:0 8px 24px -16px rgba(59,31,107,.35)}
+    .vs1{grid-column:1;grid-row:1}.vs2{grid-column:2;grid-row:2}.vs3{grid-column:3;grid-row:3}.vs4{grid-column:4;grid-row:2}.vs5{grid-column:5;grid-row:1}
+    .vn{position:absolute;top:-17px;left:18px;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1rem;box-shadow:0 0 0 5px var(--ow)}
+    .vs3 .vn{background:var(--mp)}
+    .vs h3{font-size:1.02rem;color:var(--dp);margin:6px 0 8px;font-weight:700;line-height:1.3}
+    .vs p{font-size:.86rem;color:var(--tm);line-height:1.6}
+    .vs .vr{margin-top:10px;padding-top:10px;border-top:1px solid var(--ll);color:var(--mp);font-weight:600}
+    .vpair{position:absolute;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--mp);background:var(--ow);padding:2px 10px;border-radius:50px;white-space:nowrap;z-index:1}
+    @media(max-width:960px){
+      .vsteps{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:30px;max-width:560px;margin:0 auto}
+      .vs1,.vs2,.vs3,.vs4,.vs5{grid-column:1;grid-row:auto}
+      .vs2{margin-left:6%}.vs3{margin-left:12%}.vs4{margin-left:6%}
+      .vlines,.vpair{display:none}
+    }
+    .ad-site{padding:clamp(3rem,8vw,5rem) 1.5rem}
+    .shop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+    .shop-fig{margin:0}
+    .shop-fig svg{width:100%;height:auto;display:block;border-radius:18px;border:1.5px solid var(--bd)}
+    .shop-fig figcaption{font-size:.82rem;color:var(--tl);margin-top:10px;line-height:1.5}
+    .shop-list{list-style:none;display:grid;gap:16px}
+    .shop-list li{display:flex;gap:14px;align-items:flex-start}
+    .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+    .shop-list b{color:var(--dp);font-size:1rem}
+    .shop-list p{color:var(--tm);font-size:.9rem;line-height:1.6;margin-top:2px}
+    @media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}}
+    .ad-get{padding:0 1.5rem clamp(3rem,8vw,5rem)}
+    .get{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:1.6rem}
+    .get li{border-top:3px solid var(--or);padding-top:16px}
+    .get b{display:block;color:var(--dp);font-size:1.05rem;margin-bottom:6px}
+    .get p{color:var(--tm);font-size:.9rem;line-height:1.6}
+    @media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+      <div class="container">
+        <div class="nav-in">
+          <a href="index.html" class="logo">
+            <div class="logo-mark"><img src="assets/Logo MySam.png" alt="MySam" class="logo-img"/></div>
+            <div><span class="logo-text">MySam</span><span class="logo-sub">Conseil &amp; Service</span></div>
+          </a>
+          <ul class="nav-links">
+            <li><a href="particuliers.html">Particuliers</a></li>
+            <li><a href="entreprises.html">Entreprises</a></li>
+            <li><a href="commerces.html" class="act">Commerces</a></li>
+            <li><a href="actualites.html">Actualit&eacute;s</a></li>
+            <li><a href="ia.html">MySam IA</a></li>
+          </ul>
+          <div class="nav-acts">
+            <a href="connexion.html" class="nav-login">Se connecter</a>
+            <a href="contact.html" class="btn btn-or">Contactez-nous</a>
+          </div>
+          <button class="hburg" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </nav>
+
+        <main>
+        <section class="ad-hero">
+            <div class="ad-in">
+                <div class="hero-eyebrow">Programme Aurora</div>
+                <h1>Aurora, &eacute;tape par &eacute;tape</h1>
+                <p class="hero-subtitle">Du premier appel &agrave; la vitrine qui donne envie d&rsquo;entrer. Voici concr&egrave;tement ce que nous faisons ensemble et dans quel ordre.</p>
+                <a href="mailto:mysam.officiel@gmail.com?subject=Aurora%20-%20Demande%20de%20diagnostic" class="btn btn-or">Demander mon diagnostic &rarr;</a>
+            </div>
+        </section>
+
+        <section class="ad-v" aria-labelledby="ad-v-t">
+            <div class="ad-in">
+                <h2 class="ad-h2" id="ad-v-t">Le d&eacute;roul&eacute; en 5 &eacute;tapes</h2>
+                <p class="ad-sub">On descend du diagnostic vers l&rsquo;action, puis on remonte en v&eacute;rifiant ce qui a chang&eacute;. Ce qu&rsquo;on fixe au d&eacute;part, on le v&eacute;rifie &agrave; la fin.</p>
+                <div class="vflow" id="vflow">
+                    <svg class="vlines" id="vlines" aria-hidden="true"></svg>
+                    <ol class="vsteps">
+                        <li class="vs vs1"><span class="vn">1</span><h3>Premier &eacute;change</h3><p>Par t&eacute;l&eacute;phone ou en visio. Vous nous parlez de votre commerce, de vos clients et de ce qui vous freine.</p><p class="vr">Vos objectifs sont pos&eacute;s par &eacute;crit.</p></li>
+                        <li class="vs vs2"><span class="vn">2</span><h3>Diagnostic sur place</h3><p>Un expert MySam vient dans votre boutique. Il mesure la fa&ccedil;ade et la vitrine, observe le passage devant chez vous et le parcours des clients &agrave; l&rsquo;int&eacute;rieur.</p><p class="vr">Un &eacute;tat des lieux avec photos et mesures.</p></li>
+                        <li class="vs vs3"><span class="vn">3</span><h3>Plan d&rsquo;action et mise en place</h3><p>On classe les actions : tout de suite, petit budget, &agrave; pr&eacute;parer. Puis on r&eacute;alise ensemble la vitrine, l&rsquo;enseigne, la signal&eacute;tique et les affiches.</p><p class="vr">Une fa&ccedil;ade qui donne envie d&rsquo;entrer.</p></li>
+                        <li class="vs vs4"><span class="vn">4</span><h3>Formation de l&rsquo;&eacute;quipe</h3><p>On montre &agrave; votre &eacute;quipe comment faire vivre la vitrine et la boutique au fil des saisons. On s&rsquo;appuie sur ce qu&rsquo;on a observ&eacute; au diagnostic.</p><p class="vr">Une &eacute;quipe autonome.</p></li>
+                        <li class="vs vs5"><span class="vn">5</span><h3>Bilan</h3><p>On reprend les objectifs du premier &eacute;change et on regarde avec vous ce qui a chang&eacute; en boutique.</p><p class="vr">La suite si vous en avez besoin.</p></li>
+                    </ol>
+                    <p class="vpair vpair1" aria-hidden="true">On v&eacute;rifie les objectifs du d&eacute;part</p>
+                    <p class="vpair vpair2" aria-hidden="true">L&rsquo;&eacute;quipe garde ce qu&rsquo;on a corrig&eacute;</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ad-site" aria-labelledby="ad-s-t">
+            <div class="ad-in">
+                <h2 class="ad-h2" id="ad-s-t">Ce que l&rsquo;expert regarde chez vous</h2>
+                <p class="ad-sub">Le diagnostic se fait en vrai, devant et dans votre boutique. Voici les cinq points qu&rsquo;on passe en revue.</p>
+                <div class="shop">
+                    <figure class="shop-fig">
+                        <svg viewBox="0 0 640 430" role="img" aria-labelledby="shop-t">
+                            <title id="shop-t">Fa&ccedil;ade d&rsquo;un commerce avec les cinq points observ&eacute;s : enseigne, vitrine, entr&eacute;e, trottoir et int&eacute;rieur</title>
+                            <defs>
+                                <linearGradient id="sh-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE7FF"/><stop offset=".55" stop-color="#F7F4FF"/><stop offset="1" stop-color="#DCD2F5"/></linearGradient>
+                                <pattern id="sh-aw" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="40" fill="#FF6B35"/><rect x="20" width="20" height="40" fill="#FFF4EE"/></pattern>
+                                <marker id="sh-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#5A2FA3"/></marker>
+                            </defs>
+                            <rect x="0" y="0" width="640" height="430" fill="#FAF9FF"/>
+                            <rect x="70" y="40" width="430" height="300" rx="4" fill="#E9E3F7"/>
+                            <rect x="70" y="40" width="430" height="300" rx="4" fill="none" stroke="#C9B8F0" stroke-width="2"/>
+                            <rect x="105" y="62" width="360" height="46" rx="6" fill="#3B1F6B"/>
+                            <rect x="130" y="78" width="150" height="14" rx="7" fill="#FAF9FF" opacity=".9"/>
+                            <rect x="290" y="80" width="80" height="10" rx="5" fill="#FF6B35"/>
+                            <path d="M95 122h380l-18 34H113z" fill="url(#sh-aw)"/>
+                            <path d="M95 122h380" stroke="#3B1F6B" stroke-width="3"/>
+                            <rect x="105" y="160" width="250" height="160" rx="3" fill="url(#sh-glass)" stroke="#3B1F6B" stroke-width="5"/>
+                            <rect x="125" y="262" width="60" height="44" rx="4" fill="#7B4FCF"/><rect x="195" y="240" width="46" height="66" rx="4" fill="#5A2FA3"/><rect x="251" y="272" width="80" height="34" rx="4" fill="#FF6B35" opacity=".85"/>
+                            <rect x="140" y="190" width="60" height="38" rx="3" fill="#fff" stroke="#C9B8F0"/><path d="M148 202h44M148 212h30" stroke="#5A2FA3" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M120 175l40 70M200 172l55 95" stroke="#fff" stroke-width="6" opacity=".55" stroke-linecap="round"/>
+                            <rect x="375" y="160" width="100" height="180" rx="3" fill="#5A2FA3"/>
+                            <rect x="387" y="174" width="76" height="92" rx="2" fill="url(#sh-glass)"/>
+                            <circle cx="451" cy="292" r="5" fill="#FAF9FF"/>
+                            <rect x="0" y="340" width="640" height="90" fill="#E0D8F5"/>
+                            <path d="M0 340h640" stroke="#C9B8F0" stroke-width="3"/>
+                            <g fill="#3B1F6B" opacity=".75"><circle cx="560" cy="300" r="9"/><rect x="551" y="311" width="18" height="38" rx="8"/></g>
+                            <g fill="#3B1F6B" opacity=".45"><circle cx="40" cy="306" r="8"/><rect x="32" y="316" width="16" height="33" rx="7"/></g>
+                            <path d="M590 395H70" stroke="#5A2FA3" stroke-width="3" stroke-dasharray="10 9" marker-end="url(#sh-arr)"/>
+                            <path d="M107 359h246" stroke="#5A2FA3" stroke-width="2" marker-start="url(#sh-arr)" marker-end="url(#sh-arr)"/>
+                            <path d="M105 352v14M355 352v14" stroke="#5A2FA3" stroke-width="2"/>
+                            <path d="M528 64v42" stroke="#5A2FA3" stroke-width="2" marker-start="url(#sh-arr)" marker-end="url(#sh-arr)"/>
+                            <path d="M470 62h66M470 108h66" stroke="#5A2FA3" stroke-width="1.5" stroke-dasharray="3 4"/>
+                            <g font-family="Inter, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+                                <circle cx="105" cy="62" r="17" fill="#FF6B35"/><text x="105" y="68" fill="#fff">1</text>
+                                <circle cx="230" cy="160" r="17" fill="#FF6B35"/><text x="230" y="166" fill="#fff">2</text>
+                                <circle cx="425" cy="160" r="17" fill="#FF6B35"/><text x="425" y="166" fill="#fff">3</text>
+                                <circle cx="600" cy="395" r="17" fill="#FF6B35"/><text x="600" y="401" fill="#fff">4</text>
+                                <circle cx="330" cy="212" r="17" fill="#FF6B35"/><text x="330" y="218" fill="#fff">5</text>
+                            </g>
+                        </svg>
+                        <figcaption>Les fl&egrave;ches violettes : les mesures prises sur place (largeur de vitrine, hauteur d&rsquo;enseigne) et le sens de passage devant la boutique.</figcaption>
+                    </figure>
+                    <ol class="shop-list">
+                        <li><span class="sn">1</span><div><b>L&rsquo;enseigne</b><p>Est-elle lisible de loin, de jour comme de nuit&nbsp;? Sa taille est-elle adapt&eacute;e &agrave; la fa&ccedil;ade&nbsp;?</p></div></li>
+                        <li><span class="sn">2</span><div><b>La vitrine</b><p>Ce qu&rsquo;un passant comprend en un coup d&rsquo;&oelig;il : ce que vous vendez, l&rsquo;&eacute;clairage, la mise en sc&egrave;ne.</p></div></li>
+                        <li><span class="sn">3</span><div><b>L&rsquo;entr&eacute;e</b><p>Une porte d&eacute;gag&eacute;e et accueillante, qui donne envie de pousser.</p></div></li>
+                        <li><span class="sn">4</span><div><b>Le trottoir</b><p>Le passage devant chez vous, le sens de circulation et ce qui attire l&rsquo;&oelig;il avant d&rsquo;arriver.</p></div></li>
+                        <li><span class="sn">5</span><div><b>L&rsquo;int&eacute;rieur</b><p>Le parcours du client une fois entr&eacute;, la signal&eacute;tique et l&rsquo;ambiance.</p></div></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="ad-get" aria-labelledby="ad-g-t">
+            <div class="ad-in">
+                <h2 class="ad-h2" id="ad-g-t">Ce que vous avez entre les mains</h2>
+                <ul class="get">
+                    <li><b>Un &eacute;tat des lieux</b><p>Les photos et les mesures de votre fa&ccedil;ade, avec ce qui marche d&eacute;j&agrave; et ce qui freine.</p></li>
+                    <li><b>Un plan d&rsquo;action class&eacute;</b><p>Ce qui se fait tout de suite, ce qui demande un petit budget et ce qui se pr&eacute;pare.</p></li>
+                    <li><b>Des supports &agrave; votre image</b><p>Affiches, signal&eacute;tique et mise en sc&egrave;ne de vitrine pens&eacute;es pour votre client&egrave;le.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>On commence par le diagnostic</h2>
+            <p>Le diagnostic en boutique est gratuit. &Eacute;crivez-nous ou appelez le 06&nbsp;69&nbsp;25&nbsp;53&nbsp;04.</p>
+            <a href="mailto:mysam.officiel@gmail.com?subject=Aurora%20-%20Demande%20de%20diagnostic" class="btn btn-or">Demander mon diagnostic &rarr;</a>
+        </section>
+    </main>
+
+
+    <footer>
+      <div class="container">
+        <div class="ft-grid">
+          <div class="ft-brand">
+            <a href="index.html" class="logo"><div class="logo-mark"><img src="assets/Logo MySam.png" class="logo-img" alt="MySam"/></div><div><span class="logo-text">MySam</span><span class="logo-sub" style="color:rgba(255,255,255,.4)">Conseil &amp; Service</span></div></a>
+            <p>MySam accompagne entreprises, particuliers et publics fragilis&eacute;s vers des solutions concr&egrave;tes, humaines et durables.</p>
+            <div class="ft-social"><a href="#" class="soc">in</a><a href="#" class="soc">𝕏</a><a href="#" class="soc">f</a><a href="#" class="soc">●</a></div>
+          </div>
+          <div class="ft-col"><h4>Univers</h4><ul><li><a href="particuliers.html">Particuliers</a></li><li><a href="entreprises.html">Entreprises</a></li><li><a href="commerces.html">Commerces</a></li><li><a href="actualites.html">Actualit&eacute;s</a></li><li><a href="ia.html">MySam IA</a></li></ul></div>
+          <div class="ft-col"><h4>Ressources</h4><ul><li><a href="aurora-en-detail.html">Aurora en d&eacute;tail</a></li><li><a href="connexion.html">Espace client</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div class="ft-col"><h4>Nous contacter</h4><div class="ft-contacts"><div class="fci"><div class="fci-ico">📍</div><div><strong>Adresse</strong><span>France &mdash; pr&eacute;sentiel &amp; distanciel</span></div></div><div class="fci"><div class="fci-ico">✉️</div><div><strong>Email</strong><span>mysam.officiel@gmail.com</span></div></div><div class="fci"><div class="fci-ico">📞</div><div><strong>T&eacute;l&eacute;phone</strong><span>06 69 25 53 04</span></div></div></div></div>
+        </div>
+        <div class="ft-bot"><p>&copy; 2025 MySam Conseil &amp; Service. Tous droits r&eacute;serv&eacute;s.</p><div class="ft-links"><a href="mentions-legales.html">Mentions l&eacute;gales</a><a href="politique-confidentialite.html">Confidentialit&eacute;</a><a href="cgu.html">CGU</a></div></div>
+      </div>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      var nb=document.getElementById('navbar');
+      window.addEventListener('scroll',function(){nb.classList.toggle('s',window.scrollY>20);});
+    });
+    </script>
+<script src="assets/nav-mobile.js"></script>
+<script>
+(function(){
+  var flow=document.getElementById('vflow'),svg=document.getElementById('vlines');
+  if(!flow||!svg)return;
+  function c(el,r){var b=el.getBoundingClientRect();return{x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top,b:b};}
+  function draw(){
+    if(getComputedStyle(svg).display==='none'){return;}
+    var r=flow.getBoundingClientRect(),n=[].map.call(flow.querySelectorAll('.vn'),function(e){return c(e,r);});
+    if(n.length<5)return;
+    var v=n.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');
+    var s1=flow.querySelector('.vs1').getBoundingClientRect(),s5=flow.querySelector('.vs5').getBoundingClientRect();
+    var s2=flow.querySelector('.vs2').getBoundingClientRect(),s4=flow.querySelector('.vs4').getBoundingClientRect();
+    var y1=s1.top+s1.height*.55-r.top,y2=s2.top+s2.height*.55-r.top;
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    svg.innerHTML='<polyline points="'+v+'" fill="none" stroke="#C9B8F0" stroke-width="3" stroke-linejoin="round"/>'+
+      '<path d="M'+(s1.right-r.left)+' '+y1+'H'+(s5.left-r.left)+'M'+(s2.right-r.left)+' '+y2+'H'+(s4.left-r.left)+'" stroke="#FF6B35" stroke-width="2" stroke-dasharray="6 7" fill="none"/>';
+    var p1=flow.querySelector('.vpair1'),p2=flow.querySelector('.vpair2');
+    p1.style.top=(y1-12)+'px';p2.style.top=(y2-12)+'px';
+  }
+  draw();addEventListener('resize',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
