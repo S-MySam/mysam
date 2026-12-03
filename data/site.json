@@ -1,0 +1,74 @@
+{
+  "beta": true,
+  "chiffres": {
+    "accompagnes": 5,
+    "programmes": 4,
+    "outils": 4
+  },
+  "contact": {
+    "email": "mysam.officiel@gmail.com",
+    "telephone": "06 69 25 53 04",
+    "horaires": "Du lundi au samedi, 9 h – 18 h",
+    "lienReservation": "",
+    "formulaire": "mysam.officiel@gmail.com"
+  },
+  "tarifs": {
+    "tauxHoraire": 20,
+    "particulier": [
+      {
+        "nom": "Découverte",
+        "prix": 0,
+        "unite": "pour commencer",
+        "points": ["Un appel découverte de 20 min", "Accès aux ressources", "Outil CV IA (2 générations par jour)"],
+        "bouton": "Commencer gratuitement",
+        "lien": "connexion.html"
+      },
+      {
+        "nom": "À l’heure",
+        "prix": 20,
+        "unite": "/ heure",
+        "populaire": true,
+        "points": ["Relecture de CV ou de lettre", "Entretien blanc", "Point d’orientation", "Facturé à la demi-heure"],
+        "bouton": "Réserver une heure",
+        "lien": "rendezvous.html"
+      },
+      {
+        "nom": "Bilan de parcours",
+        "prix": 60,
+        "unite": "les 3 h",
+        "points": ["Vos compétences et vos motivations", "Des pistes de métiers", "Un plan d’action concret"],
+        "bouton": "Demander mon bilan",
+        "lien": "particuliers.html#bilan"
+      }
+    ],
+    "entreprise": [
+      {
+        "nom": "Diagnostic",
+        "prix": 99,
+        "unite": "une fois",
+        "points": ["Audit RH initial", "Recommandations pratiques", "Devis détaillé", "Déduit si vous continuez avec nous"],
+        "bouton": "Demander un diagnostic",
+        "lien": "contact.html"
+      },
+      {
+        "nom": "Accompagnement",
+        "prix": 199,
+        "prixAnnuel": 159,
+        "unite": "/ mois",
+        "populaire": true,
+        "points": ["Accompagnement d’équipe", "Ateliers thématiques", "Support stratégique mensuel", "Formation incluse"],
+        "bouton": "Démarrer maintenant",
+        "lien": "contact.html"
+      },
+      {
+        "nom": "Sur-mesure",
+        "prix": 289,
+        "prixAnnuel": 231,
+        "unite": "/ mois",
+        "points": ["Tout l’Accompagnement", "Création ou refonte de votre site", "Améliorations du site chaque mois", "Coaching dirigeants", "Engagement de 6 mois"],
+        "bouton": "Démarrer",
+        "lien": "contact.html"
+      }
+    ]
+  }
+}

@@ -266,11 +266,11 @@ footer :focus-visible{outline-color:var(--lm)}
   </div>
 </footer>
 
-<script src="assets/mysam-ia/apps.js"></script>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
 <script>
 (function(){
-  var apps = Array.isArray(window.MYSAM_APPS) ? window.MYSAM_APPS : null;
+function run(apps){
   var feat = document.getElementById('feat');
   var grid = document.getElementById('grid');
   var count = document.getElementById('count');
@@ -327,6 +327,10 @@ footer :focus-visible{outline-color:var(--lm)}
       '<h3>' + esc(a.nom) + '</h3>' +
       '<p>' + esc(a.description) + '</p>' + button(a) + '</article>';
   }).join('');
+}
+  // liste modifiable dans l'admin (assets/mysam-ia/apps.json)
+  fetch('assets/mysam-ia/apps.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    .then(function(d){run(Array.isArray(d)?d:null);});
 })();
 </script>
 </body>

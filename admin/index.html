@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr" data-sans-clark>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — MySam</title>
+<link rel="icon" href="../assets/Logo%20MySam.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--dp:#3B1F6B;--mp:#5A2FA3;--ll:#EDE7FF;--lm:#C9B8F0;--or:#FF6B35;--oh:#E85520;--wh:#fff;--ow:#FAF9FF;--td:#1A1030;--tm:#4A3870;--tl:#6F5D96;--bd:#E0D8F5;--ok:#157347;--err:#B42318}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--td);background:var(--ow);min-height:100vh}
+::selection{background:var(--lm)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--mp)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--mp);outline-offset:2px}
+/* connexion */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{width:100%;max-width:380px;background:var(--wh);border:1px solid var(--bd);border-radius:20px;padding:32px 24px;box-shadow:0 20px 60px rgba(59,31,107,.08)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.brand img{width:40px;height:40px;border-radius:8px}
+.brand b{font-size:1.15rem;color:var(--dp)}.brand span{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tl)}
+h1{font:700 1.6rem/1.2 'Playfair Display',Georgia,serif;color:var(--dp);margin-bottom:8px}
+h2{font:700 1.25rem/1.25 'Playfair Display',Georgia,serif;color:var(--dp)}
+h3{font-size:1rem;font-weight:700;color:var(--dp)}
+.muted{color:var(--tl);font-size:.92rem}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.9rem;color:var(--tm)}
+label.f em{font-style:normal;font-weight:400;color:var(--tl)}
+label.f small{font-weight:400;color:var(--tl);font-size:.8rem}
+.in,select.in,textarea.in{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--wh);font-size:16px}
+textarea.in{min-height:110px;resize:vertical;line-height:1.5}
+textarea.in.big{min-height:300px}
+.in:focus{outline:none;border-color:var(--mp);box-shadow:0 0 0 3px var(--ll)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--tm);font-size:.92rem}
+.check input{width:20px;height:20px;accent-color:var(--mp);margin-top:1px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn-p{background:var(--mp);color:#fff}.btn-p:hover{background:var(--dp)}
+.btn-o{background:var(--or);color:#fff}.btn-o:hover{background:var(--oh)}
+.btn-g{background:var(--wh);color:var(--dp);border-color:var(--bd)}.btn-g:hover{border-color:var(--mp)}
+.btn-d{background:var(--wh);color:var(--err);border-color:#F4C7C3}.btn-d:hover{background:#FEF3F2}
+.btn-s{min-height:36px;padding:6px 12px;font-size:.84rem}
+.btn:disabled{opacity:.55;cursor:default}
+.err{color:var(--err);font-size:.9rem;font-weight:600}
+.stack{display:grid;gap:16px}
+/* en-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--bd);backdrop-filter:blur(10px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.top .brand{margin:0}
+.top-acts{display:flex;gap:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--tm);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--dp);color:#fff}
+.tab .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--or);color:#fff;font-size:.72rem}
+main{padding:24px 0 80px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.item img,.ph{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--ll)}
+.ph{display:grid;place-items:center;color:var(--mp);font-weight:700}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{font-size:.82rem;color:var(--tl)}
+.item .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{background:var(--wh);border:1.5px dashed var(--bd);border-radius:16px;padding:28px;text-align:center;color:var(--tl)}
+.card{background:var(--wh);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.grid2{display:grid;gap:16px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.imgf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.imgf img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--bd);background:var(--ow)}
+.imgf .none{width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--bd);display:grid;place-items:center;color:var(--tl);font-size:.75rem;text-align:center}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;background:linear-gradient(transparent,var(--ow) 30%)}
+.avis{display:grid;gap:10px}
+.avis .who{display:flex;gap:10px;align-items:center}
+.avis .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.stars{color:#F5A400;letter-spacing:2px}
+.help{background:var(--ll);border-radius:12px;padding:12px 14px;font-size:.85rem;color:var(--tm)}
+.help code{background:#fff;border-radius:4px;padding:1px 5px}
+fieldset{border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:14px}
+legend{padding:0 6px;font-weight:700;color:var(--dp)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--td);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:.92rem;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--err)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
+@media(max-width:520px){.item{flex-wrap:wrap}.item .a{width:100%;justify-content:flex-start}.top-acts .btn span{display:none}.top .brand span{display:none}.top-acts .btn{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var WORKER="https://mysam.samuel-mauviard.workers.dev";
+var SITE="../";
+var TK="mysam:admin-token";
+var app=document.getElementById("app");
+var token=null;
+try{var t=JSON.parse(localStorage.getItem(TK)||"null");if(t&&t.exp>Date.now())token=t.token;}catch(e){}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(m,bad){var t=document.getElementById("toast");t.textContent=m;t.className="toast on"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(function(){t.className="toast";},bad?6000:3500);}
+function api(method,path,body){
+  return fetch(WORKER+path,{method:method,headers:Object.assign({"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){
+      if(r.status===401&&path!=="/admin/login"){logout();throw new Error("Session expirée. Reconnectez-vous.");}
+      if(!r.ok)throw new Error(d.error||("Erreur "+r.status));return d;});},
+      function(){throw new Error("Le relais ne répond pas. Vérifiez la connexion.");});
+}
+function img(p){p=String(p||"");return /^assets\/[\w\-./]+\.(png|jpe?g|webp|svg|gif)$/i.test(p)?SITE+p:"";}
+function slug(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+/* ---------- connexion ---------- */
+function showLogin(msg){
+  app.innerHTML='<div class="login"><form id="lf" class="stack" novalidate>'+
+    '<div class="brand"><img src="../assets/Logo%20MySam.png" alt=""><div><b>MySam</b><span>Espace propriétaire</span></div></div>'+
+    '<div><h1>Admin</h1><p class="muted">Actualités, réalisations, partenaires, applis, avis, chiffres et tarifs.</p></div>'+
+    '<label class="f">Mot de passe<input class="in" type="password" id="pw" autocomplete="current-password" required></label>'+
+    '<p class="err" id="le" role="alert"'+(msg?'':' hidden')+'>'+esc(msg||"")+'</p>'+
+    '<button class="btn btn-p" type="submit">Se connecter</button></form></div>';
+  var f=document.getElementById("lf");document.getElementById("pw").focus();
+  f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;b.innerHTML='<span class="spin"></span> Connexion';
+    api("POST","/admin/login",{password:document.getElementById("pw").value}).then(function(d){token=d.token;try{localStorage.setItem(TK,JSON.stringify({token:d.token,exp:d.exp}));}catch(e2){}start();})
+    .catch(function(err){var le=document.getElementById("le");le.textContent=err.message;le.hidden=false;b.disabled=false;b.textContent="Se connecter";});});
+}
+function logout(){token=null;try{localStorage.removeItem(TK);}catch(e){}showLogin();}
+
+/* ---------- schémas ---------- */
+var COLS={
+  actualites:{label:"Actualités",file:"data/actualites.json",one:"un article",titleOf:function(x){return x.titre;},subOf:function(x){return (x.date||"")+(x.auteur?" · "+x.auteur:"");},thumb:"image",
+    fields:[
+      {k:"titre",l:"Titre",t:"text",req:true},
+      {k:"date",l:"Date",t:"date",req:true,def:today},
+      {k:"auteur",l:"Auteur",t:"text",def:function(){return"Samuel Mauviard";}},
+      {k:"image",l:"Image de l’article",t:"image",max:1600,opt:true},
+      {k:"resume",l:"Résumé",t:"textarea",help:"Deux phrases maximum. Il s’affiche dans la liste des articles."},
+      {k:"texte",l:"Texte",t:"textarea",big:true,req:true,help:"Une ligne vide = nouveau paragraphe. <code>## Titre</code> pour un intertitre. <code>- </code> en début de ligne pour une liste."}
+    ],
+    before:function(x){if(!x.id)x.id=slug(x.titre)||("article-"+Date.now());}},
+  realisations:{label:"Réalisations",file:"data/realisations.json",one:"une réalisation",titleOf:function(x){return x.titre;},subOf:function(x){return ({entreprises:"Entreprises",particuliers:"Particuliers",commerces:"Commerces"}[x.univers]||"")+(x.client&&!x.anonyme?" · "+x.client:"");},thumb:"image1",
+    fields:[
+      {k:"titre",l:"Titre",t:"text",req:true,help:"Ex. : Refonte du site d’un cabinet d’architectes"},
+      {k:"univers",l:"Univers",t:"select",req:true,opts:[["entreprises","Entreprises"],["particuliers","Particuliers"],["commerces","Commerces"]]},
+      {k:"client",l:"Client",t:"text",opt:true},
+      {k:"anonyme",l:"Ne pas afficher le nom du client",t:"check"},
+      {k:"logo",l:"Logo du client",t:"image",max:600,opt:true},
+      {k:"besoin",l:"Son besoin",t:"textarea"},
+      {k:"action",l:"Ce qu’on a fait",t:"textarea"},
+      {k:"resultat",l:"Le résultat",t:"textarea"},
+      {k:"image1",l:"Image 1",t:"image",max:1600,opt:true},
+      {k:"image2",l:"Image 2",t:"image",max:1600,opt:true},
+      {k:"image3",l:"Image 3",t:"image",max:1600,opt:true},
+      {k:"lien",l:"Lien (site réalisé, article…)",t:"url",opt:true},
+      {k:"date",l:"Date",t:"date",def:today},
+      {k:"accord",l:"Le client est d’accord pour être cité",t:"check",req:true}
+    ]},
+  partenaires:{label:"Partenaires",file:"data/partenaires.json",one:"un partenaire",titleOf:function(x){return x.nom;},subOf:function(x){return x.lien||"";},thumb:"logo",
+    note:"Le nombre de partenaires affiché sur l’accueil se met à jour tout seul. Avec 0 partenaire, le chiffre et le bandeau de logos restent cachés.",
+    fields:[
+      {k:"nom",l:"Nom",t:"text",req:true},
+      {k:"logo",l:"Logo",t:"image",max:600,opt:true},
+      {k:"lien",l:"Site du partenaire",t:"url",opt:true}
+    ]},
+  apps:{label:"MySam IA",file:"assets/mysam-ia/apps.json",one:"une appli",titleOf:function(x){return x.nom;},subOf:function(x){return [x.version,x.statut].filter(Boolean).join(" · ");},thumb:"visuel",
+    note:"La première appli de la liste est mise en avant en grand sur la page MySam IA.",
+    fields:[
+      {k:"nom",l:"Nom",t:"text",req:true},
+      {k:"description",l:"Description",t:"textarea",help:"Une ou deux phrases : ce que la personne peut faire avec."},
+      {k:"visuel",l:"Visuel (paysage 16:10)",t:"image",max:1600,opt:true},
+      {k:"lien",l:"Lien de l’appli",t:"text",req:true,help:"Une adresse complète (https://…) ou une page du site (ex. ia/le-globe/)."},
+      {k:"bouton",l:"Bouton",t:"select",opts:[["ouvrir","Ouvrir"],["telecharger","Télécharger"]],def:function(){return"ouvrir";}},
+      {k:"version",l:"Version",t:"text",opt:true,def:function(){return"v1";}},
+      {k:"statut",l:"Petit texte à côté",t:"text",opt:true,help:"Ex. : En test, Nouveau, Gratuit"}
+    ]}
+};
+var TABS=[["avis","Avis"],["actualites","Actualités"],["realisations","Réalisations"],["partenaires","Partenaires"],["apps","MySam IA"],["site","Chiffres et tarifs"]];
+var cur="avis",pending=0;
+
+function start(){
+  app.innerHTML='<header><div class="wrap"><div class="top"><div class="brand"><img src="../assets/Logo%20MySam.png" alt=""><div><b>Admin MySam</b><span>Espace propriétaire</span></div></div>'+
+    '<div class="top-acts"><a class="btn btn-g btn-s" href="'+SITE+'" target="_blank" rel="noopener">↗ <span>Voir le site</span></a><button class="btn btn-g btn-s" id="lo" type="button">Se déconnecter</button></div></div>'+
+    '<nav class="tabs" role="tablist">'+TABS.map(function(t){return '<button class="tab" role="tab" data-tab="'+t[0]+'" aria-selected="false">'+t[1]+(t[0]==="avis"?'<span class="n" id="pn" hidden></span>':'')+'</button>';}).join("")+'</nav></div></header>'+
+    '<main class="wrap" id="view"></main>';
+  document.getElementById("lo").addEventListener("click",logout);
+  [].forEach.call(app.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){go(b.getAttribute("data-tab"));});});
+  var h=(location.hash||"").slice(1);go(TABS.some(function(t){return t[0]===h;})?h:"avis");
+  api("GET","/admin/avis").then(function(d){pending=(d.attente||[]).length;badge();}).catch(function(){});
+}
+function badge(){var n=document.getElementById("pn");if(n){n.textContent=pending;n.hidden=!pending;}}
+function go(tab){
+  cur=tab;history.replaceState(null,"","#"+tab);
+  [].forEach.call(app.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-tab")===tab));});
+  var v=document.getElementById("view");v.innerHTML='<p class="muted"><span class="spin"></span> Chargement…</p>';
+  if(tab==="avis")return viewAvis(v);
+  if(tab==="site")return viewSite(v);
+  viewList(v,tab);
+}
+function load(path){return api("GET","/admin/fichier?path="+encodeURIComponent(path)).then(function(d){return d.data;});}
+function saveFile(path,data,msg){return api("PUT","/admin/fichier",{path:path,data:data,message:msg});}
+function fail(v,err){v.innerHTML='<div class="empty"><p class="err">'+esc(err.message)+'</p><p style="margin-top:12px"><button class="btn btn-g" type="button" id="rt">Réessayer</button></p></div>';document.getElementById("rt").addEventListener("click",function(){go(cur);});}
+var SAVED="Enregistré. Le site se met à jour dans 1 à 2 minutes.";
+
+/* ---------- listes (actualités, réalisations, partenaires, applis) ---------- */
+function viewList(v,key){
+  var C=COLS[key];
+  load(C.file).then(function(data){
+    var list=Array.isArray(data)?data:[];
+    function draw(){
+      v.innerHTML='<div class="head"><div><h2>'+C.label+'</h2><p class="muted">'+list.length+' élément'+(list.length>1?"s":"")+'</p></div><button class="btn btn-o" type="button" id="add">+ Ajouter '+C.one+'</button></div>'+
+        (C.note?'<p class="help" style="margin-bottom:16px">'+esc(C.note)+'</p>':'')+
+        (list.length?'<div class="list">'+list.map(function(x,i){var th=img(x[C.thumb]);
+          return '<div class="item">'+(th?'<img src="'+esc(th)+'" alt="">':'<div class="ph">'+esc((C.titleOf(x)||"?").charAt(0))+'</div>')+
+            '<div class="t"><b>'+esc(C.titleOf(x)||"(sans titre)")+'</b><span>'+esc(C.subOf(x)||"")+'</span></div>'+
+            '<div class="a"><button class="btn btn-g btn-s" data-up="'+i+'" aria-label="Monter"'+(i?'':' disabled')+'>↑</button><button class="btn btn-g btn-s" data-down="'+i+'" aria-label="Descendre"'+(i<list.length-1?'':' disabled')+'>↓</button>'+
+            '<button class="btn btn-g btn-s" data-edit="'+i+'">Modifier</button><button class="btn btn-d btn-s" data-del="'+i+'">Supprimer</button></div></div>';}).join("")+'</div>'
+        :'<div class="empty">Rien pour l’instant. Ajoutez '+C.one+'.</div>');
+      document.getElementById("add").addEventListener("click",function(){edit(-1);});
+      [].forEach.call(v.querySelectorAll("[data-edit]"),function(b){b.addEventListener("click",function(){edit(+b.getAttribute("data-edit"));});});
+      [].forEach.call(v.querySelectorAll("[data-del]"),function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-del");
+        if(!confirm("Supprimer « "+(C.titleOf(list[i])||"cet élément")+" » ?"))return;var copy=list.slice();copy.splice(i,1);persist(copy,"suppression");});});
+      [].forEach.call(v.querySelectorAll("[data-up],[data-down]"),function(b){b.addEventListener("click",function(){var i=+(b.getAttribute("data-up")||b.getAttribute("data-down")),j=b.hasAttribute("data-up")?i-1:i+1;
+        var copy=list.slice(),tmp=copy[i];copy[i]=copy[j];copy[j]=tmp;persist(copy,"ordre");});});
+    }
+    function persist(copy,what){
+      [].forEach.call(v.querySelectorAll("button"),function(b){b.disabled=true;});
+      return saveFile(C.file,copy,"admin : "+C.label.toLowerCase()+" ("+what+")").then(function(){list=copy;toast(SAVED);draw();})
+        .catch(function(err){toast(err.message,true);draw();});
+    }
+    function edit(i){
+      var x=i>-1?JSON.parse(JSON.stringify(list[i])):{};
+      C.fields.forEach(function(f){if(x[f.k]===undefined&&f.def)x[f.k]=f.def();});
+      v.innerHTML='<div class="head"><div><h2>'+(i>-1?"Modifier":"Ajouter")+' '+C.one+'</h2></div><button class="btn btn-g" type="button" id="back">← Retour</button></div>'+
+        '<form class="card stack" id="ef" novalidate>'+C.fields.map(fieldHTML(x)).join("")+'<p class="err" id="fe" role="alert" hidden></p>'+
+        '<div class="bar"><button class="btn btn-g" type="button" id="cancel">Annuler</button><button class="btn btn-p" type="submit">Enregistrer</button></div></form>';
+      wireImages(v,x);
+      document.getElementById("back").addEventListener("click",draw);
+      document.getElementById("cancel").addEventListener("click",draw);
+      document.getElementById("ef").addEventListener("submit",function(e){e.preventDefault();
+        var f=e.target,miss=null;
+        C.fields.forEach(function(fd){var el=f.elements[fd.k];if(!el)return;
+          if(fd.t==="check")x[fd.k]=el.checked;
+          else if(fd.t==="image"){}
+          else x[fd.k]=el.value.trim();
+          if(fd.req&&!miss&&(fd.t==="check"?!x[fd.k]:!x[fd.k]))miss=fd;});
+        if(miss){var fe=document.getElementById("fe");fe.textContent=miss.t==="check"?("Cochez : "+miss.l+"."):("Remplissez : "+miss.l+".");fe.hidden=false;var el=f.elements[miss.k];if(el&&el.focus)el.focus();return;}
+        C.fields.forEach(function(fd){if(fd.opt&&x[fd.k]==="")delete x[fd.k];});
+        if(C.before)C.before(x);
+        var copy=list.slice();if(i>-1)copy[i]=x;else copy.unshift(x);
+        var sb=f.querySelector('button[type="submit"]');sb.disabled=true;sb.innerHTML='<span class="spin"></span> Enregistrement';
+        saveFile(C.file,copy,"admin : "+C.label.toLowerCase()+" ("+(C.titleOf(x)||"")+")").then(function(){list=copy;toast(SAVED);draw();})
+          .catch(function(err){toast(err.message,true);sb.disabled=false;sb.textContent="Enregistrer";});
+      });
+      var first=v.querySelector(".in");if(first)first.focus();
+    }
+    draw();
+  }).catch(function(err){fail(v,err);});
+}
+function fieldHTML(x){return function(f){
+  var val=x[f.k]==null?"":x[f.k],lab=esc(f.l)+(f.opt?' <em>(facultatif)</em>':''),help=f.help?'<small>'+f.help+'</small>':'';
+  if(f.t==="textarea")return '<label class="f">'+lab+'<textarea class="in'+(f.big?' big':'')+'" name="'+f.k+'">'+esc(val)+'</textarea>'+help+'</label>';
+  if(f.t==="select")return '<label class="f">'+lab+'<select class="in" name="'+f.k+'"><option value="">Choisir</option>'+f.opts.map(function(o){return '<option value="'+o[0]+'"'+(val===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join("")+'</select>'+help+'</label>';
+  if(f.t==="check")return '<label class="check"><input type="checkbox" name="'+f.k+'"'+(val?' checked':'')+'><span>'+esc(f.l)+'</span></label>';
+  if(f.t==="image"){var p=img(val);return '<div class="f"><span class="f" style="font-weight:600;font-size:.9rem;color:var(--tm)">'+lab+'</span><div class="imgf" data-img="'+f.k+'" data-max="'+(f.max||1600)+'">'+
+    (p?'<img src="'+esc(p)+'" alt="">':'<div class="none">Pas d’image</div>')+
+    '<label class="btn btn-g btn-s">Choisir une image<input type="file" accept="image/*" hidden></label>'+(val?'<button class="btn btn-d btn-s" type="button" data-rm>Retirer</button>':'')+'</div>'+help+'</div>';}
+  var type=f.t==="date"?"date":f.t==="url"?"url":f.t==="number"?"number":"text";
+  return '<label class="f">'+lab+'<input class="in" type="'+type+'" name="'+f.k+'" value="'+esc(val)+'"'+(f.t==="url"?' placeholder="https://"':'')+'>'+help+'</label>';
+};}
+function wireImages(root,x){
+  [].forEach.call(root.querySelectorAll("[data-img]"),function(box){
+    var k=box.getAttribute("data-img"),max=+box.getAttribute("data-max"),inp=box.querySelector('input[type="file"]');
+    function paint(){var p=img(x[k]);box.innerHTML=(p?'<img src="'+esc(p)+'" alt="">':'<div class="none">Pas d’image</div>')+
+      '<label class="btn btn-g btn-s">Choisir une image<input type="file" accept="image/*" hidden></label>'+(x[k]?'<button class="btn btn-d btn-s" type="button" data-rm>Retirer</button>':'');bind();}
+    function bind(){inp=box.querySelector('input[type="file"]');
+      inp.addEventListener("change",function(){var file=inp.files[0];if(!file)return;
+        box.querySelector("label").innerHTML='<span class="spin"></span> Envoi';
+        prepare(file,max).then(function(dataUrl){return api("POST","/admin/image",{nom:file.name.replace(/\.[^.]+$/,""),base64:dataUrl});})
+          .then(function(d){x[k]=d.path;var local=URL.createObjectURL(file);paint();var im=box.querySelector("img");if(im)im.src=local;toast("Image envoyée. Pensez à enregistrer.");})
+          .catch(function(err){toast(err.message,true);paint();});});
+      var rm=box.querySelector("[data-rm]");if(rm)rm.addEventListener("click",function(){x[k]="";paint();});}
+    bind();
+  });
+}
+function prepare(file,max){
+  return new Promise(function(resolve,reject){
+    if(!/^image\//.test(file.type))return reject(new Error("Ce fichier n’est pas une image."));
+    var fr=new FileReader();
+    fr.onerror=function(){reject(new Error("Lecture de l’image impossible."));};
+    fr.onload=function(){
+      if(file.type==="image/svg+xml"){if(fr.result.length>400000)return reject(new Error("Logo SVG trop lourd."));return resolve(fr.result);}
+      var im=new Image();im.onerror=function(){reject(new Error("Image illisible."));};
+      im.onload=function(){var r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));var c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*r);c.height=Math.round(im.naturalHeight*r);
+        var g=c.getContext("2d");g.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/webp",.85);if(d.indexOf("data:image/webp")!==0)d=c.toDataURL("image/jpeg",.86);resolve(d);};
+      im.src=fr.result;};
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- avis ---------- */
+function stars(n){n=Math.max(0,Math.min(5,+n||0));return '<span class="stars" aria-label="'+n+' sur 5">'+"★★★★★".slice(0,n)+'<span style="color:#E0D8F5">'+"★★★★★".slice(0,5-n)+'</span></span>';}
+function viewAvis(v){
+  Promise.all([api("GET","/admin/avis"),load("assets/avis/avis.json")]).then(function(r){
+    var att=r[0].attente||[],pub=Array.isArray(r[1])?r[1]:[];pending=att.length;badge();
+    function draw(){
+      v.innerHTML='<div class="head"><div><h2>Avis en attente</h2><p class="muted">Les avis laissés sur le site arrivent ici. Rien n’est publié sans votre accord.</p></div></div>'+
+        (r[0].kv===false?'<p class="help">Le stockage des avis (KV) n’est pas encore branché sur le relais. En attendant, les avis arrivent par e-mail.</p>':'')+
+        (att.length?'<div class="list">'+att.map(function(it,i){var a=it.avis||{};return '<div class="card avis">'+
+          '<div class="who">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'<div><b>'+esc(a.prenom)+' '+esc((a.nom||"").charAt(0))+(a.nom?'.':'')+'</b><div class="muted">'+esc([a.role,a.entreprise].filter(Boolean).join(" · "))+'</div></div></div>'+
+          '<div>'+stars(a.note)+' <span class="muted">après : '+esc(a.apres||"—")+' · reçu le '+esc((it.recu||"").slice(0,10))+'</span></div>'+
+          '<label class="f">Texte (vous pouvez corriger une faute)<textarea class="in" data-txt="'+i+'">'+esc(a.texte)+'</textarea></label>'+
+          (a.contact?'<p class="muted">Contact : '+esc(a.contact)+'</p>':'')+
+          '<div class="top-acts"><button class="btn btn-p btn-s" data-pub="'+i+'">Publier</button><button class="btn btn-d btn-s" data-ref="'+i+'">Refuser</button></div></div>';}).join("")+'</div>'
+          :'<div class="empty">Aucun avis en attente.</div>')+
+        '<div class="head" style="margin-top:32px"><div><h2>Avis publiés</h2><p class="muted">'+pub.length+' sur le site. La section Témoignages reste cachée tant qu’il n’y en a aucun.</p></div></div>'+
+        (pub.length?'<div class="list">'+pub.map(function(a,i){var th=img(a.photo||a.logo);return '<div class="item">'+(th?'<img src="'+esc(th)+'" alt="">':'<div class="ph">'+esc((a.prenom||"?").charAt(0))+'</div>')+
+          '<div class="t"><b>'+esc(a.prenom)+' '+esc((a.nom||"").charAt(0))+(a.nom?'.':'')+' '+stars(a.note)+'</b><span>'+esc((a.texte||"").slice(0,90))+'</span></div>'+
+          '<div class="a"><button class="btn btn-g btn-s" data-up="'+i+'"'+(i?'':' disabled')+' aria-label="Monter">↑</button><button class="btn btn-g btn-s" data-down="'+i+'"'+(i<pub.length-1?'':' disabled')+' aria-label="Descendre">↓</button><button class="btn btn-d btn-s" data-rmv="'+i+'">Retirer</button></div></div>';}).join("")+'</div>'
+          :'<div class="empty">Aucun avis publié pour l’instant.</div>');
+      [].forEach.call(v.querySelectorAll("[data-pub],[data-ref]"),function(b){b.addEventListener("click",function(){
+        var i=+(b.getAttribute("data-pub")||b.getAttribute("data-ref")),pubAct=b.hasAttribute("data-pub");
+        if(!pubAct&&!confirm("Refuser cet avis ? Il sera supprimé."))return;
+        b.disabled=true;b.innerHTML='<span class="spin"></span>';
+        var ta=v.querySelector('[data-txt="'+i+'"]');
+        api("POST","/admin/avis/decision",{id:att[i].id,action:pubAct?"publier":"refuser",modif:ta?{texte:ta.value}:undefined}).then(function(){
+          toast(pubAct?"Avis publié. Il apparaît sur le site dans 1 à 2 minutes.":"Avis refusé.");viewAvis(v);})
+          .catch(function(err){toast(err.message,true);b.disabled=false;b.textContent=pubAct?"Publier":"Refuser";});});});
+      [].forEach.call(v.querySelectorAll("[data-rmv],[data-up],[data-down]"),function(b){b.addEventListener("click",function(){
+        var copy=pub.slice();
+        if(b.hasAttribute("data-rmv")){var i=+b.getAttribute("data-rmv");if(!confirm("Retirer cet avis du site ?"))return;copy.splice(i,1);}
+        else{var k=+(b.getAttribute("data-up")||b.getAttribute("data-down")),j=b.hasAttribute("data-up")?k-1:k+1,t=copy[k];copy[k]=copy[j];copy[j]=t;}
+        saveFile("assets/avis/avis.json",copy,"admin : avis").then(function(){pub=copy;toast(SAVED);draw();}).catch(function(err){toast(err.message,true);});});});
+    }
+    draw();
+  }).catch(function(err){fail(v,err);});
+}
+
+/* ---------- chiffres et tarifs ---------- */
+function viewSite(v){
+  load("data/site.json").then(function(site){
+    site=site||{};site.chiffres=site.chiffres||{};site.contact=site.contact||{};site.tarifs=site.tarifs||{particulier:[],entreprise:[]};
+    var T=site.tarifs;
+    function plan(prefix,p,i,annual){p=p||{};
+      return '<fieldset><legend>'+(prefix==="particulier"?"Particuliers":"Entreprises")+' · carte '+(i+1)+'</legend>'+
+        '<div class="grid2"><label class="f">Nom<input class="in" name="'+prefix+i+'nom" value="'+esc(p.nom)+'"></label>'+
+        '<label class="f">Prix (€)<input class="in" type="number" min="0" step="1" inputmode="numeric" name="'+prefix+i+'prix" value="'+esc(p.prix)+'"></label>'+
+        (annual?'<label class="f">Prix par mois en annuel (€) <em>(facultatif)</em><input class="in" type="number" min="0" step="1" inputmode="numeric" name="'+prefix+i+'prixAnnuel" value="'+esc(p.prixAnnuel||"")+'"></label>':'')+
+        '<label class="f">Sous le prix<input class="in" name="'+prefix+i+'unite" value="'+esc(p.unite)+'"><small>Ex. : / heure, / mois, une fois</small></label></div>'+
+        '<label class="f">Ce qui est inclus<textarea class="in" name="'+prefix+i+'points">'+esc((p.points||[]).join("\n"))+'</textarea><small>Une ligne par point.</small></label>'+
+        '<div class="grid2"><label class="f">Texte du bouton<input class="in" name="'+prefix+i+'bouton" value="'+esc(p.bouton)+'"></label>'+
+        '<label class="f">Lien du bouton<input class="in" name="'+prefix+i+'lien" value="'+esc(p.lien)+'"><small>Ex. : rendezvous.html ou contact.html</small></label></div></fieldset>';}
+    v.innerHTML='<div class="head"><div><h2>Chiffres et tarifs</h2><p class="muted">Ces valeurs s’affichent sur l’accueil, la page Entreprises, Particuliers et dans les réponses de Clark.</p></div></div>'+
+      '<form class="stack" id="sf" novalidate>'+
+      '<div class="card stack"><h3>Lancement</h3><label class="check"><input type="checkbox" name="beta"'+(site.beta!==false?' checked':'')+'><span>Afficher la pastille « Bêta » à côté du logo</span></label></div>'+
+      '<div class="card stack"><h3>Chiffres clés</h3><div class="grid2">'+
+        '<label class="f">Personnes accompagnées<input class="in" type="number" min="0" inputmode="numeric" name="accompagnes" value="'+esc(site.chiffres.accompagnes)+'"></label>'+
+        '<label class="f">Programmes<input class="in" type="number" min="0" inputmode="numeric" name="programmes" value="'+esc(site.chiffres.programmes)+'"></label>'+
+        '<label class="f">Outils gratuits<input class="in" type="number" min="0" inputmode="numeric" name="outils" value="'+esc(site.chiffres.outils)+'"></label></div>'+
+        '<p class="help">Le nombre de partenaires se calcule tout seul depuis l’onglet Partenaires.</p></div>'+
+      '<div class="card stack"><h3>Contact et rendez-vous</h3><div class="grid2">'+
+        '<label class="f">Téléphone<input class="in" name="telephone" value="'+esc(site.contact.telephone)+'"></label>'+
+        '<label class="f">Horaires<input class="in" name="horaires" value="'+esc(site.contact.horaires)+'"></label></div>'+
+        '<label class="f">Lien de réservation <em>(facultatif)</em><input class="in" type="url" name="lienReservation" placeholder="https://calendar.app.google/…" value="'+esc(site.contact.lienReservation)+'"><small>Votre page de réservation Google Agenda. Un bouton « Choisir un créneau » apparaît sur la page Rendez-vous.</small></label>'+
+        '<label class="f">Adresse de réception des formulaires<input class="in" name="formulaire" value="'+esc(site.contact.formulaire||site.contact.email)+'"><small>Votre e-mail, ou le code que FormSubmit vous donne après activation pour cacher l’adresse.</small></label></div>'+
+      '<div class="card stack"><h3>Tarifs particuliers</h3><label class="f" style="max-width:260px">Taux horaire de l’expert (€)<input class="in" type="number" min="0" inputmode="numeric" name="tauxHoraire" value="'+esc(T.tauxHoraire)+'"></label>'+
+        [0,1,2].map(function(i){return plan("particulier",T.particulier[i],i,false);}).join("")+'</div>'+
+      '<div class="card stack"><h3>Tarifs entreprises</h3>'+[0,1,2].map(function(i){return plan("entreprise",T.entreprise[i],i,true);}).join("")+'</div>'+
+      '<div class="bar"><button class="btn btn-p" type="submit">Enregistrer</button></div></form>';
+    document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();var f=e.target,E=f.elements;
+      function num(n){var x=E[n]&&E[n].value.trim();return x===""||x==null?"":Number(x);}
+      site.beta=E.beta.checked;
+      site.chiffres={accompagnes:num("accompagnes"),programmes:num("programmes"),outils:num("outils")};
+      site.contact.telephone=E.telephone.value.trim();site.contact.horaires=E.horaires.value.trim();site.contact.lienReservation=E.lienReservation.value.trim();site.contact.formulaire=E.formulaire.value.trim();
+      T.tauxHoraire=num("tauxHoraire");
+      ["particulier","entreprise"].forEach(function(pre){T[pre]=[0,1,2].map(function(i){var old=T[pre][i]||{},o={};
+        o.nom=E[pre+i+"nom"].value.trim();o.prix=num(pre+i+"prix")||0;
+        if(E[pre+i+"prixAnnuel"]){var pa=num(pre+i+"prixAnnuel");if(pa)o.prixAnnuel=pa;}
+        o.unite=E[pre+i+"unite"].value.trim();if(old.populaire)o.populaire=true;
+        o.points=E[pre+i+"points"].value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+        o.bouton=E[pre+i+"bouton"].value.trim();o.lien=E[pre+i+"lien"].value.trim();return o;}).filter(function(o){return o.nom;});});
+      var b=f.querySelector('button[type="submit"]');b.disabled=true;b.innerHTML='<span class="spin"></span> Enregistrement';
+      saveFile("data/site.json",site,"admin : chiffres et tarifs").then(function(){toast(SAVED);b.disabled=false;b.textContent="Enregistrer";})
+        .catch(function(err){toast(err.message,true);b.disabled=false;b.textContent="Enregistrer";});});
+  }).catch(function(err){fail(v,err);});
+}
+
+if(token)start();else showLogin();
+})();
+</script>
+</body>
+</html>
