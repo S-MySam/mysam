@@ -1,0 +1,9 @@
+# Déploiement en ligne de commande (facultatif) : npx wrangler deploy
+name = "mysam"
+main = "mysam-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# [[kv_namespaces]]
+# binding = "MYSAM_KV"
+# id = "à remplir après : npx wrangler kv namespace create mysam-avis"
