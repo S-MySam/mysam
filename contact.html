@@ -29,6 +29,12 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 .ft-links a{color:rgba(255,255,255,.8);text-decoration:none}
 .form{background:#fff;border:1px solid var(--bd);padding:18px;border-radius:12px;max-width:720px}
 .form input,.form textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:10px}
+.f-st{margin-top:12px;font-weight:600;min-height:1.2em}.f-st.ok{color:#157347}.f-st.bad{color:#B42318}.f-st a{color:var(--mp)}
+.form button{cursor:pointer;border:0;font:inherit;font-weight:700}.form button:disabled{opacity:.6;cursor:default}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--mp);box-shadow:0 0 0 3px var(--ll)}
+.f-info{margin-top:14px;color:var(--tm);font-size:.92rem}
+.rdv-book{background:var(--ll);border-radius:12px;padding:18px;max-width:720px;margin-bottom:16px;display:grid;gap:10px;justify-items:start}
+.rdv-book[hidden]{display:none}
 .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px 4px;border:none;background:none}
 .hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
 @media(max-width:768px){.nav-links,.nav-acts .btn:not(.btn-or){display:none}.hburg{display:flex}.nav-in{gap:10px}.nav-acts .btn-or{padding:10px 14px;font-size:.85rem;white-space:nowrap}}
@@ -61,15 +67,18 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 <main class="container">
   <h1 style="font-family:Playfair Display, serif;font-size:2rem;margin:18px 0">Contactez MySam</h1>
   <p style="margin-bottom:18px;color:var(--tm)">Pour toute question ou demande de devis, envoyez-nous un message via le formulaire ci-dessous.</p>
-  <div class="form">
-    <label>Nom</label>
-    <input type="text" placeholder="Votre nom" />
-    <label>Email</label>
-    <input type="email" placeholder="votre@email.fr" />
-    <label>Message</label>
-    <textarea rows="6" placeholder="Votre message"></textarea>
-    <button class="btn btn-or">Envoyer</button>
-  </div>
+  <form class="form" id="cf" novalidate>
+    <label for="cf-nom">Nom</label>
+    <input id="cf-nom" name="nom" type="text" placeholder="Votre nom" autocomplete="name" required />
+    <label for="cf-mail">Email</label>
+    <input id="cf-mail" name="email" type="email" placeholder="votre@email.fr" autocomplete="email" required />
+    <label for="cf-msg">Message</label>
+    <textarea id="cf-msg" name="message" rows="6" placeholder="Votre message" required></textarea>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+    <button class="btn btn-or" type="submit">Envoyer</button>
+    <p class="f-st" id="cf-st" role="status" aria-live="polite"></p>
+  </form>
+  <p class="f-info">Vous préférez appeler&nbsp;? 06 69 25 53 04, du lundi au samedi de 9&nbsp;h à 18&nbsp;h.</p>
 </main>
 <footer>
   <div class="container">
@@ -92,5 +101,30 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
   </div>
 </footer>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("cf"),st=document.getElementById("cf-st");
+  function say(m,cls){st.className="f-st"+(cls?" "+cls:"");st.innerHTML=m;}
+  
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var E=f.elements,nom=E.nom.value.trim(),mail=E.email.value.trim();
+    if(E._honey.value)return;
+    if(!nom){say("Indiquez votre nom.","bad");E.nom.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){say("Indiquez une adresse e-mail valide pour qu’on vous réponde.","bad");E.email.focus();return;}
+    if(E.message.value.trim().length<3){say("Écrivez votre message.","bad");E.message.focus();return;}
+    var champs={"Nom":nom,"Message":E.message.value.trim()},sujet="Message depuis my-sam.pro — "+nom;
+    var b=f.querySelector("button[type=submit]");b.disabled=true;say("Envoi…");
+    MySam.send({sujet:sujet,email:mail,champs:champs}).then(function(ok){
+      b.disabled=false;
+      if(ok){f.reset();say("Message envoyé. MySam vous répond par e-mail.","ok");return;}
+      var txt=Object.keys(champs).map(function(k){return k+" : "+champs[k];}).join("\n")+"\n\n"+nom+"\n"+mail;
+      var href="mailto:mysam.officiel@gmail.com?subject="+encodeURIComponent(sujet)+"&body="+encodeURIComponent(txt);
+      say('Le message n’est pas parti. <a href="'+href+'">Envoyez-le par e-mail</a> ou appelez le 06 69 25 53 04.',"bad");
+    });
+  });
+})();
+</script>
 </body>
 </html>

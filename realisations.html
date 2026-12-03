@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Réalisations — MySam</title>
+<meta name="description" content="Des exemples concrets de ce que MySam a fait pour des entreprises, des particuliers et des commerces.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+html{overflow-x:clip}
+:root{--dp:#3B1F6B;--mp:#5A2FA3;--sp:#7B4FCF;--ll:#EDE7FF;--or:#FF6B35;--wh:#FFFFFF;--td:#1A1030;--tm:#4A3870;--tl:#8270AA;--bd:#E0D8F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter, sans-serif;color:var(--td);background:var(--wh)}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd);position:sticky;top:0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo-mark{width:40px;height:40px;border-radius:8px;overflow:hidden}
+.logo-img{width:40px;height:40px;display:block}
+.nav-links{display:flex;gap:12px}
+.nav-links a{color:var(--tm);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav-links a:hover{background:var(--ll)}
+.nav-acts{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:40px;font-weight:700}
+.btn-or{background:var(--or);color:var(--wh)}
+footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-top:40px}
+.ft-grid{display:flex;gap:24px;flex-wrap:wrap}
+.ft-brand{flex:2}
+.ft-col{flex:1}
+.ft-links a{color:rgba(255,255,255,.8);text-decoration:none}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px 4px;border:none;background:none}
+.hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
+.rz-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--dp);margin:24px 0 8px;line-height:1.2}
+.rz-lead{color:var(--tm);margin-bottom:20px;max-width:60ch}
+.rz-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.rz-f{border:1.5px solid var(--bd);background:#fff;color:var(--dp);border-radius:999px;padding:8px 16px;font:600 .9rem/1.2 Inter,sans-serif;cursor:pointer}
+.rz-f[aria-pressed=true]{background:var(--dp);border-color:var(--dp);color:#fff}
+.rz-f:focus-visible{outline:3px solid var(--mp);outline-offset:2px}
+.rz-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-bottom:24px}
+.rz-card{background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rz-img{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:var(--ll)}
+.rz-ph{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,var(--dp),var(--sp));color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;padding:20px;text-align:center}
+.rz-body{padding:18px 20px 22px;display:grid;gap:10px}
+.rz-top{display:flex;align-items:center;gap:10px}
+.rz-logo{width:40px;height:40px;object-fit:contain;border-radius:8px;border:1px solid var(--bd);background:#fff;padding:3px}
+.rz-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mp);background:var(--ll);border-radius:999px;padding:3px 10px}
+.rz-client{font-size:.88rem;color:var(--tl)}
+.rz-card h2{font-size:1.15rem;line-height:1.35;color:var(--dp)}
+.rz-card dl{display:grid;gap:8px;margin:0}
+.rz-card dt{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tl)}
+.rz-card dd{margin:0 0 4px;color:var(--tm);line-height:1.6;font-size:.95rem}
+.rz-more{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.rz-more img{height:84px;border-radius:10px;scroll-snap-align:start}
+.rz-link{color:var(--mp);font-weight:700;text-decoration:none}
+.rz-link:hover{text-decoration:underline}
+.rz-empty{background:#fff;border:1.5px dashed var(--bd);border-radius:16px;padding:28px;color:var(--tm)}
+.rz-commu{margin:40px 0 8px;padding:28px;border-radius:20px;background:var(--ll);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rz-commu p{color:var(--dp);font-size:1.05rem;max-width:52ch;line-height:1.6}
+.rz-commu a{display:inline-flex;align-items:center;gap:8px;background:var(--dp);color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;white-space:nowrap}
+.rz-commu a:hover{background:var(--mp)}
+@media(max-width:768px){.nav-links,.nav-acts .btn:not(.btn-or){display:none}.hburg{display:flex}.nav-in{gap:10px}.nav-acts .btn-or{padding:10px 14px;font-size:.85rem;white-space:nowrap}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><img src="assets/Logo MySam.png" class="logo-img" alt="MySam"></div>
+      <div>
+        <div style="font-weight:700">MySam</div>
+        <div style="font-size:.7rem;color:var(--tl)">Conseil & Service</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="particuliers.html">Particuliers</a>
+      <a href="entreprises.html">Entreprises</a>
+      <a href="commerces.html">Commerces</a>
+      <a href="actualites.html">Actualités</a>
+      <a href="ia.html">MySam IA</a>
+    </div>
+    <div class="nav-acts">
+      <a href="connexion.html" class="btn">Se connecter</a>
+      <a href="contact.html" class="btn btn-or">Contactez-nous</a>
+    </div>
+    <button class="hburg" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<main class="container">
+  <h1 class="rz-h1">Réalisations</h1>
+  <p class="rz-lead">Des exemples concrets de ce qu’on a fait. Le besoin de départ, ce qu’on a mis en place et le résultat.</p>
+  <div class="rz-filters" role="group" aria-label="Filtrer les réalisations">
+    <button class="rz-f" type="button" data-u="tous" aria-pressed="true">Toutes</button>
+    <button class="rz-f" type="button" data-u="entreprises" aria-pressed="false">Entreprises</button>
+    <button class="rz-f" type="button" data-u="particuliers" aria-pressed="false">Particuliers</button>
+    <button class="rz-f" type="button" data-u="commerces" aria-pressed="false">Commerces</button>
+  </div>
+  <div id="rz" aria-live="polite"><noscript><p class="rz-lead">Activez JavaScript pour voir les réalisations.</p></noscript></div>
+  <aside class="rz-commu">
+    <p>Envie de voir ce que la communauté MySam construit&nbsp;? Des applis testées à plusieurs et améliorées avec vos retours.</p>
+    <a href="ia.html">Découvrir MySam IA →</a>
+  </aside>
+</main>
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo" style="text-decoration:none;color:inherit"><div class="logo-mark"><img src="assets/Logo MySam.png" class="logo-img" alt="MySam"></div></a>
+        <p style="margin-top:12px;max-width:320px;color:rgba(255,255,255,.8)">MySam accompagne entreprises, particuliers et publics fragilisés vers des solutions concrètes, humaines et durables.</p>
+      </div>
+      <div class="ft-col">
+        <h4 style="color:var(--wh);margin-bottom:8px">Univers</h4>
+        <ul style="list-style:none;padding:0;color:rgba(255,255,255,.9)">
+          <li><a href="particuliers.html">Particuliers</a></li>
+          <li><a href="entreprises.html">Entreprises</a></li>
+          <li><a href="commerces.html">Commerces</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+          <li><a href="ia.html">MySam IA</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
+<script>
+(function(){
+  var box=document.getElementById("rz"),btns=document.querySelectorAll(".rz-f");
+  var NOMS={entreprises:"Entreprises",particuliers:"Particuliers",commerces:"Commerces"};
+  var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function img(p){return window.MySam?MySam.safeImg(p):"";}
+  function url(u){return window.MySam?MySam.safeUrl(u):"";}
+  function mois(d){var m=String(d||"").match(/^(\d{4})-(\d{2})/);return m?MOIS[+m[2]-1]+" "+m[1]:"";}
+  var all=[],u=new URLSearchParams(location.search).get("univers");
+  if(!NOMS[u])u="tous";
+  function card(r){
+    var ims=[r.image1,r.image2,r.image3].map(img).filter(Boolean),logo=img(r.logo),lien=url(r.lien);
+    var client=r.anonyme?"":r.client;
+    var rows=[["Le besoin",r.besoin],["Ce qu’on a fait",r.action],["Le résultat",r.resultat]].filter(function(x){return x[1];});
+    return '<article class="rz-card">'+(ims[0]?'<img class="rz-img" src="'+esc(ims[0])+'" alt="" loading="lazy">':'<div class="rz-ph" aria-hidden="true">'+esc(r.titre)+'</div>')+
+      '<div class="rz-body"><div class="rz-top">'+(logo&&!r.anonyme?'<img class="rz-logo" src="'+esc(logo)+'" alt="'+esc(client||"Logo")+'">':'')+
+      '<div><span class="rz-tag">'+esc(NOMS[r.univers]||"")+'</span>'+(client||r.date?'<div class="rz-client">'+esc([client,mois(r.date)].filter(Boolean).join(" · "))+'</div>':'')+'</div></div>'+
+      '<h2>'+esc(r.titre)+'</h2>'+(rows.length?'<dl>'+rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join("")+'</dl>':'')+
+      (ims.length>1?'<div class="rz-more">'+ims.slice(1).map(function(i){return '<img src="'+esc(i)+'" alt="" loading="lazy">';}).join("")+'</div>':'')+
+      (lien?'<a class="rz-link" href="'+esc(lien)+'" target="_blank" rel="noopener">Voir le projet →</a>':'')+'</div></article>';
+  }
+  function draw(){
+    [].forEach.call(btns,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-u")===u));});
+    var list=all.filter(function(r){return u==="tous"||r.univers===u;});
+    box.innerHTML=list.length?'<div class="rz-grid">'+list.map(card).join("")+'</div>'
+      :'<div class="rz-empty">'+(all.length?"Pas encore de réalisation dans cette catégorie.":"Les premières réalisations arrivent bientôt.")+'</div>';
+  }
+  [].forEach.call(btns,function(b){b.addEventListener("click",function(){u=b.getAttribute("data-u");history.replaceState(null,"",u==="tous"?"realisations.html":"realisations.html?univers="+u);draw();});});
+  fetch("data/realisations.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];}).then(function(d){
+    all=(Array.isArray(d)?d:[]).filter(function(r){return r&&r.titre&&r.accord!==false;});draw();
+  });
+})();
+</script>
+</body>
+</html>

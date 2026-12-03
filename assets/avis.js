@@ -8,6 +8,7 @@
   "use strict";
   var EMAIL = "mysam.officiel@gmail.com";
   var SENT_KEY = "mysam:avis-envoye";
+  var WORKER = "https://mysam.samuel-mauviard.workers.dev";
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.src;
     return s ? s.replace(/assets\/avis\.js(\?.*)?$/, "") : "";
@@ -67,7 +68,9 @@
     ".msav-ok input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#5A2FA3}" +
     ".msav-err{margin:0;color:#b3261e;font-size:.85rem;font-weight:600}" +
     ".msav-done{padding:18px 22px 24px;display:grid;gap:12px;font-size:.95rem;line-height:1.6;color:#4A3870}" +
-    ".msav-done p{margin:0}.msav-done b{color:#1A1030}.msav-acts{display:flex;gap:10px;flex-wrap:wrap}";
+    ".msav-done p{margin:0}.msav-done b{color:#1A1030}.msav-acts{display:flex;gap:10px;flex-wrap:wrap}" +
+    ".msav-kind{display:flex;gap:18px;flex-wrap:wrap;margin-top:-6px;font-size:.9rem;color:#4A3870}.msav-kind label{display:flex;align-items:center;gap:8px}.msav-kind input{accent-color:#5A2FA3;width:18px;height:18px;margin:0}" +
+    ".msav-form input[type=file]{min-height:auto;padding:10px;background:#FAF9FF}";
   function css() {
     if (document.getElementById("msav-css")) return;
     var st = document.createElement("style"); st.id = "msav-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -121,8 +124,10 @@
         return '<input type="radio" name="note" value="' + v + '" id="msav-n' + v + '"><label for="msav-n' + v + '" title="' + v + ' sur 5"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">' + v + " sur 5</span>★</label>";
       }).join("") + "</div></fieldset>" +
       '<label><span>Votre avis</span><textarea name="texte" rows="4" required maxlength="800" placeholder="Ce que MySam vous a apporté, concrètement."></textarea></label>' +
-      '<p class="msav-note">Votre photo ou le logo de votre entreprise rend l’avis plus parlant. Ajoutez-le en pièce jointe de l’e-mail qui va s’ouvrir.</p>' +
-      '<label class="msav-ok"><input type="checkbox" name="ok" required><span>J’accepte que MySam publie cet avis avec mon prénom, l’initiale de mon nom et, si je l’envoie, ma photo ou mon logo.</span></label>' +
+      '<label><span>Votre photo ou le logo de votre structure <em>(facultatif)</em></span><input type="file" name="image" accept="image/*"><small>Un visage ou un logo rend l’avis plus parlant.</small></label>' +
+      '<div class="msav-kind" role="radiogroup" aria-label="Type d’image"><label><input type="radio" name="imageType" value="photo" checked> Ma photo</label><label><input type="radio" name="imageType" value="logo"> Le logo de ma structure</label></div>' +
+      '<input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
+      '<label class="msav-ok"><input type="checkbox" name="ok" required><span>J’accepte que MySam publie cet avis avec mon prénom, l’initiale de mon nom et, si je l’ajoute, ma photo ou mon logo.</span></label>' +
       '<p class="msav-err" role="alert" hidden></p>' +
       '<div><button type="submit" class="msav-btn">Envoyer mon avis</button></div></form>';
   }
@@ -136,22 +141,61 @@
         !E.ok.checked ? "Cochez l’accord de publication." : "";
       if (miss) { err.textContent = miss; err.hidden = false; return; }
       err.hidden = true;
-      var txt = "Prénom : " + E.prenom.value.trim() + "\nNom : " + E.nom.value.trim() + "\nVous êtes : " + E.role.value +
-        "\nEntreprise ou structure : " + (E.entreprise.value.trim() || "—") + "\nNote : " + note + " sur 5" +
-        "\nAvis laissé après : " + action + "\n\nAvis :\n" + E.texte.value.trim() +
-        "\n\nJ’accepte que MySam publie cet avis avec mon prénom, l’initiale de mon nom et ma photo ou mon logo si je les joins.";
-      var url = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Avis MySam — " + action) + "&body=" + encodeURIComponent(txt);
-      try { localStorage.setItem(SENT_KEY, "1"); } catch (e2) {}
-      window.location.href = url;
-      box.innerHTML = '<div class="msav-done"><p><b>Merci ' + esc(E.prenom.value.trim()) + ".</b> Votre messagerie s’ouvre avec l’avis prêt à partir. Il ne reste qu’à l’envoyer, avec votre photo ou votre logo en pièce jointe si vous le souhaitez.</p>" +
-        "<p>MySam le publie sur le site après vérification.</p>" +
-        '<p class="msav-note">La messagerie ne s’est pas ouverte ? Copiez l’avis et envoyez-le à <b>' + EMAIL + "</b>.</p>" +
-        '<div class="msav-acts"><button type="button" class="msav-btn msav-btn--ghost" data-copy>Copier l’avis</button></div></div>';
-      var c = box.querySelector("[data-copy]");
-      c.addEventListener("click", function () {
-        var done = function () { c.textContent = "Avis copié"; };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
+      var btn = f.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Envoi…";
+      var file = E.image && E.image.files && E.image.files[0];
+      var kind = (f.querySelector('input[name="imageType"]:checked') || {}).value || "photo";
+      var payload = { prenom: E.prenom.value.trim(), nom: E.nom.value.trim(), role: E.role.value, entreprise: E.entreprise.value.trim(),
+        note: note, texte: E.texte.value.trim(), apres: action, consent: true, site: E.site ? E.site.value : "", imageType: kind };
+      shrink(file).then(function (dataUrl) {
+        if (dataUrl) payload.image = dataUrl;
+        return fetch(WORKER + "/avis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.ok; });
+      }).catch(function () { return false; }).then(function (ok) {
+        try { localStorage.setItem(SENT_KEY, "1"); } catch (e2) {}
+        if (ok) {
+          box.innerHTML = '<div class="msav-done"><p><b>Merci ' + esc(payload.prenom) + ".</b> Votre avis est bien arrivé.</p><p>MySam le relit puis le publie sur le site.</p></div>";
+          return;
+        }
+        // repli : l'avis part par e-mail
+        var txt = "Prénom : " + payload.prenom + "\nNom : " + payload.nom + "\nVous êtes : " + payload.role +
+          "\nEntreprise ou structure : " + (payload.entreprise || "—") + "\nNote : " + note + " sur 5" +
+          "\nAvis laissé après : " + action + "\n\nAvis :\n" + payload.texte +
+          "\n\nJ’accepte que MySam publie cet avis avec mon prénom, l’initiale de mon nom et ma photo ou mon logo si je les joins.";
+        var url = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Avis MySam — " + action) + "&body=" + encodeURIComponent(txt);
+        window.location.href = url;
+        box.innerHTML = '<div class="msav-done"><p><b>Merci ' + esc(payload.prenom) + ".</b> Votre messagerie s’ouvre avec l’avis prêt à partir. Il ne reste qu’à l’envoyer, avec votre photo ou votre logo en pièce jointe si vous le souhaitez.</p>" +
+          "<p>MySam le publie sur le site après vérification.</p>" +
+          '<p class="msav-note">La messagerie ne s’est pas ouverte ? Copiez l’avis et envoyez-le à <b>' + EMAIL + "</b>.</p>" +
+          '<div class="msav-acts"><button type="button" class="msav-btn msav-btn--ghost" data-copy>Copier l’avis</button></div></div>';
+        var c = box.querySelector("[data-copy]");
+        c.addEventListener("click", function () {
+          var done = function () { c.textContent = "Avis copié"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
+        });
       });
+    });
+  }
+  /* image réduite à 400 px pour l'envoi */
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      if (!file || !/^image\//.test(file.type) || file.size > 15e6) return resolve(null);
+      var fr = new FileReader();
+      fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var m = 400, w = im.naturalWidth, h = im.naturalHeight, r = Math.min(1, m / Math.max(w, h));
+          var c = document.createElement("canvas"); c.width = Math.round(w * r); c.height = Math.round(h * r);
+          var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          var d = c.toDataURL("image/webp", 0.85);
+          if (d.indexOf("data:image/webp") !== 0 || d.length > 400000) d = c.toDataURL("image/jpeg", 0.85);
+          resolve(d.length < 410000 ? d : null);
+        };
+        im.onerror = function () { resolve(null); };
+        im.src = fr.result;
+      };
+      fr.onerror = function () { resolve(null); };
+      fr.readAsDataURL(file);
     });
   }
   function form(container, action) {

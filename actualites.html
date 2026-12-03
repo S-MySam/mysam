@@ -29,6 +29,32 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 .ft-links a{color:rgba(255,255,255,.8);text-decoration:none}
 .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px 4px;border:none;background:none}
 .hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
+.nw-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--dp);margin:24px 0 8px;line-height:1.2}
+.nw-lead{color:var(--tm);margin-bottom:28px;max-width:60ch}
+.nw-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-bottom:24px}
+.nw-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.nw-card:hover{border-color:var(--sp);box-shadow:0 12px 32px rgba(59,31,107,.10);transform:translateY(-2px)}
+.nw-card:focus-visible{outline:3px solid var(--mp);outline-offset:3px}
+.nw-img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--ll)}
+.nw-ph{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--dp),var(--sp));color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;padding:16px;text-align:center}
+.nw-body{padding:18px 20px 22px;display:grid;gap:8px}
+.nw-date{font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--tl);text-transform:uppercase}
+.nw-card h2{font-size:1.15rem;line-height:1.35;color:var(--dp)}
+.nw-card p{color:var(--tm);font-size:.95rem;line-height:1.6}
+.nw-more{color:var(--mp);font-weight:700;font-size:.9rem}
+.nw-art{max-width:720px;margin:0 auto 24px}
+.nw-back{display:inline-flex;gap:6px;color:var(--mp);font-weight:600;text-decoration:none;margin-top:16px}
+.nw-back:hover{text-decoration:underline}
+.nw-meta{color:var(--tl);font-size:.92rem;margin-bottom:24px}
+.nw-hero{width:100%;border-radius:18px;margin-bottom:28px;aspect-ratio:16/9;object-fit:cover}
+.nw-text{font-size:1.05rem;line-height:1.75;color:var(--td)}
+.nw-text p{margin:0 0 18px}
+.nw-text h2{font-family:'Playfair Display',Georgia,serif;color:var(--dp);font-size:1.45rem;margin:36px 0 12px;line-height:1.3}
+.nw-text ul{margin:0 0 18px 1.2em;display:grid;gap:8px}
+.nw-text a{color:var(--mp)}
+.nw-author{display:flex;align-items:center;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--bd);color:var(--tm)}
+.nw-author img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.nw-empty{background:#fff;border:1.5px dashed var(--bd);border-radius:16px;padding:28px;color:var(--tm)}
 @media(max-width:768px){.nav-links,.nav-acts .btn:not(.btn-or){display:none}.hburg{display:flex}.nav-in{gap:10px}.nav-acts .btn-or{padding:10px 14px;font-size:.85rem;white-space:nowrap}}
 </style>
 </head>
@@ -57,12 +83,11 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
   </div>
 </nav>
 <main class="container">
-  <h1 style="font-family:Playfair Display, serif;font-size:2rem;margin:18px 0">Actualités &amp; Articles</h1>
-  <p style="margin-bottom:18px;color:var(--tm)">Retrouvez ici les dernières publications, conseils et ressources MySam.</p>
-  <article style="background:#fff;border:1px solid var(--bd);padding:18px;border-radius:12px;margin-bottom:12px">
-    <h2 style="margin-bottom:8px;font-size:1.1rem">Bienvenue sur le blog MySam</h2>
-    <p style="color:var(--tm)">Contenu de démonstration — remplacez par vos articles.</p>
-  </article>
+  <div id="news" aria-live="polite">
+    <h1 class="nw-h1">Actualités</h1>
+    <p class="nw-lead">Les nouvelles de MySam, racontées simplement.</p>
+    <noscript><p class="nw-lead">Activez JavaScript pour lire les articles.</p></noscript>
+  </div>
 </main>
 <footer>
   <div class="container">
@@ -85,5 +110,53 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
   </div>
 </footer>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
+<script>
+(function(){
+  var box=document.getElementById("news");
+  var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function date(d){var m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+" "+MOIS[+m[2]-1]+" "+m[1]:"";}
+  function img(p){return window.MySam?MySam.safeImg(p):"";}
+  function inline(t){
+    return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+      .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/([\w.+-]+@[\w-]+\.[\w.-]+[a-z])/gi,'<a href="mailto:$1">$1</a>');
+  }
+  function body(t){
+    return String(t||"").replace(/\r/g,"").split(/\n{2,}/).map(function(b){
+      b=b.trim();if(!b)return"";
+      if(/^##\s+/.test(b))return"<h2>"+inline(b.replace(/^##\s+/,""))+"</h2>";
+      var lines=b.split("\n");
+      if(lines.every(function(l){return /^[-•]\s+/.test(l.trim());}))return"<ul>"+lines.map(function(l){return"<li>"+inline(l.trim().replace(/^[-•]\s+/,""))+"</li>";}).join("")+"</ul>";
+      return"<p>"+lines.map(inline).join("<br>")+"</p>";
+    }).join("");
+  }
+  function sorted(list){return (Array.isArray(list)?list:[]).filter(function(a){return a&&a.titre;}).map(function(a,i){a._i=i;return a;}).sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||a._i-b._i;});}
+  function list(arts){
+    document.title="Actualités — MySam";
+    box.innerHTML='<h1 class="nw-h1">Actualités</h1><p class="nw-lead">Les nouvelles de MySam, racontées simplement.</p>'+
+      (arts.length?'<div class="nw-grid">'+arts.map(function(a){var im=img(a.image);
+        return '<a class="nw-card" href="?article='+encodeURIComponent(a.id)+'">'+(im?'<img class="nw-img" src="'+esc(im)+'" alt="" loading="lazy">':'<div class="nw-ph" aria-hidden="true">'+esc(a.titre)+'</div>')+
+          '<div class="nw-body"><span class="nw-date">'+esc(date(a.date))+'</span><h2>'+esc(a.titre)+'</h2>'+(a.resume?'<p>'+esc(a.resume)+'</p>':'')+'<span class="nw-more">Lire l’article →</span></div></a>';}).join("")+'</div>'
+        :'<div class="nw-empty">Les premiers articles arrivent bientôt.</div>');
+  }
+  function article(a){
+    document.title=a.titre+" — MySam";
+    var im=img(a.image),ph=img(a.photoAuteur);
+    box.innerHTML='<article class="nw-art"><a class="nw-back" href="actualites.html">← Toutes les actualités</a>'+
+      '<h1 class="nw-h1">'+esc(a.titre)+'</h1><p class="nw-meta">'+esc(date(a.date))+(a.auteur?' · '+esc(a.auteur):'')+'</p>'+
+      (im?'<img class="nw-hero" src="'+esc(im)+'" alt="">':'')+'<div class="nw-text">'+body(a.texte)+'</div>'+
+      (a.auteur?'<div class="nw-author">'+(ph?'<img src="'+esc(ph)+'" alt="">':'')+'<span>Écrit par <strong>'+esc(a.auteur)+'</strong></span></div>':'')+
+      '<a class="nw-back" href="actualites.html">← Toutes les actualités</a></article>';
+    window.scrollTo(0,0);
+  }
+  fetch("data/actualites.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];}).then(function(d){
+    var arts=sorted(d),id=new URLSearchParams(location.search).get("article");
+    var a=id&&arts.filter(function(x){return x.id===id;})[0];
+    if(a)article(a);else list(arts);
+  });
+})();
+</script>
 </body>
 </html>
