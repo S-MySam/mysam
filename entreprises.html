@@ -59,7 +59,9 @@
     .tag{background:var(--ll);color:var(--mp);font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:50px}
 
     /* Services */
-    .services{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow)}
+    .services{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow);scroll-margin-top:72px}
+    .real-cta{text-align:center;margin-top:2.5rem}
+    .real-cta[hidden]{display:none}
     .section-title{text-align:center;font-size:clamp(1.8rem,5vw,2.4rem);color:var(--dp);margin-bottom:1rem;font-weight:700}
     .section-sub{text-align:center;color:var(--tm);max-width:600px;margin:0 auto 3rem;font-size:1rem}
     .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
@@ -142,17 +144,16 @@
                 <div class="hero-brow">Solutions Entreprises</div>
                 <h1>Structurez votre strat&eacute;gie,<br/><em>lib&eacute;rez le potentiel</em><br/>de vos &eacute;quipes.</h1>
                 <p class="hero-p">MySam accompagne les organisations dans leurs enjeux RH, de communication et de transformation &mdash; de la r&eacute;flexion strat&eacute;gique jusqu&rsquo;&agrave; la mise en&nbsp;&oelig;uvre op&eacute;rationnelle.</p>
-                <a href="contact.html" class="btn btn-wh">Acc&eacute;der aux solutions &rarr;</a>
+                <a href="#domaines" class="btn btn-wh">Acc&eacute;der aux solutions &rarr;</a>
                 <div class="hero-stats">
-                  <div><div class="stat-n">50+</div><div class="stat-l">Clients accompagn&eacute;s</div></div>
-                  <div><div class="stat-n">98%</div><div class="stat-l">Taux de satisfaction</div></div>
+                  <div><div class="stat-n" data-chiffre="accompagnes">5</div><div class="stat-l">Clients accompagn&eacute;s</div></div>
                   <div><div class="stat-n">100%</div><div class="stat-l">D&eacute;di&eacute; &agrave; votre succ&egrave;s</div></div>
                 </div>
               </div>
             </div>
         </section>
 
-        <section class="services">
+        <section class="services" id="domaines">
             <h2 class="section-title">Nos domaines d&rsquo;intervention</h2>
             <p class="section-sub">Trois expertises compl&eacute;mentaires pour accompagner la croissance de votre organisation.</p>
             <div class="services-grid">
@@ -175,6 +176,7 @@
                     <a href="sites-web.html">D&eacute;couvrir &rarr;</a>
                 </div>
             </div>
+            <p class="real-cta" data-realisations="entreprises" hidden><a href="realisations.html?univers=entreprises" class="btn btn-or">Voir des exemples concrets &rarr;</a></p>
         </section>
 
         <section class="model">
@@ -221,5 +223,6 @@
     });
     </script>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
 </body>
 </html>

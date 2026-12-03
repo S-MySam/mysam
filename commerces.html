@@ -49,6 +49,8 @@
     .steps{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow)}
     .section-title{text-align:center;font-size:clamp(1.8rem,5vw,2.4rem);color:var(--dp);margin-bottom:1rem;font-weight:700}
     .section-sub{text-align:center;color:var(--tm);max-width:600px;margin:0 auto 3rem;font-size:1rem}
+    .real-cta{text-align:center;margin-top:2.5rem}
+    .real-cta[hidden]{display:none}
     .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
     .step-card{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:2rem;text-align:center;box-shadow:0 4px 20px rgba(74,26,111,.08);transition:transform .3s,box-shadow .3s}
     .step-card:hover{transform:translateY(-8px);box-shadow:0 10px 30px rgba(74,26,111,.18)}
@@ -127,8 +129,8 @@
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-icon">🔍</div>
-                    <h3>Diagnostic sur site</h3>
-                    <p>Analyse de votre emplacement, des flux et de votre identit&eacute; visuelle actuelle.</p>
+                    <h3>Diagnostic</h3>
+                    <p>Gratuit &agrave; distance avec vos photos ou sur place pour analyser l&rsquo;emplacement, les flux et votre identit&eacute; visuelle.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-icon">👥</div>
@@ -141,6 +143,7 @@
                     <p>Affiches, signal&eacute;tique personnalis&eacute;e et strat&eacute;gie visuelle adapt&eacute;e &agrave; votre client&egrave;le.</p>
                 </div>
             </div>
+            <p class="real-cta" data-realisations="commerces" hidden><a href="realisations.html?univers=commerces" class="btn btn-or">Voir des exemples concrets &rarr;</a></p>
         </section>
 
         <section class="why">
@@ -178,5 +181,6 @@
     });
     </script>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
 </body>
 </html>
