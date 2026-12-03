@@ -36,43 +36,6 @@ ul{list-style:none}
 .fu.on{opacity:1;transform:translateY(0)}
 .fu.d1{transition-delay:.1s}.fu.d2{transition-delay:.2s}.fu.d3{transition-delay:.3s}
 
-/* CLARK — redesign professionnel */
-.clark-wrap{position:fixed;right:20px;bottom:160px;z-index:300;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none}
-.clark-thread{width:1.5px;height:40px;background:linear-gradient(to bottom,transparent,rgba(90,47,163,.6));margin:0 auto;animation:threadpulse 4s ease-in-out infinite}
-@keyframes threadpulse{0%,100%{height:40px}50%{height:56px}}
-.clark-icon{width:72px;height:72px;display:flex;align-items:center;justify-content:center;animation:clarkbob 4s ease-in-out infinite;transition:filter .3s;position:relative;filter:drop-shadow(0 6px 8px rgba(26,16,48,.35))}
-.clark-icon:hover{filter:drop-shadow(0 8px 14px rgba(26,16,48,.5))}
-@keyframes clarkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
-.clark-legs{position:absolute;width:100%;height:100%;top:0;left:0}
-.clark-icon svg{position:relative;z-index:1}
-.clark-badge{background:var(--dp);color:#fff;border-radius:50px;padding:3px 9px;font-size:.65rem;font-weight:700;margin-top:5px;letter-spacing:.04em;box-shadow:0 2px 8px rgba(59,31,107,.3)}
-
-/* CLARK MODAL */
-.clark-modal{position:fixed;bottom:230px;right:20px;width:310px;background:var(--wh);border-radius:20px;box-shadow:0 20px 60px rgba(59,31,107,.2);z-index:400;display:none;flex-direction:column;overflow:hidden;max-height:460px;border:1px solid var(--bd)}
-.clark-modal.open{display:flex}
-.clark-mhead{background:linear-gradient(135deg,var(--dp),var(--mp));padding:14px 18px;display:flex;align-items:center;gap:10px}
-.clark-mhead-ico{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:.9rem}
-.clark-mhead h3{color:#fff;font-size:.92rem;font-weight:700;flex:1}
-.clark-mhead p{color:rgba(255,255,255,.6);font-size:.72rem}
-.clark-mclose{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.1rem;cursor:pointer;padding:4px 6px;border-radius:6px;margin-left:auto}
-.clark-mclose:hover{background:rgba(255,255,255,.15);color:#fff}
-.clark-online{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:4px}
-.clark-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.clark-msg{max-width:88%;border-radius:14px;padding:9px 13px;font-size:.84rem;line-height:1.55}
-.clark-msg.bot{background:var(--ll);color:var(--td);align-self:flex-start;border-bottom-left-radius:3px}
-.clark-msg.user{background:var(--mp);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
-.clark-typing{display:flex;gap:4px;align-items:center;padding:6px 0}
-.clark-dot{width:6px;height:6px;border-radius:50%;background:var(--tl);animation:cdot 1.2s ease-in-out infinite}
-.clark-dot:nth-child(2){animation-delay:.2s}.clark-dot:nth-child(3){animation-delay:.4s}
-@keyframes cdot{0%,80%,100%{opacity:.3}40%{opacity:1}}
-.clark-input-row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
-.clark-input{flex:1;padding:9px 12px;border:1.5px solid var(--bd);border-radius:10px;font-family:inherit;font-size:.84rem;outline:none;transition:border-color .2s}
-.clark-input:focus{border-color:var(--mp)}
-.clark-send{padding:9px 14px;background:var(--mp);color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:600;font-size:.84rem;transition:background .2s}
-.clark-send:hover{background:var(--dp)}
-.clark-opts{padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px}
-.clark-opt{background:var(--ow);border:1.5px solid var(--bd);border-radius:10px;padding:9px 13px;font-size:.82rem;font-weight:500;color:var(--dp);cursor:pointer;text-align:left;transition:all .2s;font-family:inherit}
-.clark-opt:hover{background:var(--mp);color:#fff;border-color:var(--mp)}
 
 /* NAVBAR */
 .nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:box-shadow .3s}
@@ -270,6 +233,9 @@ ul{list-style:none}
 .pr-head h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--wh);margin-bottom:12px}
 .pr-head>p{font-size:1rem;color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 28px;line-height:1.7}
 .tog-wrap{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:6px 12px}
+.tog-wrap[hidden]{display:none}
+.tog-note{display:inline-flex;align-items:center;min-height:46px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:6px 22px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.75)}
+.tog-note[hidden]{display:none}
 .tog-lbl{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.45);padding:4px 12px;cursor:pointer;transition:color .2s;user-select:none}
 .tog-lbl.act{color:var(--wh)}
 .tog-sw{position:relative;width:48px;height:26px;border-radius:50px;background:rgba(255,255,255,.15);cursor:pointer;transition:background .3s;flex-shrink:0}
@@ -397,68 +363,17 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   .uni-grid{grid-template-columns:1fr}
   .ft-grid{grid-template-columns:1fr;gap:28px}
   .trust-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;width:100%;max-width:320px;margin:0 auto}
+  .trust-nums .tn:last-child:nth-child(odd){grid-column:1/-1}
   .c3{display:none}
   .intro-grid{padding:40px 0}
   .mq-stage{height:300px}
   .orbit-b{display:none}
   .prof-frame{width:220px;height:300px}
   .rf-row{grid-template-columns:1fr}
-  .clark-wrap{right:12px;bottom:140px}
-  .clark-modal{right:12px;width:280px;bottom:200px}
 }
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clark-sp" viewBox="0 0 100 100">
-<defs>
-<radialGradient id="csp-ab" cx="44%" cy="32%" r="72%"><stop offset="0" stop-color="#46375f"/><stop offset=".5" stop-color="#1f1630"/><stop offset="1" stop-color="#0f0a17"/></radialGradient>
-<radialGradient id="csp-ce" cx="50%" cy="28%" r="78%"><stop offset="0" stop-color="#3d2f55"/><stop offset="1" stop-color="#140e1e"/></radialGradient>
-<linearGradient id="csp-ch" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#d9cef5"/><stop offset=".3" stop-color="#8f63e0"/><stop offset=".7" stop-color="#3b1f6b"/><stop offset="1" stop-color="#1f7a63"/></linearGradient>
-<radialGradient id="csp-ey" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#5b4a7a"/><stop offset=".4" stop-color="#0c0812"/><stop offset="1" stop-color="#000"/></radialGradient>
-</defs>
-<g fill="none" stroke="#17101f" stroke-linecap="round"><path d="M41.0 36.0Q38.7 26.8 32.0 20.0" stroke-width="3.40"/><path d="M32.0 20.0Q24.2 16.0 19.0 9.0" stroke-width="2.45"/><path d="M59.0 36.0Q61.3 26.8 68.0 20.0" stroke-width="3.40"/><path d="M68.0 20.0Q75.8 16.0 81.0 9.0" stroke-width="2.45"/><path d="M38.5 40.0Q31.9 32.9 23.0 29.0" stroke-width="2.90"/><path d="M23.0 29.0Q15.6 31.0 8.0 30.0" stroke-width="2.09"/><path d="M61.5 40.0Q68.1 32.9 77.0 29.0" stroke-width="2.90"/><path d="M77.0 29.0Q84.4 31.0 92.0 30.0" stroke-width="2.09"/><path d="M38.5 45.0Q31.0 50.3 22.0 52.0" stroke-width="2.80"/><path d="M22.0 52.0Q14.4 58.0 9.0 66.0" stroke-width="2.02"/><path d="M61.5 45.0Q69.0 50.3 78.0 52.0" stroke-width="2.80"/><path d="M78.0 52.0Q85.6 58.0 91.0 66.0" stroke-width="2.02"/><path d="M40.5 50.0Q36.9 58.6 30.0 65.0" stroke-width="3.00"/><path d="M30.0 65.0Q24.6 76.0 22.0 88.0" stroke-width="2.16"/><path d="M59.5 50.0Q63.1 58.6 70.0 65.0" stroke-width="3.00"/><path d="M70.0 65.0Q75.4 76.0 78.0 88.0" stroke-width="2.16"/></g>
-<g fill="none" stroke="#5a4a78" stroke-linecap="round" opacity=".55"><path d="M41.0 36.0Q38.7 26.8 32.0 20.0" stroke-width="1.09" transform="translate(-0.35 -0.35)"/><path d="M32.0 20.0Q24.2 16.0 19.0 9.0" stroke-width="0.78" transform="translate(-0.35 -0.35)"/><path d="M59.0 36.0Q61.3 26.8 68.0 20.0" stroke-width="1.09" transform="translate(0.35 -0.35)"/><path d="M68.0 20.0Q75.8 16.0 81.0 9.0" stroke-width="0.78" transform="translate(0.35 -0.35)"/><path d="M38.5 40.0Q31.9 32.9 23.0 29.0" stroke-width="0.93" transform="translate(-0.35 -0.35)"/><path d="M23.0 29.0Q15.6 31.0 8.0 30.0" stroke-width="0.67" transform="translate(-0.35 -0.35)"/><path d="M61.5 40.0Q68.1 32.9 77.0 29.0" stroke-width="0.93" transform="translate(0.35 -0.35)"/><path d="M77.0 29.0Q84.4 31.0 92.0 30.0" stroke-width="0.67" transform="translate(0.35 -0.35)"/><path d="M38.5 45.0Q31.0 50.3 22.0 52.0" stroke-width="0.90" transform="translate(-0.35 -0.35)"/><path d="M22.0 52.0Q14.4 58.0 9.0 66.0" stroke-width="0.65" transform="translate(-0.35 -0.35)"/><path d="M61.5 45.0Q69.0 50.3 78.0 52.0" stroke-width="0.90" transform="translate(0.35 -0.35)"/><path d="M78.0 52.0Q85.6 58.0 91.0 66.0" stroke-width="0.65" transform="translate(0.35 -0.35)"/><path d="M40.5 50.0Q36.9 58.6 30.0 65.0" stroke-width="0.96" transform="translate(-0.35 -0.35)"/><path d="M30.0 65.0Q24.6 76.0 22.0 88.0" stroke-width="0.69" transform="translate(-0.35 -0.35)"/><path d="M59.5 50.0Q63.1 58.6 70.0 65.0" stroke-width="0.96" transform="translate(0.35 -0.35)"/><path d="M70.0 65.0Q75.4 76.0 78.0 88.0" stroke-width="0.69" transform="translate(0.35 -0.35)"/></g>
-<g opacity=".8"><circle cx="32.0" cy="20.0" r="1.43" fill="#4b3d66"/><circle cx="68.0" cy="20.0" r="1.43" fill="#4b3d66"/><circle cx="23.0" cy="29.0" r="1.22" fill="#4b3d66"/><circle cx="77.0" cy="29.0" r="1.22" fill="#4b3d66"/><circle cx="22.0" cy="52.0" r="1.18" fill="#4b3d66"/><circle cx="78.0" cy="52.0" r="1.18" fill="#4b3d66"/><circle cx="30.0" cy="65.0" r="1.26" fill="#4b3d66"/><circle cx="70.0" cy="65.0" r="1.26" fill="#4b3d66"/></g>
-<path d="M40.7 35.0l-3.59 -0.13M40.1 33.0l-3.31 -0.02M39.4 31.1l2.62 -2.27M38.5 29.2l2.07 -2.23M37.6 27.4l2.41 -2.62M36.5 25.6l1.51 -2.28M35.4 24.0l-2.98 0.82M34.1 22.3l1.27 -2.48M32.7 20.8l-2.60 0.92M30.9 19.4l0.43 -3.07M28.8 18.2l0.43 -2.72M26.8 16.8l-2.07 0.95M24.9 15.3l0.45 -2.23M23.0 13.6l0.77 -2.37M21.4 11.9l1.11 -2.48M19.8 10.0l-2.65 0.69M59.3 35.0l2.78 -0.36M59.9 33.0l3.05 -0.11M60.6 31.1l3.22 0.14M61.5 29.2l3.15 0.31M62.4 27.4l-2.29 -2.55M63.5 25.6l-1.97 -2.58M64.6 24.0l-1.63 -2.56M65.9 22.3l3.22 1.24M67.3 20.8l2.62 0.93M69.1 19.4l-0.23 -2.70M71.2 18.2l-0.51 -2.85M73.2 16.8l-0.63 -2.71M75.1 15.3l2.17 0.87M77.0 13.6l-0.68 -2.28M78.6 11.9l-0.82 -2.22M80.2 10.0l-1.17 -2.33M37.8 39.2l1.36 -2.85M36.2 37.7l-2.54 1.09M34.7 36.3l-2.65 1.40M33.0 34.9l-2.26 1.11M31.3 33.7l0.92 -3.20M29.6 32.5l-2.49 1.84M27.8 31.4l0.18 -2.50M25.9 30.4l-2.28 2.02M24.0 29.4l-2.04 1.79M21.9 29.3l-0.45 2.82M19.8 29.7l-0.76 1.94M17.7 30.0l-0.83 2.22M15.5 30.2l-1.25 -2.16M13.4 30.3l-1.12 -2.51M11.2 30.3l-0.98 -2.54M9.1 30.1l-1.31 2.02M62.2 39.2l-0.87 -2.37M63.8 37.7l-0.98 -2.64M65.3 36.3l-1.17 -3.05M67.0 34.9l-1.02 -3.09M68.7 33.7l-0.78 -3.00M70.4 32.5l-0.63 -3.02M72.2 31.4l-0.62 -3.28M74.1 30.4l2.02 1.52M76.0 29.4l2.02 1.74M78.1 29.3l0.66 1.97M80.2 29.7l0.72 2.18M82.3 30.0l0.86 2.02M84.5 30.2l1.25 -2.28M86.6 30.3l1.13 -2.69M88.8 30.3l1.20 2.15M90.9 30.1l0.87 -2.25M37.7 45.6l0.35 2.47M36.0 46.7l0.21 2.45M34.2 47.7l-2.46 -2.21M32.5 48.6l0.01 2.55M30.6 49.4l0.06 2.95M28.8 50.2l-1.77 -1.63M26.9 50.8l-1.85 -2.23M25.0 51.3l-0.37 2.94M23.0 51.8l-1.69 -2.73M20.9 52.9l0.33 2.13M18.8 54.7l0.96 2.72M16.9 56.5l0.75 2.33M15.0 58.5l-2.62 -0.93M13.1 60.5l0.96 2.26M11.4 62.7l0.75 1.97M9.8 64.9l-2.64 -0.52M62.3 45.6l2.38 -1.55M64.0 46.7l-0.45 2.84M65.8 47.7l-0.52 3.24M67.5 48.6l1.99 -1.58M69.4 49.4l-0.12 3.10M71.2 50.2l2.11 -2.55M73.1 50.8l0.21 3.04M75.0 51.3l1.73 -2.30M77.0 51.8l0.57 2.67M79.1 52.9l-0.58 2.43M81.2 54.7l2.39 -1.01M83.1 56.5l-0.98 2.56M85.0 58.5l2.54 -0.86M86.9 60.5l-0.74 2.07M88.6 62.7l2.31 -0.39M90.2 64.9l-1.57 2.45M40.1 51.0l2.04 2.11M39.2 52.8l-3.12 -0.34M38.2 54.6l1.81 2.28M37.2 56.4l2.13 2.64M36.1 58.1l1.28 2.24M34.9 59.7l-2.63 -0.65M33.6 61.3l-2.68 -0.85M32.2 62.8l1.34 2.77M30.8 64.3l-2.69 -1.20M29.2 66.6l1.87 2.10M27.8 69.8l-2.84 -0.02M26.5 73.0l-2.91 0.05M25.3 76.3l-2.50 0.29M24.2 79.6l-2.45 0.40M23.2 82.9l1.52 1.55M22.4 86.3l1.94 1.58M59.9 51.0l-2.27 2.21M60.8 52.8l-2.40 2.44M61.8 54.6l-1.55 2.14M62.8 56.4l3.17 -0.70M63.9 58.1l-1.71 2.54M65.1 59.7l2.97 -0.91M66.4 61.3l2.54 -0.73M67.8 62.8l-0.90 2.36M69.2 64.3l-1.14 2.76M70.8 66.6l-1.54 1.94M72.2 69.8l-1.97 2.04M73.5 73.0l-1.30 1.68M74.7 76.3l-1.60 1.72M75.8 79.6l-2.11 1.80M76.8 82.9l2.26 0.53M77.6 86.3l2.80 0.47" stroke="#9d8cc4" stroke-width=".38" stroke-linecap="round" fill="none" opacity=".75"/>
-<path d="M65.0 67.2l1.83 -0.08M64.9 70.3l1.71 0.22M64.7 71.8l1.49 0.32M64.3 73.4l1.94 0.60M64.2 73.7l0.96 0.32M63.5 75.8l1.82 0.88M62.7 77.7l1.39 0.89M61.9 79.0l0.80 0.62M61.6 79.3l1.29 1.05M60.8 80.5l0.64 0.62M59.1 82.3l0.94 1.22M58.3 83.0l1.04 1.57M56.6 84.2l0.39 0.79M56.3 84.3l0.36 0.78M55.2 84.9l0.50 1.34M54.0 85.3l0.55 1.98M52.7 85.7l0.22 1.24M50.0 86.0l-0.00 1.65M49.8 86.0l-0.02 1.19M48.0 85.8l-0.26 1.91M46.7 85.5l-0.26 1.12M45.3 85.1l-0.63 1.93M43.5 84.2l-0.90 1.89M42.4 83.5l-0.55 0.93M41.8 83.1l-0.76 1.16M40.8 82.2l-0.76 0.98M39.5 80.8l-0.98 0.99M39.0 80.2l-0.90 0.83M38.2 79.1l-1.48 1.17M36.8 76.5l-1.50 0.81M36.6 76.0l-1.03 0.51M36.2 74.9l-1.34 0.56M35.4 72.4l-0.90 0.23M35.1 70.5l-1.02 0.14M35.0 69.3l-1.11 0.08M35.0 67.6l-2.19 -0.05M35.0 66.6l-1.39 -0.11M35.2 65.0l-0.92 -0.15M35.5 63.4l-1.23 -0.32M35.9 61.7l-1.67 -0.62M36.4 60.4l-1.38 -0.65M37.0 59.1l-1.86 -1.06M37.5 58.0l-1.73 -1.16M38.4 56.5l-1.56 -1.29M39.2 55.5l-0.85 -0.82M41.1 53.5l-0.62 -0.85M42.1 52.7l-1.03 -1.65M43.4 51.9l-0.77 -1.57M44.7 51.1l-0.48 -1.28M45.4 50.9l-0.46 -1.45M46.7 50.5l-0.28 -1.23M47.7 50.2l-0.30 -1.90M48.9 50.1l-0.16 -2.05M50.3 50.0l0.02 -0.82M51.4 50.1l0.11 -1.16M53.5 50.5l0.26 -1.08M54.3 50.8l0.28 -0.93M55.2 51.1l0.76 -2.06M57.0 52.1l0.97 -1.84M58.4 53.1l0.48 -0.71M59.6 54.2l1.35 -1.62M60.9 55.6l0.84 -0.80M61.0 55.7l1.54 -1.43M62.2 57.6l1.26 -0.89M62.6 58.3l1.20 -0.77M63.6 60.5l1.07 -0.49M64.2 62.2l2.07 -0.71M64.3 62.4l0.79 -0.26M64.8 64.8l2.13 -0.39M64.9 66.4l1.14 -0.10M63.0 40.9l1.32 -0.01M62.9 42.5l1.31 0.17M62.7 43.6l1.54 0.36M62.1 45.3l0.87 0.35M61.9 45.7l0.78 0.35M61.2 46.8l1.35 0.79M60.0 48.4l0.58 0.48M58.7 49.5l1.13 1.24M57.8 50.2l0.37 0.49M56.8 50.8l0.82 1.34M55.7 51.3l0.29 0.59M54.1 51.9l0.32 0.97M52.9 52.2l0.37 1.63M51.3 52.4l0.14 1.35M50.6 52.5l0.04 0.80M48.8 52.5l-0.05 0.60M47.3 52.2l-0.20 0.94M45.1 51.7l-0.36 0.89M44.9 51.6l-0.61 1.45M43.4 50.9l-0.41 0.69M42.1 50.1l-0.42 0.55M41.0 49.3l-0.91 0.95M40.0 48.4l-1.11 0.93M39.3 47.5l-1.24 0.85M38.5 46.4l-1.10 0.58M37.8 44.9l-0.87 0.32M37.3 43.4l-0.68 0.15M37.0 41.8l-1.54 0.10M37.0 41.4l-1.58 0.05M37.1 39.4l-1.24 -0.18M37.4 38.1l-1.35 -0.35M37.7 37.2l-0.86 -0.30M38.4 35.9l-0.68 -0.34M39.2 34.6l-1.15 -0.78M39.8 33.8l-0.84 -0.67M41.0 32.7l-0.80 -0.83M42.3 31.7l-0.84 -1.15M43.2 31.2l-0.79 -1.27M43.8 30.9l-0.65 -1.19M46.1 30.0l-0.42 -1.32M47.7 29.7l-0.23 -1.29M48.0 29.6l-0.10 -0.64M50.2 29.5l0.02 -1.66M51.3 29.6l0.11 -1.09M52.3 29.7l0.11 -0.61M54.3 30.2l0.29 -0.82M55.4 30.5l0.45 -1.00M56.4 31.0l0.80 -1.41M58.5 32.3l0.46 -0.53M59.2 32.9l1.01 -1.00M60.1 33.8l1.16 -0.93M61.2 35.2l0.74 -0.43M61.9 36.3l0.78 -0.35M62.3 37.4l1.05 -0.35M62.8 38.8l0.67 -0.13M63.0 40.2l0.91 -0.07" stroke="#8f80b8" stroke-width=".42" stroke-linecap="round" fill="none" opacity=".8"/>
-<ellipse cx="50" cy="68" rx="15" ry="18" fill="url(#csp-ab)"/>
-<path d="M37 41c0-8 5.5-12.5 13-12.5S63 33 63 41c0 6.5-5.5 11.5-13 11.5S37 47.5 37 41z" fill="url(#csp-ce)"/>
-<path d="M50 55.5c2.6 0 4.6 2.4 4.2 5.2-.3 2.3-2.2 3.4-4.2 4.6-2-1.2-3.9-2.3-4.2-4.6-.4-2.8 1.6-5.2 4.2-5.2z" fill="#f2ecff" opacity=".92"/>
-<path d="M41.8 69.6c1.6-1.2 3.6-.7 4 .8.4 1.4-1.2 2.6-2.8 2.4-1.6-.2-2.4-2-1.2-3.2zM58.2 69.6c-1.6-1.2-3.6-.7-4 .8-.4 1.4 1.2 2.6 2.8 2.4 1.6-.2 2.4-2 1.2-3.2z" fill="#f2ecff" opacity=".85"/>
-<ellipse cx="45.4" cy="77.8" rx="1.6" ry="1.2" fill="#ff8a5c" opacity=".8"/><ellipse cx="54.6" cy="77.8" rx="1.6" ry="1.2" fill="#ff8a5c" opacity=".8"/>
-<path d="M38.4 30.2c-1.8-2-1.6-5 .4-6 1.8-.8 3.4.8 3.4 3-.1 1.8-1.6 3.6-3.8 3z" fill="#2c2140"/><path d="M61.6 30.2c1.8-2 1.6-5-.4-6-1.8-.8-3.4.8-3.4 3 .1 1.8 1.6 3.6 3.8 3z" fill="#2c2140"/>
-<circle cx="38.8" cy="24.6" r="1.3" fill="#e6dcff" opacity=".75"/><circle cx="61.2" cy="24.6" r="1.3" fill="#e6dcff" opacity=".75"/>
-<path d="M46.2 23c2 0 3.3 2.2 3.1 5.2-.2 2.4-1.2 4-3 4-1.9 0-3.1-2-3.1-4.6 0-2.8 1.1-4.6 3-4.6zM53.8 23c-2 0-3.3 2.2-3.1 5.2.2 2.4 1.2 4 3 4 1.9 0 3.1-2 3.1-4.6 0-2.8-1.1-4.6-3-4.6z" fill="url(#csp-ch)"/>
-<circle cx="44.5" cy="34.4" r="4.7" fill="url(#csp-ey)" stroke="#4a2d82" stroke-width=".5"/><circle cx="55.5" cy="34.4" r="4.7" fill="url(#csp-ey)" stroke="#4a2d82" stroke-width=".5"/>
-<ellipse cx="43" cy="32.6" rx="1.35" ry="1.1" fill="#fff"/><ellipse cx="54" cy="32.6" rx="1.35" ry="1.1" fill="#fff"/>
-<circle cx="46" cy="36.2" r=".45" fill="#fff" opacity=".6"/><circle cx="57" cy="36.2" r=".45" fill="#fff" opacity=".6"/>
-<circle cx="37.6" cy="36.6" r="2.2" fill="url(#csp-ey)"/><circle cx="62.4" cy="36.6" r="2.2" fill="url(#csp-ey)"/>
-<circle cx="37.1" cy="35.9" r=".6" fill="#fff"/><circle cx="61.9" cy="35.9" r=".6" fill="#fff"/>
-<circle cx="40.2" cy="46" r="1.1" fill="#06030a"/><circle cx="59.8" cy="46" r="1.1" fill="#06030a"/>
-</symbol></svg>
-<!-- CLARK — Mascotte professionnelle -->
-<div class="clark-wrap" id="clark-wrap">
-  <div class="clark-thread"></div>
-  <div class="clark-icon" id="clark-btn" role="button" tabindex="0" aria-label="Ouvrir Clark, le guide MySam">
-    <svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><use href="#clark-sp"/></svg>
-  </div>
-  <div class="clark-badge">Clark</div>
-</div>
-
-<!-- CLARK MODAL — Chatbot IA -->
-<div class="clark-modal" id="clark-modal">
-  <div class="clark-mhead">
-    <div class="clark-mhead-ico"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><use href="#clark-sp"/></svg></div>
-    <div>
-      <h3>Clark</h3>
-      <p><span class="clark-online"></span>Guide MySam — en ligne</p>
-    </div>
-    <button class="clark-mclose" id="clark-close">&#10005;</button>
-  </div>
-  <div class="clark-msgs" id="clark-msgs"></div>
-  <div id="clark-opts-zone"></div>
-</div>
 
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
@@ -539,13 +454,14 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
         <p>Des r&eacute;sultats mesurables, des histoires humaines qui durent.</p>
       </div>
       <div class="trust-nums">
-        <div class="tn"><div class="tn-n">50+</div><div class="tn-l">Accompagn&eacute;s</div></div>
-        <div class="tn"><div class="tn-n">4</div><div class="tn-l">Programmes</div></div>
-        <div class="tn"><div class="tn-n">10+</div><div class="tn-l">Partenaires</div></div>
-        <div class="tn"><div class="tn-n">98%</div><div class="tn-l">Satisfaction</div></div>
+        <div class="tn"><div class="tn-n" data-chiffre="accompagnes">5</div><div class="tn-l">Accompagn&eacute;s</div></div>
+        <div class="tn"><div class="tn-n" data-chiffre="programmes">4</div><div class="tn-l">Programmes</div></div>
+        <div class="tn" data-si-partenaires hidden><div class="tn-n" data-partenaires-count>0</div><div class="tn-l">Partenaires</div></div>
+        <div class="tn"><div class="tn-n" data-chiffre="outils">4</div><div class="tn-l">Outils gratuits</div></div>
       </div>
       <a href="rendezvous.html" class="btn btn-pu">Prendre rendez-vous</a>
     </div>
+    <div data-partenaires hidden></div>
   </div>
 </section>
 
@@ -560,7 +476,8 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
         <button class="btn btn-wh ben-btn act" data-profile="particulier">Particulier</button>
         <button class="btn btn-owh ben-btn" data-profile="entreprise">Entreprise</button>
       </div>
-      <div class="tog-wrap">
+      <div class="tog-note" id="tnote">Pay&eacute; &agrave; l&rsquo;heure, sans abonnement</div>
+      <div class="tog-wrap" hidden>
         <span class="tog-lbl act" id="tlm">Mensuel</span>
         <div class="tog-sw" id="tsw"><div class="tog-knob"></div></div>
         <span class="tog-lbl" id="tly">Annuel</span>
@@ -572,52 +489,50 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
         <div class="plan-brow"></div>
         <div class="plan-name">D&eacute;couverte</div>
         <div class="plan-pw"><span class="plan-cur">&euro;</span><span class="plan-amt" id="pf">0</span></div>
-        <div class="plan-per">/ mois</div>
+        <div class="plan-per" id="per-f">pour commencer</div>
         <div class="plan-note" id="nf">&nbsp;</div>
         <div class="plan-div"></div>
         <ul class="plan-feats" id="ff">
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>1 session de diagnostic</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Acc&egrave;s aux ressources</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Outil CV IA (1 g&eacute;n&eacute;ration)</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Un appel découverte de 20 min</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Accès aux ressources</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Outil CV IA (2 générations par jour)</li>
         </ul>
         <a href="connexion.html" class="pcta pcta-gh">Commencer gratuitement</a>
       </div>
       <div class="plan pop">
         <div class="plan-brow"><span class="pop-tag">Populaire</span></div>
-        <div class="plan-name">Essentiel</div>
-        <div class="plan-pw"><span class="plan-cur">&euro;</span><span class="plan-amt" id="ps">49</span></div>
-        <div class="plan-per">/ mois</div>
+        <div class="plan-name">&Agrave; l&rsquo;heure</div>
+        <div class="plan-pw"><span class="plan-cur">&euro;</span><span class="plan-amt" id="ps">20</span></div>
+        <div class="plan-per" id="per-s">/ heure</div>
         <div class="plan-note" id="ns">&nbsp;</div>
         <div class="plan-div"></div>
         <ul class="plan-feats" id="fs">
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>2 s&eacute;ances de coaching / mois</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Bilan de comp&eacute;tences initial</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>CV IA illimit&eacute;</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Messagerie coach d&eacute;di&eacute;e</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Relecture de CV ou de lettre</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Entretien blanc</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Point d’orientation</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF9A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Facturé à la demi-heure</li>
         </ul>
-        <a href="rendezvous.html" class="pcta pcta-or">D&eacute;marrer maintenant</a>
+        <a href="rendezvous.html" class="pcta pcta-or">R&eacute;server une heure</a>
       </div>
       <div class="plan">
         <div class="plan-brow"></div>
-        <div class="plan-name">Pro</div>
-        <div class="plan-pw"><span class="plan-cur">&euro;</span><span class="plan-amt" id="pp">89</span></div>
-        <div class="plan-per">/ mois</div>
+        <div class="plan-name">Bilan de parcours</div>
+        <div class="plan-pw"><span class="plan-cur">&euro;</span><span class="plan-amt" id="pp">60</span></div>
+        <div class="plan-per" id="per-p">les 3 h</div>
         <div class="plan-note" id="np">&nbsp;</div>
         <div class="plan-div"></div>
         <ul class="plan-feats" id="fp">
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>S&eacute;ances illimit&eacute;es</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Acc&egrave;s tous programmes MySam</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Rapport de progression mensuel</li>
-          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Pr&eacute;paration enti&egrave;re candidatures</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Vos compétences et vos motivations</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Des pistes de métiers</li>
+          <li class="pf"><span class="pf-chk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Un plan d’action concret</li>
         </ul>
-        <a href="rendezvous.html" class="pcta pcta-so">D&eacute;marrer</a>
+        <a href="particuliers.html#bilan" class="pcta pcta-so">Demander mon bilan</a>
       </div>
     </div>
     <div class="pr-trust fu d2">
-      <div class="pt">Paiement s&eacute;curis&eacute; SSL</div>
-      <div class="pt">Satisfait ou rembours&eacute; 30 jours</div>
-      <div class="pt">R&eacute;siliation &agrave; tout moment</div>
-      <div class="pt">Sans engagement minimal</div>
+      <div class="pt">Tarifs de lancement pendant la b&ecirc;ta</div>
+      <div class="pt">Prix annonc&eacute; avant de commencer</div>
+      <div class="pt">Sans engagement, sauf Sur-mesure (6 mois)</div>
     </div>
   </div>
 </section>
@@ -732,18 +647,24 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   var names=document.querySelectorAll('.plan-name');
   var feats={f:document.getElementById('ff'),s:document.getElementById('fs'),p:document.getElementById('fp')};
 
+  // Tarifs : modifiables dans l'admin (data/site.json). Valeurs de secours si le fichier ne charge pas.
   var data={
     particulier:[
-      {name:'D\u00e9couverte',mo:0,yr:0,feats:['1 session de diagnostic','Acc\u00e8s aux ressources','Outil CV IA (2 g\u00e9n\u00e9rations par jour)']},
-      {name:'Essentiel',mo:49,yr:39,feats:['2 s\u00e9ances coaching / mois','Bilan de comp\u00e9tences initial','CV IA illimit\u00e9','Messagerie coach d\u00e9di\u00e9e']},
-      {name:'Pro',mo:89,yr:71,feats:['S\u00e9ances illimit\u00e9es','Acc\u00e8s tous programmes','Rapport de progression','Pr\u00e9paration enti\u00e8re candidatures']}
+      {nom:'D\u00e9couverte',prix:0,unite:'pour commencer',points:['Un appel d\u00e9couverte de 20 min','Acc\u00e8s aux ressources','Outil CV IA (2 g\u00e9n\u00e9rations par jour)'],bouton:'Commencer gratuitement',lien:'connexion.html'},
+      {nom:'\u00c0 l\u2019heure',prix:20,unite:'/ heure',points:['Relecture de CV ou de lettre','Entretien blanc','Point d\u2019orientation','Factur\u00e9 \u00e0 la demi-heure'],bouton:'R\u00e9server une heure',lien:'rendezvous.html'},
+      {nom:'Bilan de parcours',prix:60,unite:'les 3 h',points:['Vos comp\u00e9tences et vos motivations','Des pistes de m\u00e9tiers','Un plan d\u2019action concret'],bouton:'Demander mon bilan',lien:'particuliers.html#bilan'}
     ],
     entreprise:[
-      {name:'Diagnostic',mo:0,yr:0,feats:['Audit RH initial gratuit','Recommandations pratiques','Devis d\u00e9taill\u00e9']},
-      {name:'Accompagnement',mo:199,yr:159,feats:['Accompagnement d\'\u00e9quipe','Ateliers th\u00e9matiques','Support strat\u00e9gique mensuel','Formation incluse']},
-      {name:'Sur-mesure',mo:399,yr:319,feats:['Accompagnement d\u00e9di\u00e9 full-time','Coaching dirigeants','Tableaux de bord &amp; reporting','Support prioritaire 7j/7']}
+      {nom:'Diagnostic',prix:99,unite:'une fois',points:['Audit RH initial','Recommandations pratiques','Devis d\u00e9taill\u00e9','D\u00e9duit si vous continuez avec nous'],bouton:'Demander un diagnostic',lien:'contact.html'},
+      {nom:'Accompagnement',prix:199,prixAnnuel:159,unite:'/ mois',points:['Accompagnement d\u2019\u00e9quipe','Ateliers th\u00e9matiques','Support strat\u00e9gique mensuel','Formation incluse'],bouton:'D\u00e9marrer maintenant',lien:'contact.html'},
+      {nom:'Sur-mesure',prix:289,prixAnnuel:231,unite:'/ mois',points:['Tout l\u2019Accompagnement','Cr\u00e9ation ou refonte de votre site','Am\u00e9liorations du site chaque mois','Coaching dirigeants','Engagement de 6 mois'],bouton:'D\u00e9marrer',lien:'contact.html'}
     ]
   };
+  var pers={f:document.getElementById('per-f'),s:document.getElementById('per-s'),p:document.getElementById('per-p')};
+  var ctas=document.querySelectorAll('.plans .plan .pcta');
+  var togWrap=document.querySelector('.tog-wrap');
+  function escH(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function safeLink(u){u=String(u||'');return /^(https?:\/\/|mailto:|tel:)/.test(u)||/^[\w\-]+\.html(#[\w\-]+)?$/.test(u)?u:'rendezvous.html';}
 
   function lerp(a,b,t){return Math.round(a+(b-a)*t);}
   function easeOut(t){return 1-Math.pow(1-t,3);}
@@ -756,21 +677,34 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   function chk(col){return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';}
 
   function render(p,yr){
-    var set=data[p];
+    var set=data[p]||[];
+    var hasYear=set.some(function(pl){return pl.prixAnnuel>0;});
+    if(!hasYear)yr=yearly=false;
+    if(togWrap)togWrap.hidden=!hasYear;
+    var tnote=document.getElementById('tnote');if(tnote)tnote.hidden=hasYear;
     var cols=['f','s','p'];
     var colors=['#A78BFA','#FF9A5C','#A78BFA'];
-    set.forEach(function(pl,i){
-      if(names[i])names[i].innerHTML=pl.name;
+    set.slice(0,3).forEach(function(pl,i){
+      if(names[i])names[i].textContent=pl.nom;
       var amtEl=amts[cols[i]];var noteEl=notes[cols[i]];
-      var from=parseInt(amtEl.textContent,10)||0;var to=yr?pl.yr:pl.mo;
+      var from=parseInt(amtEl.textContent,10)||0;
+      var to=Math.round(Number((yr&&pl.prixAnnuel)?pl.prixAnnuel:pl.prix)||0);
       animNum(amtEl,from,to);
-      noteEl.textContent=(yr&&pl.yr>0)?'Factur\u00e9 '+(pl.yr*12)+'\u00a0\u20ac/an':'\u00a0';
-      if(feats[cols[i]]){feats[cols[i]].innerHTML=pl.feats.map(function(f){return'<li class="pf"><span class="pf-chk">'+chk(colors[i])+'</span>'+f+'</li>';}).join('');}
+      if(pers[cols[i]])pers[cols[i]].textContent=pl.unite||'\u00a0';
+      noteEl.textContent=(yr&&pl.prixAnnuel>0)?'Factur\u00e9 '+(pl.prixAnnuel*12)+'\u00a0\u20ac/an':'\u00a0';
+      if(feats[cols[i]]){feats[cols[i]].innerHTML=(pl.points||[]).map(function(f){return'<li class="pf"><span class="pf-chk">'+chk(colors[i])+'</span>'+escH(f)+'</li>';}).join('');}
+      if(ctas[i]&&pl.bouton){ctas[i].textContent=pl.bouton;ctas[i].setAttribute('href',safeLink(pl.lien));}
     });
     tsw.classList.toggle('yr',yr);tlm.classList.toggle('act',!yr);tly.classList.toggle('act',yr);
   }
 
   render(profile,yearly);
+  fetch('data/site.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    var t=d&&d.tarifs;
+    if(t&&Array.isArray(t.particulier)&&t.particulier.length)data.particulier=t.particulier;
+    if(t&&Array.isArray(t.entreprise)&&t.entreprise.length)data.entreprise=t.entreprise;
+    render(profile,yearly);
+  }).catch(function(){});
   tsw.addEventListener('click',function(){yearly=!yearly;render(profile,yearly);});
   tlm.addEventListener('click',function(){if(yearly){yearly=false;render(profile,false);}});
   tly.addEventListener('click',function(){if(!yearly){yearly=true;render(profile,true);}});
@@ -782,130 +716,8 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   if(window.MySamAvis)MySamAvis.render(document.getElementById('avis-list'),document.getElementById('avis'));
 })();
 
-// ===== CLARK CHATBOT IA =====
-(function(){
-  var WORKER_URL='https://mysam.samuel-mauviard.workers.dev';
-  var useAI=(WORKER_URL.indexOf('TON-WORKER')===-1);
-
-  var btn=document.getElementById('clark-btn');
-  var modal=document.getElementById('clark-modal');
-  var close=document.getElementById('clark-close');
-  var msgsEl=document.getElementById('clark-msgs');
-  var optsEl=document.getElementById('clark-opts-zone');
-  var history=[];
-  var started=false;
-
-  var CLARK_SYSTEM='Tu es Clark, le guide sympathique de MySam. Tu aides les visiteurs \u00e0 trouver le bon service. MySam propose : 1) Outils carri\u00e8re gratuits : scorer son CV, cr\u00e9er son CV avec l\u2019IA, s\u2019entra\u00eener \u00e0 l\u2019entretien (page particuliers.html), 2) Faire le point sur son parcours et bilan de comp\u00e9tences avec un expert MySam (payant, sur RDV), 3) Pr\u00e9paration aux candidatures (RDV), 4) Solutions RH pour entreprises (contact), 5) Programme Zodiac pour personnes tr\u00e8s \u00e9loign\u00e9es de l\'emploi, 6) Aurora pour petits commerces. Sois chaleureux, bref (2-3 phrases max par r\u00e9ponse), et propose toujours une action concr\u00e8te avec un lien ou une suggestion.';
-
-  var flows={
-    start:{msg:'Salut\u00a0! Je suis Clark, le guide MySam\u00a0\ud83d\udd77\ufe0f\nQu\'est-ce qui t\'am\u00e8ne\u00a0?',options:[{txt:'Je cherche un emploi',next:'emploi'},{txt:'Je veux am\u00e9liorer mon profil',next:'profil'},{txt:'Mon entreprise a besoin d\'aide',next:'entreprise'},{txt:'Mon commerce a besoin de visibilit\u00e9',next:'aurora'},{txt:'Je suis loin de l\'emploi',next:'zodiac'}]},
-    emploi:{msg:'Super\u00a0! Commençons par ton CV.\nTu as un CV \u00e0 optimiser\u00a0?',options:[{txt:'Oui, je veux l\'optimiser avec l\'IA',next:'_cv'},{txt:'Non, je pars de z\u00e9ro',next:'_cv'},{txt:'Je veux me pr\u00e9parer aux entretiens',next:'_rdv'}]},
-    profil:{msg:'Bonne d\u00e9cision\u00a0!\nPar o\u00f9 tu veux commencer\u00a0?',options:[{txt:'G\u00e9n\u00e9rer mon CV avec l\'IA',next:'_cv'},{txt:'Faire un bilan de comp\u00e9tences',next:'_rdv'},{txt:'Pr\u00e9parer mes candidatures',next:'_rdv'}]},
-    entreprise:{msg:'MySam accompagne aussi les entreprises\u00a0\ud83c\udfe2\nContacte-nous pour un devis personnalis\u00e9\u00a0!',options:[{txt:'Aller sur la page contact',next:'_contact'},{txt:'Retour au d\u00e9but',next:'start'}]},
-    aurora:{msg:'Aurora est parfait pour votre commerce\u00a0\ud83c\udf1f\nTransformez votre pr\u00e9sence physique !',options:[{txt:'D\u00e9couvrir Aurora',next:'_aurora'},{txt:'Nous contacter',next:'_contact'}]},
-    zodiac:{msg:'Le Programme Zodiac est fait pour toi\u00a0\ud83c\udf1f\nNous travaillons avec Mission Locale, CAP Emploi, CCAS...',options:[{txt:'En savoir plus sur Zodiac',next:'_zodiac'},{txt:'Nous contacter directement',next:'_contact'}]},
-    '_cv':{msg:'\u00c0 tout de suite\u00a0! Clique ci-dessous pour acc\u00e9der \u00e0 l\'outil CV\u00a0:',options:[{txt:'\ud83d\udcc4 Aller sur le g\u00e9n\u00e9rateur CV',next:'__acc'},{txt:'Autre question',next:'start'}]},
-    '_rdv':{msg:'Prends rendez-vous en ligne, c\'est rapide\u00a0!',options:[{txt:'\ud83d\udcc5 Prendre rendez-vous',next:'__rdv'},{txt:'Autre question',next:'start'}]},
-    '_aurora':{msg:'Allez d\u00e9couvrir la page Aurora d\u00e8s maintenant\u00a0!',options:[{txt:'\ud83c\udf1f Acc\u00e9der \u00e0 Aurora',next:'__aurora'},{txt:'Autre question',next:'start'}]},
-    '_contact':{msg:'Tu peux nous \u00e9crire \u00e0 mysam.officiel@gmail.com\nou appeler le 06\u00a069\u00a025\u00a053\u00a004.',options:[{txt:'\u2709\ufe0f Page contact',next:'__contact'},{txt:'Retour',next:'start'}]},
-    '_zodiac':{msg:'Le programme Zodiac est d\u00e9crit sur la page d\'accueil, section Zodiac.\nNous contacter\u00a0: 06\u00a069\u00a025\u00a053\u00a004',options:[{txt:'Nous contacter',next:'__contact'},{txt:'Retour',next:'start'}]}
-  };
-
-  function addMsg(txt,cls,isTyping){
-    var d=document.createElement('div');
-    d.className='clark-msg '+cls;
-    if(isTyping){d.innerHTML='<div class="clark-typing"><div class="clark-dot"></div><div class="clark-dot"></div><div class="clark-dot"></div></div>';msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;return d;}
-    d.style.whiteSpace='pre-line';d.textContent=txt;
-    msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;
-    return d;
-  }
-
-  function showOptions(options){
-    optsEl.className='clark-opts';
-    optsEl.innerHTML='';
-    options.forEach(function(o){
-      var b=document.createElement('button');
-      b.className='clark-opt';b.textContent=o.txt;
-      b.addEventListener('click',function(){
-        addMsg(o.txt,'user');
-        optsEl.innerHTML='';
-        if(o.next==='__acc'){window.location.href='particuliers.html#cv';}
-        else if(o.next==='__rdv'){window.location.href='rendezvous.html';}
-        else if(o.next==='__aurora'){window.location.href='aurora.html';}
-        else if(o.next==='__contact'){window.location.href='contact.html';}
-        else if(o.next==='__zodiac'){window.location.href='zodiac.html';}
-        else if(o.next==='__entreprises'){window.location.href='entreprises.html';}
-        else if(o.next==='__commerces'){window.location.href='commerces.html';}
-        else{showFlow(o.next);}
-      });
-      optsEl.appendChild(b);
-    });
-  }
-
-  function showFlow(key){
-    var f=flows[key];if(!f)return;
-    var typing=addMsg('','bot',true);
-    setTimeout(function(){
-      msgsEl.removeChild(typing);
-      addMsg(f.msg,'bot');
-      if(f.options)showOptions(f.options);
-    },600);
-  }
-
-  async function sendAI(userMsg){
-    history.push({role:'user',content:userMsg});
-    var typing=addMsg('','bot',true);
-    optsEl.innerHTML='';
-    try{
-      var res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:300,system:CLARK_SYSTEM,messages:history})});
-      var d=await res.json();
-      var reply=d.content[0].text;
-      history.push({role:'assistant',content:reply});
-      msgsEl.removeChild(typing);
-      addMsg(reply,'bot');
-      optsEl.className='clark-input-row';
-      optsEl.innerHTML='<input class="clark-input" id="clark-text" placeholder="Votre question..." /><button class="clark-send" id="clark-sendbtn">Envoyer</button>';
-      document.getElementById('clark-text').addEventListener('keypress',function(e){if(e.key==='Enter')sendFromInput();});
-      document.getElementById('clark-sendbtn').addEventListener('click',sendFromInput);
-    }catch(e){
-      msgsEl.removeChild(typing);
-      addMsg('Hmm, je n\'arrive pas \u00e0 r\u00e9pondre. Essaie de nous contacter directement\u00a0: 06 69 25 53 04','bot');
-    }
-  }
-
-  function sendFromInput(){
-    var inp=document.getElementById('clark-text');
-    if(!inp||!inp.value.trim())return;
-    addMsg(inp.value,'user');
-    var msg=inp.value;inp.value='';
-    sendAI(msg);
-  }
-
-  function initChat(){
-    if(useAI){
-      optsEl.className='clark-input-row';
-      optsEl.innerHTML='<input class="clark-input" id="clark-text" placeholder="Votre question..." /><button class="clark-send" id="clark-sendbtn">Envoyer</button>';
-      document.getElementById('clark-text').addEventListener('keypress',function(e){if(e.key==='Enter')sendFromInput();});
-      document.getElementById('clark-sendbtn').addEventListener('click',sendFromInput);
-      var typing=addMsg('','bot',true);
-      setTimeout(function(){
-        msgsEl.removeChild(typing);
-        addMsg('Salut\u00a0! Je suis Clark, le guide MySam\u00a0\ud83d\udd77\ufe0f\nPosez-moi votre question ou dites-moi ce dont vous avez besoin\u00a0!','bot');
-        history.push({role:'assistant',content:'Bonjour\u00a0! Je suis Clark. Comment puis-je vous aider\u00a0?'});
-      },800);
-    }else{
-      showFlow('start');
-    }
-  }
-
-  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}});
-  btn.addEventListener('click',function(){
-    modal.classList.toggle('open');
-    if(!started&&modal.classList.contains('open')){started=true;initChat();}
-  });
-  close.addEventListener('click',function(){modal.classList.remove('open');});
-})();
 </script>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
 </body>
 </html>
