@@ -119,9 +119,9 @@
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body)
-      }).then(function (r) { return r.json(); })
-        .then(function (d) { return d && String(d.success) === "true"; })
-        .catch(function () { return false; });
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d = d || {}; d._http = r.status; return d; }); })
+        .then(function (d) { send.last = String(d.success) === "true" ? "" : ("FormSubmit : " + (d.message || ("erreur " + d._http))); return String(d.success) === "true"; })
+        .catch(function () { send.last = "le navigateur n’a pas pu joindre FormSubmit"; return false; });
     });
   }
   function mailto(sujet, texte) {

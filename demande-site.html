@@ -377,7 +377,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       }
       var txt=Object.keys(ch).map(function(k){return k+" : "+ch[k];}).join("\n")+"\n\n"+E.nom.value.trim()+"\n"+E.email.value.trim();
       var href="mailto:mysam.officiel@gmail.com?subject="+encodeURIComponent(sujet)+"&body="+encodeURIComponent(txt);
-      say('La demande n’est pas partie. <a href="'+href+'">Envoyez-la par e-mail</a> (tout est déjà rempli) ou appelez le 06 69 25 53 04.',"bad");
+      say('La demande n’est pas partie'+(MySam.send.last?' ('+esc(MySam.send.last)+')':'')+'. <a href="'+href+'">Envoyez-la par e-mail</a> (tout est déjà rempli) ou appelez le 06 69 25 53 04.',"bad");
     });
   });
 
