@@ -120,18 +120,26 @@
   function send(o) {
     // o = { sujet, email, champs: { Nom: "...", Message: "..." } }
     return data("site").then(function (site) {
-      var dest = (site && site.contact && site.contact.formulaire) || EMAIL;
-      var body = { _subject: o.sujet || "Message depuis my-sam.pro", _template: "table", _captcha: "false" };
+      var c = (site && site.contact) || {};
+      var dest = c.formulaire || EMAIL;
+      var key = c.web3forms || "";
+      var body = key ? { access_key: key, subject: o.sujet || "Message depuis my-sam.pro" }
+                     : { _subject: o.sujet || "Message depuis my-sam.pro", _template: "table", _captcha: "false" };
       if (o.email) body.email = o.email;
       Object.keys(o.champs || {}).forEach(function (k) { body[k] = o.champs[k]; });
       body["Page"] = location.pathname.split("/").pop() || "index.html";
-      return fetch("https://formsubmit.co/ajax/" + dest, {
+      var nom = key ? "Web3Forms" : "FormSubmit";
+      return fetch(key ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + dest, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body)
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d = d || {}; d._http = r.status; return d; }); })
-        .then(function (d) { send.last = String(d.success) === "true" ? "" : ("FormSubmit : " + (d.message || ("erreur " + d._http))); return String(d.success) === "true"; })
-        .catch(function () { send.last = "le navigateur n’a pas pu joindre FormSubmit"; return false; });
+        .then(function (d) {
+          var okk = String(d.success) === "true";
+          send.last = okk ? "" : (nom + " : " + (d.message || (d.body && d.body.message) || ("erreur " + d._http)));
+          return okk;
+        })
+        .catch(function () { send.last = "le navigateur n’a pas pu joindre " + nom; return false; });
     });
   }
   function mailto(sujet, texte) {
