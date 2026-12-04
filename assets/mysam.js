@@ -46,9 +46,11 @@
     ".msb-ptns li a,.msb-ptns li span{display:flex;align-items:center;gap:10px;color:#3B1F6B;text-decoration:none;font:600 15px/1.3 Inter,system-ui,sans-serif}" +
     ".msb-ptns img{height:44px;width:auto;max-width:140px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .2s,opacity .2s}" +
     ".msb-ptns a:hover img{filter:none;opacity:1}" +
-    "a.logo:has(.msb-beta){text-decoration:none}.msb-word{white-space:nowrap}" +
-    "@media(max-width:420px){.msb-beta{font-size:9px;padding:1px 5px;margin-left:5px}.logo-text+.msb-beta{display:table;margin:3px 0 0}}" +
-    "@media(max-width:380px){a.logo:has(>img+.msb-beta){flex-direction:column;align-items:flex-start;gap:2px}a.logo>img+.msb-beta{margin-left:0}a.logo:has(.msb-beta)>div>div+div{display:none}.msb-word{white-space:normal}.msb-word .msb-beta{display:table;margin:2px 0 0}}" +
+    "a.logo:has(.msb-beta){text-decoration:none}" +
+    ".msb-row,.msb-word{display:flex;align-items:center;gap:6px;white-space:nowrap}.msb-row .msb-beta,.msb-word .msb-beta{margin-left:0}" +
+    "@media(max-width:420px){.msb-beta{font-size:9px;padding:1px 5px;margin-left:5px}.msb-row,.msb-word{gap:5px}}" +
+    "@media(max-width:340px){.msb-row{flex-direction:column;align-items:flex-start;gap:2px}a.logo:has(.msb-row) .logo-sub{display:none}}" +
+    "@media(max-width:380px){.msb-word{flex-direction:column;align-items:flex-start;gap:2px}a.logo:has(.msb-word)>div>div+div{display:none}}" +
     "[data-realisations][hidden],[data-si-partenaires][hidden]{display:none!important}";
   document.head.appendChild(css);
 
@@ -61,7 +63,15 @@
     b.textContent = "Bêta";
     b.title = "Lancement test : le site s’améliore avec vos retours";
     var txt = logo.querySelector(".logo-text");
-    if (txt) { txt.insertAdjacentElement("afterend", b); return; }
+    if (txt) {
+      // la pastille se place à droite du mot « MySam », sur la même ligne : la ligne « Conseil & Service » reste visible
+      var row = document.createElement("span");
+      row.className = "msb-row";
+      txt.parentNode.insertBefore(row, txt);
+      row.appendChild(txt);
+      row.appendChild(b);
+      return;
+    }
     // logo écrit en texte simple : la pastille va juste après le mot « MySam »
     var word = [].filter.call(logo.querySelectorAll("div,span,b,strong"), function (e) { return e.children.length === 0 && e.textContent.trim() === "MySam"; })[0];
     if (word) { word.classList.add("msb-word"); word.appendChild(b); }

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indépendants et micro-entrepreneurs — MySam</title>
+<meta name="description" content="Un site vitrine, de la visibilité et un accompagnement simple pour les micro-entrepreneurs, indépendants et petits commerces. À partir de 290 €.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --dp: #3B1F6B; --mp: #5A2FA3; --sp: #7B4FCF;
+        --ll: #EDE7FF; --lm: #C9B8F0;
+        --or: #FF6B35; --oh: #E85520;
+        --wh: #FFFFFF; --ow: #FAF9FF;
+        --td: #1A1030; --tm: #4A3870; --tl: #8270AA;
+        --bd: #E0D8F5;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;line-height:1.6;color:#333;background:#fff}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px}
+    a{text-decoration:none}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .25s ease;white-space:nowrap}
+    .btn-or{background:var(--or);color:var(--wh)}.btn-or:hover{background:var(--oh);transform:translateY(-2px)}
+    .btn-pu{background:var(--mp);color:var(--wh)}.btn-pu:hover{background:var(--dp);transform:translateY(-2px)}
+
+    .nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:box-shadow .3s}
+    .nav.s{box-shadow:0 4px 32px rgba(59,31,107,.10)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+    .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .logo-mark{width:40px;height:40px;border-radius:8px;overflow:hidden}
+    .logo-img{width:40px;height:40px;object-fit:contain;display:block}
+    .logo-text{font-weight:700;font-size:1.2rem;color:var(--dp)}
+    .logo-sub{font-size:.65rem;color:var(--tl);font-weight:400;letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1}
+    .nav-links{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;list-style:none}
+    .nav-links a{padding:8px 14px;border-radius:8px;font-size:.9rem;font-weight:500;color:var(--tm);transition:all .2s}
+    .nav-links a:hover,.nav-links a.act{color:var(--mp);background:var(--ll)}
+    .nav-acts{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .nav-login{font-size:.875rem;font-weight:500;color:var(--mp);padding:8px 12px;border-radius:8px;transition:all .2s}
+    .nav-login:hover{background:var(--ll)}
+    .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;border:none;background:none}
+    .hburg span{display:block;width:22px;height:2px;background:var(--dp);border-radius:2px}
+    @media(max-width:768px){.nav-links,.nav-login{display:none}.hburg{display:flex}}
+    main{padding-top:72px}
+
+    .hero{background:linear-gradient(135deg,var(--dp) 0%,var(--or) 100%);color:#fff;padding:clamp(3rem,10vw,5rem) 2rem;text-align:center}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,3.2rem);font-weight:700;margin-bottom:1rem}
+    .hero-subtitle{font-size:clamp(1rem,3vw,1.2rem);color:rgba(255,255,255,.92);max-width:640px;margin:0 auto 2rem}
+
+    .steps{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow)}
+    .section-title{text-align:center;font-size:clamp(1.8rem,5vw,2.4rem);color:var(--dp);margin-bottom:1rem;font-weight:700}
+    .section-sub{text-align:center;color:var(--tm);max-width:600px;margin:0 auto 3rem;font-size:1rem}
+    .real-cta{text-align:center;margin-top:2.5rem}
+    .real-cta[hidden]{display:none}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+    .step-card{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:2rem;text-align:center;box-shadow:0 4px 20px rgba(74,26,111,.08);transition:transform .3s,box-shadow .3s}
+    .step-card:hover{transform:translateY(-8px);box-shadow:0 10px 30px rgba(74,26,111,.18)}
+    .step-icon{font-size:2.8rem;margin-bottom:1rem}
+    .step-card h3{font-size:1.15rem;color:var(--dp);margin-bottom:.7rem;font-weight:700}
+    .step-card p{font-size:.9rem;color:var(--tm);line-height:1.6}
+
+    .why{padding:clamp(3rem,8vw,4rem) 2rem;max-width:760px;margin:0 auto;text-align:center}
+    .why p{font-size:1rem;line-height:1.8;color:#333;margin-bottom:1.2rem}
+    .why strong{color:var(--oh)}
+
+    .cta{background:var(--dp);color:#fff;padding:clamp(3rem,8vw,5rem) 2rem;text-align:center}
+    .cta h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:1rem;font-weight:700}
+    .cta p{font-size:1.05rem;margin-bottom:2rem;color:rgba(255,255,255,.9);max-width:600px;margin-left:auto;margin-right:auto}
+
+    footer{background:var(--td);color:rgba(255,255,255,.75);padding:60px 0 28px}
+    .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:48px}
+    .ft-brand .logo-text{color:var(--wh)}
+    .ft-brand>p{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:260px;margin-top:10px}
+    .ft-social{display:flex;gap:10px;margin-top:16px}
+    .soc{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:.82rem;color:rgba(255,255,255,.6);cursor:pointer;transition:all .2s;text-decoration:none}
+    .soc:hover{background:var(--mp);border-color:var(--mp);color:var(--wh)}
+    .ft-col h4{font-size:.85rem;font-weight:700;color:var(--wh);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+    .ft-col ul{display:flex;flex-direction:column;gap:10px;list-style:none}
+    .ft-col ul a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s}
+    .ft-col ul a:hover{color:var(--lm)}
+    .ft-contacts{display:flex;flex-direction:column;gap:12px}
+    .fci{display:flex;align-items:flex-start;gap:10px}
+    .fci-ico{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+    .fci strong{display:block;font-size:.78rem;font-weight:600;color:var(--wh)}
+    .fci span{font-size:.78rem;color:rgba(255,255,255,.45)}
+    .ft-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .ft-bot p{font-size:.78rem;color:rgba(255,255,255,.3)}
+    .ft-links{display:flex;gap:20px}
+    .ft-links a{font-size:.78rem;color:rgba(255,255,255,.3);transition:color .2s}
+    .ft-links a:hover{color:rgba(255,255,255,.7)}
+    @media(max-width:1024px){.ft-grid{grid-template-columns:1fr 1fr;gap:28px}}
+    @media(max-width:768px){.ft-grid{grid-template-columns:1fr;gap:24px}}
+    .ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+    .ind-card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--bd);border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(74,26,111,.08)}
+    .ind-card h3{font-size:1.15rem;color:var(--dp);margin-bottom:.7rem;font-weight:700}
+    .ind-card p{font-size:.92rem;color:var(--tm);line-height:1.65;flex:1}
+    .ind-card .lnk{margin-top:1.1rem;font-weight:700;font-size:.9rem;color:var(--mp)}
+    .ind-card .lnk:hover{color:var(--oh)}
+    .ind-price{max-width:760px;margin:0 auto;background:#fff;border:2px solid var(--bd);border-radius:20px;padding:clamp(1.5rem,5vw,2.5rem);text-align:center;box-shadow:0 4px 20px rgba(74,26,111,.08)}
+    .ind-price .big{font-size:clamp(2rem,8vw,2.8rem);font-weight:800;color:var(--dp);line-height:1.1}
+    .ind-price .big small{font-size:.9rem;font-weight:500;color:var(--tm)}
+    .ind-price p{color:var(--tm);margin:.8rem auto 0;max-width:560px}
+    .ind-price .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.6rem}
+    .ind-price .btn{white-space:normal;text-align:center;justify-content:center}
+    .faq{max-width:760px;margin:0 auto;padding:clamp(3rem,8vw,4rem) 2rem}
+    .faq details{border:1.5px solid var(--bd);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;background:#fff}
+    .faq summary{cursor:pointer;font-weight:600;color:var(--dp)}
+    .faq details p{margin-top:.7rem;color:var(--tm);font-size:.95rem;line-height:1.7}
+    .hero .btn{white-space:normal;text-align:center;justify-content:center}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+    .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}.btn-ghost:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+    @media(max-width:480px){.steps,.hero,.cta{padding-left:1.2rem;padding-right:1.2rem}.faq{padding-left:1.2rem;padding-right:1.2rem}}
+</style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+      <div class="container">
+        <div class="nav-in">
+          <a href="index.html" class="logo">
+            <div class="logo-mark"><img src="assets/Logo MySam.png" alt="MySam" class="logo-img"/></div>
+            <div><span class="logo-text">MySam</span><span class="logo-sub">Conseil &amp; Service</span></div>
+          </a>
+          <ul class="nav-links">
+            <li><a href="particuliers.html">Particuliers</a></li>
+            <li><a href="entreprises.html">Entreprises</a></li>
+            <li><a href="commerces.html">Commerces</a></li>
+            <li><a href="actualites.html">Actualit&eacute;s</a></li>
+            <li><a href="ia.html">MySam IA</a></li>
+          </ul>
+          <div class="nav-acts">
+            <a href="connexion.html" class="nav-login">Se connecter</a>
+            <a href="contact.html" class="btn btn-or">Contactez-nous</a>
+          </div>
+          <button class="hburg" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-eyebrow">🚀 Indépendants</div>
+            <h1>Micro-entrepreneurs, indépendants, petits commerces&nbsp;: <br/>votre activité mérite d&rsquo;être visible.</h1>
+            <p class="hero-subtitle">MySam crée votre site vitrine, améliore votre présence en ligne et vous accompagne pour vos premières embauches. Simple, à prix annoncé, sans jargon.</p>
+            <div class="hero-ctas">
+                <a href="demande-site.html" class="btn btn-or">Faire ma demande de site &rarr;</a>
+                <a href="rendezvous.html" class="btn btn-ghost">Prendre rendez-vous</a>
+            </div>
+        </section>
+
+        <section class="steps">
+            <h2 class="section-title">Ce que MySam peut faire pour vous</h2>
+            <p class="section-sub">Des services concrets, que vous choisissez selon votre besoin du moment.</p>
+            <div class="ind-grid">
+                <div class="ind-card">
+                    <div class="step-icon">🌐</div>
+                    <h3>Un site vitrine clair</h3>
+                    <p>Une présentation de votre activité, de vos services et de vos coordonnées, livrée en 7&nbsp;jours après réception de vos éléments. Vous ajoutez uniquement les options utiles&nbsp;: prise de rendez-vous, fiche Google, version anglaise, etc.</p>
+                    <a href="demande-site.html" class="lnk">Composer ma demande &rarr;</a>
+                </div>
+                <div class="ind-card">
+                    <div class="step-icon">📣</div>
+                    <h3>Communication et visibilité</h3>
+                    <p>Réseaux sociaux, supports et identité visuelle&nbsp;: MySam vous aide à être trouvé et à donner une image cohérente de votre activité.</p>
+                    <a href="communication.html" class="lnk">Voir Communication &amp; Digital &rarr;</a>
+                </div>
+                <div class="ind-card">
+                    <div class="step-icon">🤝</div>
+                    <h3>Votre première embauche</h3>
+                    <p>Définir le poste, rédiger l&rsquo;annonce, structurer le recrutement et l&rsquo;accueil&nbsp;: un appui RH adapté à une très petite structure.</p>
+                    <a href="rh-conseil.html" class="lnk">Voir RH &amp; Conseil &rarr;</a>
+                </div>
+                <div class="ind-card">
+                    <div class="step-icon">🏪</div>
+                    <h3>Un commerce de proximité</h3>
+                    <p>Vous recevez du public&nbsp;? Aurora analyse votre point de vente, forme vos équipes et crée vos supports visuels.</p>
+                    <a href="commerces.html" class="lnk">Découvrir Aurora &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="steps" style="background:#fff">
+            <h2 class="section-title">Un site, deux façons de le financer</h2>
+            <p class="section-sub">Le prix et le délai s&rsquo;affichent en direct pendant que vous choisissez vos options.</p>
+            <div class="ind-price">
+                <div class="big"><span data-opt="base">290&nbsp;&euro;</span> <small>en paiement unique</small></div>
+                <p>Ou un abonnement de <strong><span data-opt="abo">29&nbsp;&euro;</span> par mois</strong> (<span data-opt="an">290&nbsp;&euro;</span> par an) qui inclut l&rsquo;hébergement, les sauvegardes, des modifications chaque mois et une assistance par e-mail. Tarif de lancement pendant la bêta.</p>
+                <div class="btns">
+                    <a href="demande-site.html" class="btn btn-or">Faire ma demande de site &rarr;</a>
+                    <a href="sites-web.html#independants" class="btn btn-pu">Voir le détail des formules</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq">
+            <h2 class="section-title">Questions fréquentes</h2>
+            <details><summary>Que se passe-t-il après l&rsquo;envoi de ma demande&nbsp;?</summary><p>MySam vous recontactera par e-mail pour confirmer votre demande et vous indiquer les éléments à transmettre (logo, photos, informations sur votre activité).</p></details>
+            <details><summary>Dans quel délai mon site sera-t-il prêt&nbsp;?</summary><p>Le délai de 7&nbsp;jours démarre à la réception de vos éléments. Chaque option supplémentaire peut ajouter quelques jours&nbsp;; le total est affiché avant l&rsquo;envoi de votre demande.</p></details>
+            <details><summary>Dois-je avoir tous mes éléments avant de faire ma demande&nbsp;?</summary><p>Non. Vous pouvez envoyer votre demande dès maintenant et transmettre vos éléments ensuite, par e-mail.</p></details>
+            <details><summary>Paiement unique ou abonnement&nbsp;?</summary><p>Le paiement unique convient si vous gérez votre site vous-même. L&rsquo;abonnement convient si vous souhaitez des modifications régulières et un suivi, sans coût de départ supplémentaire.</p></details>
+            <details><summary>Je ne sais pas quelles options choisir.</summary><p>Faites votre demande en indiquant votre activité, ou prenez rendez-vous&nbsp;: MySam vous conseillera selon votre situation.</p></details>
+        </section>
+
+        <section class="cta">
+            <h2>Parlons de votre activité</h2>
+            <p>Un échange suffit pour savoir par où commencer.</p>
+            <div class="hero-ctas">
+                <a href="rendezvous.html" class="btn btn-or">Prendre rendez-vous &rarr;</a>
+                <a href="contact.html" class="btn btn-ghost">Nous écrire</a>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+      <div class="container">
+        <div class="ft-grid">
+          <div class="ft-brand">
+            <a href="index.html" class="logo"><div class="logo-mark"><img src="assets/Logo MySam.png" class="logo-img" alt="MySam"/></div><div><span class="logo-text">MySam</span><span class="logo-sub" style="color:rgba(255,255,255,.4)">Conseil &amp; Service</span></div></a>
+            <p>MySam accompagne entreprises, particuliers et publics fragilis&eacute;s vers des solutions concr&egrave;tes, humaines et durables.</p>
+            <div class="ft-social"><a href="#" class="soc">in</a><a href="#" class="soc">𝕏</a><a href="#" class="soc">f</a><a href="#" class="soc">●</a></div>
+          </div>
+          <div class="ft-col"><h4>Univers</h4><ul><li><a href="particuliers.html">Particuliers</a></li><li><a href="entreprises.html">Entreprises</a></li><li><a href="commerces.html">Commerces</a></li><li><a href="actualites.html">Actualit&eacute;s</a></li><li><a href="ia.html">MySam IA</a></li></ul></div>
+          <div class="ft-col"><h4>Ressources</h4><ul><li><a href="aurora-en-detail.html">Aurora en d&eacute;tail</a></li><li><a href="connexion.html">Espace client</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div class="ft-col"><h4>Nous contacter</h4><div class="ft-contacts"><div class="fci"><div class="fci-ico">📍</div><div><strong>Adresse</strong><span>France &mdash; pr&eacute;sentiel &amp; distanciel</span></div></div><div class="fci"><div class="fci-ico">✉️</div><div><strong>Email</strong><span>mysam.officiel@gmail.com</span></div></div><div class="fci"><div class="fci-ico">📞</div><div><strong>T&eacute;l&eacute;phone</strong><span>06 69 25 53 04</span></div></div></div></div>
+        </div>
+        <div class="ft-bot"><p>&copy; 2025 MySam Conseil &amp; Service. Tous droits r&eacute;serv&eacute;s.</p><div class="ft-links"><a href="mentions-legales.html">Mentions l&eacute;gales</a><a href="politique-confidentialite.html">Confidentialit&eacute;</a><a href="cgu.html">CGU</a></div></div>
+      </div>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      var nb=document.getElementById('navbar');
+      window.addEventListener('scroll',function(){nb.classList.toggle('s',window.scrollY>20);});
+    });
+    </script>
+<script src="assets/nav-mobile.js"></script>
+<script src="assets/mysam.js"></script>
+<script>
+(function(){
+  function eur(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f")+"\u00a0\u20ac";}
+  if(!window.MySam)return;
+  MySam.data("options-sites").then(function(d){
+    if(!d||!d.base||!d.abonnement)return;
+    [].forEach.call(document.querySelectorAll("[data-opt]"),function(el){
+      var k=el.getAttribute("data-opt");
+      if(k==="base")el.textContent=eur(d.base.prix);
+      if(k==="abo")el.textContent=eur(d.abonnement.prixMois);
+      if(k==="an")el.textContent=eur(d.abonnement.prixAn);
+    });
+  });
+})();
+</script>
+</body>
+</html>
