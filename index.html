@@ -234,7 +234,7 @@ ul{list-style:none}
 .pr-head>p{font-size:1rem;color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 28px;line-height:1.7}
 .tog-wrap{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:6px 12px}
 .tog-wrap[hidden]{display:none}
-.tog-note{display:inline-flex;align-items:center;min-height:46px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:6px 22px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.75)}
+.tog-note{display:block;margin:-10px auto 0;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.75)}
 .tog-note[hidden]{display:none}
 .tog-lbl{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.45);padding:4px 12px;cursor:pointer;transition:color .2s;user-select:none}
 .tog-lbl.act{color:var(--wh)}
@@ -269,7 +269,7 @@ ul{list-style:none}
 .pcta-or{background:var(--or);color:var(--wh);font-weight:800}.pcta-or:hover{background:var(--oh);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.4)}
 .pr-trust{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:44px;flex-wrap:wrap}
 .pt{font-size:.8rem;color:rgba(255,255,255,.4)}
-.ben-wrap{display:inline-flex;gap:12px;margin-bottom:24px}
+.ben-wrap{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
 
 /* REVIEWS */
 .reviews{padding:100px 0;background:var(--ow)}
@@ -475,6 +475,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
       <div class="ben-wrap">
         <button class="btn btn-wh ben-btn act" data-profile="particulier">Particulier</button>
         <button class="btn btn-owh ben-btn" data-profile="entreprise">Entreprise</button>
+        <button class="btn btn-owh ben-btn" data-profile="independant">Ind&eacute;pendant</button>
       </div>
       <div class="tog-note" id="tnote">Pay&eacute; &agrave; l&rsquo;heure, sans abonnement</div>
       <div class="tog-wrap" hidden>
@@ -584,6 +585,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
           <li><a href="contact.html">FAQ &amp; Contact</a></li>
           <li><a href="connexion.html">Espace client</a></li>
           <li><a href="rendezvous.html">Prendre rendez-vous</a></li>
+          <li><a href="demande-site.html">Demander un site</a></li>
         </ul>
       </div>
       <div class="ft-col">
@@ -660,6 +662,17 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
       {nom:'Sur-mesure',prix:289,prixAnnuel:231,unite:'/ mois',points:['Tout l\u2019Accompagnement','Cr\u00e9ation ou refonte de votre site','Am\u00e9liorations du site chaque mois','Coaching dirigeants','Engagement de 6 mois'],bouton:'D\u00e9marrer',lien:'contact.html'}
     ]
   };
+  // Indépendants : calculés depuis data/options-sites.json (une seule source pour les prix)
+  function indep(d){
+    var base=d&&d.base?d.base.prix:290,abo=d&&d.abonnement?d.abonnement.prixMois:29,jours=d&&d.base?d.base.jours:7,pack=490;
+    if(d&&d.packs&&d.options){var pk=d.packs[0],sum=base;pk.ids.forEach(function(id){d.options.forEach(function(o){if(o.id===id)sum+=o.prix||0;});});pack=sum-pk.remise;}
+    var lien='demande-site.html';
+    return [
+      {nom:'Site Essentiel',prix:base,unite:'une fois',points:['4 pages, contact, horaires, carte','Avis choisis et galerie photos','Mentions l\u00e9gales et mise en ligne','Livr\u00e9 en '+jours+' jours d\u00e8s que tout est re\u00e7u'],bouton:'Demander mon site',lien:lien},
+      {nom:'Site + abonnement',prix:abo,unite:'/ mois',points:['Site Essentiel ('+base+'\u00a0\u20ac une fois)','H\u00e9bergement, sauvegarde, 1 h de modifications par mois','Textes, 2 pages en plus, r\u00e9servation, fiche Google','Minimum 1 mois'],bouton:'Demander mon site',lien:lien},
+      {nom:'Pack Visible',prix:pack,unite:'une fois',points:['Site Essentiel','R\u00e9servation int\u00e9gr\u00e9e','Fiche Google et avis Google en direct','Statistiques de visite'],bouton:'Demander mon site',lien:lien}
+    ];
+  }
   var pers={f:document.getElementById('per-f'),s:document.getElementById('per-s'),p:document.getElementById('per-p')};
   var ctas=document.querySelectorAll('.plans .plan .pcta');
   var togWrap=document.querySelector('.tog-wrap');
@@ -681,7 +694,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
     var hasYear=set.some(function(pl){return pl.prixAnnuel>0;});
     if(!hasYear)yr=yearly=false;
     if(togWrap)togWrap.hidden=!hasYear;
-    var tnote=document.getElementById('tnote');if(tnote)tnote.hidden=hasYear;
+    var tnote=document.getElementById('tnote');if(tnote)tnote.hidden=(p!=='particulier');
     var cols=['f','s','p'];
     var colors=['#A78BFA','#FF9A5C','#A78BFA'];
     set.slice(0,3).forEach(function(pl,i){
@@ -698,7 +711,9 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
     tsw.classList.toggle('yr',yr);tlm.classList.toggle('act',!yr);tly.classList.toggle('act',yr);
   }
 
+  data.independant=indep(null);
   render(profile,yearly);
+  fetch('data/options-sites.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.base&&d.abonnement){data.independant=indep(d);render(profile,yearly);}}).catch(function(){});
   fetch('data/site.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     var t=d&&d.tarifs;
     if(t&&Array.isArray(t.particulier)&&t.particulier.length)data.particulier=t.particulier;
@@ -708,7 +723,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   tsw.addEventListener('click',function(){yearly=!yearly;render(profile,yearly);});
   tlm.addEventListener('click',function(){if(yearly){yearly=false;render(profile,false);}});
   tly.addEventListener('click',function(){if(!yearly){yearly=true;render(profile,true);}});
-  benBtns.forEach(function(b){b.addEventListener('click',function(){benBtns.forEach(function(x){x.classList.remove('act');});this.classList.add('act');profile=this.dataset.profile||'particulier';render(profile,yearly);});});
+  benBtns.forEach(function(b){b.addEventListener('click',function(){benBtns.forEach(function(x){x.classList.remove('act','btn-wh');x.classList.add('btn-owh');});this.classList.remove('btn-owh');this.classList.add('act','btn-wh');profile=this.dataset.profile||'particulier';render(profile,yearly);});});
 })();
 
 // ===== AVIS : affiche les avis publiés (assets/avis/avis.json) =====
