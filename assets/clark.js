@@ -26,6 +26,7 @@
     { url: "rh-conseil.html", titre: "RH & Conseil stratégique", resume: "Diagnostic, stratégie RH, accompagnement au changement et formation des équipes.", mots: "rh ressources humaines strategie diagnostic organisationnel changement formation equipe management manager recrutement recruter marque employeur attractivite onboarding integration fidelisation turnover qvt climat social entretien annuel competences gpec" },
     { url: "communication.html", titre: "Communication & Digital", resume: "Présence en ligne, contenus, réseaux sociaux et communication interne.", mots: "communication interne externe reseaux sociaux contenu contenus linkedin instagram tiktok image marque employeur notoriete newsletter digital visibilite post publication" },
     { url: "sites-web.html", titre: "Création et refonte de sites web", resume: "UX/UI, développement, référencement et maintenance.", mots: "site internet web refonte creation creer seo referencement ux ui maintenance landing page vitrine boutique en ligne" },
+    { url: "demande-site.html", titre: "Demander mon site internet", resume: "Pour micro-entrepreneurs, indépendants, commerçants et associations : on coche ses options et on voit le prix et le délai en direct.", mots: "demande demander site internet micro entrepreneur auto entrepreneur independant freelance lancer lance activite commerce commercant artisan association vitrine options devis abonnement reservation avis google parrainage" },
     { url: "commerces.html", titre: "Commerces : programme Aurora", resume: "Faire entrer plus de clients en boutique : diagnostic, agencement, supports visuels.", mots: "commerce commercant boutique magasin vitrine facade enseigne clients passage ventes local quartier restaurant salon" },
     { url: "aurora-en-detail.html", titre: "Aurora étape par étape", resume: "Premier échange, diagnostic, plan d’action, formation de l’équipe et bilan.", mots: "aurora diagnostic etapes comment fonctionne marche plan action formation equipe deroule" },
     { url: "zodiac.html", titre: "Programme Zodiac", resume: "Pour les personnes très éloignées de l’emploi. En construction.", mots: "zodiac insertion reinsertion eloigne emploi chomage longue duree rsa precarite remobilisation structure social fragile" },
@@ -146,7 +147,7 @@
     if (/^tel:|^mailto:/.test(u)) return u;
     var base = u.split("#")[0].toLowerCase();
     for (var i = 0; i < PAGES.length; i++) if (PAGES[i].url.split("#")[0] === base) return u;
-    if (/^(index|particuliers|entreprises|commerces|aurora|zodiac|ia|contact|rendezvous|actualites|realisations|connexion|rh-conseil|communication|sites-web|aurora-en-detail)\.html(#[\w-]+)?$/.test(u)) return u;
+    if (/^(index|particuliers|entreprises|commerces|aurora|zodiac|ia|contact|rendezvous|actualites|realisations|connexion|rh-conseil|communication|sites-web|demande-site|aurora-en-detail)\.html(#[\w-]+)?$/.test(u)) return u;
     return null;
   }
 

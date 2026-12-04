@@ -56,6 +56,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 .tab{flex:none;border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--tm);cursor:pointer;white-space:nowrap}
 .tab[aria-selected=true]{background:var(--dp);color:#fff}
 .tab .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--or);color:#fff;font-size:.72rem}
+.tab .n[hidden]{display:none}
 main{padding:24px 0 80px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .list{display:grid;gap:10px}
@@ -180,18 +181,19 @@ var COLS={
       {k:"statut",l:"Petit texte à côté",t:"text",opt:true,help:"Ex. : En test, Nouveau, Gratuit"}
     ]}
 };
-var TABS=[["avis","Avis"],["actualites","Actualités"],["realisations","Réalisations"],["partenaires","Partenaires"],["apps","MySam IA"],["site","Chiffres et tarifs"]];
+var TABS=[["avis","Avis"],["actualites","Actualités"],["realisations","Réalisations"],["partenaires","Partenaires"],["apps","MySam IA"],["abos","Abonnements"],["site","Chiffres et tarifs"]];
 var cur="avis",pending=0;
 
 function start(){
   app.innerHTML='<header><div class="wrap"><div class="top"><div class="brand"><img src="../assets/Logo%20MySam.png" alt=""><div><b>Admin MySam</b><span>Espace propriétaire</span></div></div>'+
     '<div class="top-acts"><a class="btn btn-g btn-s" href="'+SITE+'" target="_blank" rel="noopener">↗ <span>Voir le site</span></a><button class="btn btn-g btn-s" id="lo" type="button">Se déconnecter</button></div></div>'+
-    '<nav class="tabs" role="tablist">'+TABS.map(function(t){return '<button class="tab" role="tab" data-tab="'+t[0]+'" aria-selected="false">'+t[1]+(t[0]==="avis"?'<span class="n" id="pn" hidden></span>':'')+'</button>';}).join("")+'</nav></div></header>'+
+    '<nav class="tabs" role="tablist">'+TABS.map(function(t){return '<button class="tab" role="tab" data-tab="'+t[0]+'" aria-selected="false">'+t[1]+(t[0]==="avis"?'<span class="n" id="pn" hidden></span>':t[0]==="abos"?'<span class="n" id="an" hidden></span>':'')+'</button>';}).join("")+'</nav></div></header>'+
     '<main class="wrap" id="view"></main>';
   document.getElementById("lo").addEventListener("click",logout);
   [].forEach.call(app.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){go(b.getAttribute("data-tab"));});});
   var h=(location.hash||"").slice(1);go(TABS.some(function(t){return t[0]===h;})?h:"avis");
   api("GET","/admin/avis").then(function(d){pending=(d.attente||[]).length;badge();}).catch(function(){});
+  api("GET","/admin/abos").then(function(d){var n=(d.abos||[]).filter(aboAlerte).length,e=document.getElementById("an");if(e){e.textContent=n;e.hidden=!n;}}).catch(function(){});
 }
 function badge(){var n=document.getElementById("pn");if(n){n.textContent=pending;n.hidden=!pending;}}
 function go(tab){
@@ -200,6 +202,7 @@ function go(tab){
   var v=document.getElementById("view");v.innerHTML='<p class="muted"><span class="spin"></span> Chargement…</p>';
   if(tab==="avis")return viewAvis(v);
   if(tab==="site")return viewSite(v);
+  if(tab==="abos")return viewAbos(v);
   viewList(v,tab);
 }
 function load(path){return api("GET","/admin/fichier?path="+encodeURIComponent(path)).then(function(d){return d.data;});}
@@ -256,6 +259,93 @@ function viewList(v,key){
         var sb=f.querySelector('button[type="submit"]');sb.disabled=true;sb.innerHTML='<span class="spin"></span> Enregistrement';
         saveFile(C.file,copy,"admin : "+C.label.toLowerCase()+" ("+(C.titleOf(x)||"")+")").then(function(){list=copy;toast(SAVED);draw();})
           .catch(function(err){toast(err.message,true);sb.disabled=false;sb.textContent="Enregistrer";});
+      });
+      var first=v.querySelector(".in");if(first)first.focus();
+    }
+    draw();
+  }).catch(function(err){fail(v,err);});
+}
+/* ---------- abonnements des clients (liste privée, jamais publiée) ---------- */
+function isoPlus(iso,formule){
+  var p=iso.split("-").map(Number),y=p[0],m=p[1]-1,d=p[2];
+  if(formule==="annuel")y+=1;else m+=1;
+  var last=new Date(y,m+1,0).getDate(),r=new Date(y,m,Math.min(d,last));
+  return r.getFullYear()+"-"+String(r.getMonth()+1).padStart(2,"0")+"-"+String(r.getDate()).padStart(2,"0");
+}
+function joursAvant(iso){var a=new Date(today()+"T00:00:00"),b=new Date(iso+"T00:00:00");return Math.round((b-a)/86400000);}
+function frDate(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function aboAlerte(a){return a.statut!=="arrete"&&joursAvant(a.fin)<=7;}
+var ABO_FIELDS=[
+  {k:"client",l:"Client",t:"text",req:true},
+  {k:"site",l:"Son site",t:"text",opt:true,help:"Adresse du site ou nom du projet."},
+  {k:"email",l:"E-mail du client",t:"text",opt:true,help:"Sert au bouton « Prévenir » (message tout prêt)."},
+  {k:"formule",l:"Paiement",t:"select",req:true,opts:[["mensuel","Par mois"],["annuel","Par an"]],def:function(){return"mensuel";}},
+  {k:"prix",l:"Prix de l’abonnement (€)",t:"number",def:function(){return"29";}},
+  {k:"debut",l:"Début",t:"date",req:true,def:today},
+  {k:"fin",l:"Fin de la période en cours",t:"date",req:true,def:function(){return isoPlus(today(),"mensuel");}},
+  {k:"statut",l:"État",t:"select",opts:[["actif","Actif"],["arrete","Arrêté"]],def:function(){return"actif";}},
+  {k:"note",l:"Note",t:"textarea",opt:true,help:"Ex. : options en plus, ce qui a été promis."}
+];
+function viewAbos(v){
+  api("GET","/admin/abos").then(function(d){
+    if(d.kv===false){v.innerHTML='<div class="empty"><p class="err">Le stockage privé (KV) n’est pas relié au relais.</p><p class="muted" style="margin-top:8px">Suivez le guide du relais (_worker/LISEZMOI.md) pour le relier, puis revenez ici.</p></div>';return;}
+    var list=d.abos||[];
+    function sorted(){return list.map(function(a,i){return {a:a,i:i};}).sort(function(x,y){
+      var ax=x.a.statut==="arrete",ay=y.a.statut==="arrete";if(ax!==ay)return ax?1:-1;return x.a.fin<y.a.fin?-1:x.a.fin>y.a.fin?1:0;});}
+    function badge2(){var n=list.filter(aboAlerte).length,e=document.getElementById("an");if(e){e.textContent=n;e.hidden=!n;}}
+    function persist(copy,msg){
+      [].forEach.call(v.querySelectorAll("button"),function(b){b.disabled=true;});
+      return api("PUT","/admin/abos",{abos:copy}).then(function(r){list=r.abos;toast(msg||"Enregistré.");draw();})
+        .catch(function(err){toast(err.message,true);draw();});
+    }
+    function etat(a){
+      if(a.statut==="arrete")return '<span class="muted">Arrêté</span>';
+      var j=joursAvant(a.fin);
+      if(j<0)return '<b style="color:var(--err)">Terminé depuis '+(-j)+' j</b>';
+      if(j===0)return '<b style="color:var(--err)">Se termine aujourd’hui</b>';
+      if(j<=7)return '<b style="color:#B93A0A">Se termine dans '+j+' j</b>';
+      return '<span class="muted">Jusqu’au '+frDate(a.fin)+'</span>';
+    }
+    function mail(a){
+      var nom=a.site||a.client,fin=frDate(a.fin),j=joursAvant(a.fin);
+      var corps="Bonjour "+a.client+",\n\nVotre abonnement pour "+nom+(j<0?" s’est terminé le ":" se termine le ")+fin+". Voulez-vous le renouveler ?\n\nSi oui, répondez simplement « oui » à ce message. Sinon, le site reste en ligne tant que l’hébergement est actif, mais les modifications et le suivi s’arrêtent.\n\nSamuel — MySam\n06 69 25 53 04";
+      return "mailto:"+encodeURIComponent(a.email)+"?subject="+encodeURIComponent("Votre abonnement MySam")+"&body="+encodeURIComponent(corps);
+    }
+    function draw(){
+      var al=list.filter(aboAlerte);badge2();
+      v.innerHTML='<div class="head"><div><h2>Abonnements</h2><p class="muted">'+list.length+' client'+(list.length>1?"s":"")+'</p></div><button class="btn btn-o" type="button" id="add">+ Ajouter un abonnement</button></div>'+
+        '<p class="help" style="margin-bottom:16px">Cette liste est privée : elle reste dans le relais et n’est jamais publiée sur le site. Un abonnement à traiter (fin dans 7 jours ou moins) s’affiche en orange ici et dans l’onglet.</p>'+
+        (al.length?'<div class="help" style="margin-bottom:16px;background:#FFF0E9;color:#B93A0A;font-weight:600">'+al.length+' abonnement'+(al.length>1?"s":"")+' à traiter : '+esc(al.map(function(a){return a.client;}).join(", "))+'.</div>':'')+
+        (list.length?'<div class="list">'+sorted().map(function(o){var a=o.a;
+          return '<div class="item" style="flex-wrap:wrap"><div class="t" style="flex:1;min-width:180px"><b>'+esc(a.client)+'</b><span>'+esc([a.site,(a.formule==="annuel"?"par an":"par mois")+" · "+(a.prix||0)+" €"].filter(Boolean).join(" · "))+'</span><span>'+etat(a)+'</span></div>'+
+            '<div class="a">'+(a.email&&aboAlerte(a)?'<a class="btn btn-o btn-s" href="'+esc(mail(a))+'">Prévenir</a>':'')+
+            (a.statut!=="arrete"?'<button class="btn btn-g btn-s" data-pro="'+o.i+'">Prolonger</button>':'')+
+            '<button class="btn btn-g btn-s" data-edit="'+o.i+'">Modifier</button><button class="btn btn-d btn-s" data-del="'+o.i+'">Supprimer</button></div></div>';}).join("")+'</div>'
+        :'<div class="empty">Aucun abonnement pour l’instant.</div>');
+      document.getElementById("add").addEventListener("click",function(){edit(-1);});
+      [].forEach.call(v.querySelectorAll("[data-edit]"),function(b){b.addEventListener("click",function(){edit(+b.getAttribute("data-edit"));});});
+      [].forEach.call(v.querySelectorAll("[data-del]"),function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-del");
+        if(!confirm("Supprimer « "+list[i].client+" » de la liste ?"))return;var c=list.slice();c.splice(i,1);persist(c,"Supprimé.");});});
+      [].forEach.call(v.querySelectorAll("[data-pro]"),function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-pro"),c=JSON.parse(JSON.stringify(list));
+        c[i].fin=isoPlus(c[i].fin,c[i].formule);c[i].statut="actif";persist(c,"Prolongé jusqu’au "+frDate(c[i].fin)+".");});});
+    }
+    function edit(i){
+      var x=i>-1?JSON.parse(JSON.stringify(list[i])):{};
+      ABO_FIELDS.forEach(function(f){if(x[f.k]===undefined&&f.def)x[f.k]=f.def();});
+      v.innerHTML='<div class="head"><div><h2>'+(i>-1?"Modifier":"Ajouter")+' un abonnement</h2></div><button class="btn btn-g" type="button" id="back">← Retour</button></div>'+
+        '<form class="card stack" id="ef" novalidate>'+ABO_FIELDS.map(fieldHTML(x)).join("")+'<p class="err" id="fe" role="alert" hidden></p>'+
+        '<div class="bar"><button class="btn btn-g" type="button" id="cancel">Annuler</button><button class="btn btn-p" type="submit">Enregistrer</button></div></form>';
+      document.getElementById("back").addEventListener("click",draw);
+      document.getElementById("cancel").addEventListener("click",draw);
+      document.getElementById("ef").addEventListener("submit",function(e){e.preventDefault();
+        var f=e.target,miss=null;
+        ABO_FIELDS.forEach(function(fd){var el=f.elements[fd.k];if(!el)return;x[fd.k]=el.value.trim();if(fd.req&&!miss&&!x[fd.k])miss=fd;});
+        if(miss){var fe=document.getElementById("fe");fe.textContent="Remplissez : "+miss.l+".";fe.hidden=false;f.elements[miss.k].focus();return;}
+        if(x.fin<x.debut){var fe2=document.getElementById("fe");fe2.textContent="La fin doit être après le début.";fe2.hidden=false;return;}
+        x.prix=Number(x.prix)||0;
+        var c=list.slice();if(i>-1)c[i]=x;else c.push(x);
+        var sb=f.querySelector('button[type="submit"]');sb.disabled=true;sb.innerHTML='<span class="spin"></span> Enregistrement';
+        api("PUT","/admin/abos",{abos:c}).then(function(r){list=r.abos;toast("Enregistré.");draw();}).catch(function(err){toast(err.message,true);sb.disabled=false;sb.textContent="Enregistrer";});
       });
       var first=v.querySelector(".in");if(first)first.focus();
     }

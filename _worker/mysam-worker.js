@@ -7,6 +7,8 @@
  *   POST /admin/login                 { password } → { token }
  *   GET  /admin/avis                  avis en attente
  *   POST /admin/avis/decision         { id, action: "publier" | "refuser" }
+ *   GET  /admin/abos                  liste privée des abonnements des clients (KV, jamais publiée)
+ *   PUT  /admin/abos                  { abos: [...] } → enregistre la liste
  *   GET  /admin/fichier?path=…        lit un fichier de données du site (GitHub)
  *   PUT  /admin/fichier               { path, data, message } → enregistre (commit GitHub)
  *   POST /admin/image                 { nom, base64, type } → enregistre une image (commit GitHub)
@@ -54,6 +56,8 @@ export default {
         if (!(await checkToken(req, env))) return json({ error: "Session expirée. Reconnectez-vous." }, 401);
         if (path === "/admin/avis" && req.method === "GET") return await avisListe(env, json);
         if (path === "/admin/avis/decision" && req.method === "POST") return await avisDecision(req, env, json);
+        if (path === "/admin/abos" && req.method === "GET") return await abosLire(env, json);
+        if (path === "/admin/abos" && req.method === "PUT") return await abosEcrire(req, env, json);
         if (path === "/admin/fichier" && req.method === "GET") return await fichierLire(url, env, json);
         if (path === "/admin/fichier" && req.method === "PUT") return await fichierEcrire(req, env, json);
         if (path === "/admin/image" && req.method === "POST") return await imageEcrire(req, env, json);
@@ -198,6 +202,38 @@ async function avisDecision(req, env, json) {
   }
   await env.MYSAM_KV.delete("avis:" + id);
   return json({ ok: true });
+}
+
+/* ---------- abonnements des clients (liste privée, dans KV : jamais dans le dépôt public) ---------- */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+function txt(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n); }
+async function abosLire(env, json) {
+  if (!env.MYSAM_KV) return json({ abos: [], kv: false });
+  const raw = await env.MYSAM_KV.get("abos:liste");
+  let abos = [];
+  try { abos = JSON.parse(raw || "[]"); } catch (e) { abos = []; }
+  return json({ abos: Array.isArray(abos) ? abos : [], kv: true });
+}
+async function abosEcrire(req, env, json) {
+  if (!env.MYSAM_KV) return json({ error: "Le stockage privé (KV) n’est pas relié au relais" }, 503);
+  const b = await req.json().catch(() => null);
+  if (!b || !Array.isArray(b.abos) || b.abos.length > 500) return json({ error: "Liste invalide" }, 400);
+  const out = [];
+  for (const a of b.abos) {
+    if (!a || !txt(a.client, 120)) return json({ error: "Chaque abonnement doit avoir un nom de client" }, 400);
+    if (!DATE.test(String(a.debut)) || !DATE.test(String(a.fin))) return json({ error: "Dates invalides (format AAAA-MM-JJ)" }, 400);
+    out.push({
+      id: txt(a.id, 40) || Math.random().toString(36).slice(2, 10),
+      client: txt(a.client, 120), email: txt(a.email, 200), site: txt(a.site, 200),
+      formule: a.formule === "annuel" ? "annuel" : "mensuel",
+      prix: Math.max(0, Math.min(100000, Number(a.prix) || 0)),
+      debut: a.debut, fin: a.fin,
+      statut: a.statut === "arrete" ? "arrete" : "actif",
+      note: txt(a.note, 500)
+    });
+  }
+  await env.MYSAM_KV.put("abos:liste", JSON.stringify(out));
+  return json({ ok: true, abos: out });
 }
 
 /* ---------- connexion admin ---------- */

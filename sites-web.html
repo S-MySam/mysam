@@ -147,6 +147,13 @@
             </div>
         </section>
 
+        <section class="benefits" id="independants">
+            <h2 class="section-title">Micro-entrepreneur, ind&eacute;pendant&middot;e, commer&ccedil;ant&middot;e&nbsp;?</h2>
+            <p class="section-sub" style="margin-bottom:1.5rem">Un site vitrine simple, livr&eacute; en 7 jours d&egrave;s que MySam a re&ccedil;u votre logo, vos photos et vos infos. &Agrave; partir de <strong><span data-opt="base">290&nbsp;&euro;</span></strong> (tarif de lancement pendant la b&ecirc;ta).</p>
+            <p class="section-sub" style="margin-bottom:1.5rem">Vous cochez les options dont vous avez besoin (r&eacute;servation, fiche Google, avis, newsletter, version anglaise&hellip;) et vous voyez le prix et le d&eacute;lai avant d&rsquo;envoyer votre demande. Au choix&nbsp;: tout en une fois, ou un abonnement de <strong><span data-opt="abo">29&nbsp;&euro;</span> par mois</strong> qui inclut l&rsquo;h&eacute;bergement, les modifications et les textes.</p>
+            <p style="text-align:center"><a href="demande-site.html" class="btn btn-or">Faire ma demande de site &rarr;</a></p>
+        </section>
+
         <section class="cta">
             <h2>Discutons de votre projet</h2>
             <p>Parlons de votre site actuel ou du site que vous souhaitez cr&eacute;er.</p>
@@ -177,5 +184,19 @@
     </script>
 <script src="assets/nav-mobile.js"></script>
 <script src="assets/mysam.js"></script>
+<script>
+(function(){
+  function eur(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f")+"\u00a0\u20ac";}
+  if(!window.MySam)return;
+  MySam.data("options-sites").then(function(d){
+    if(!d||!d.base||!d.abonnement)return;
+    [].forEach.call(document.querySelectorAll("[data-opt]"),function(el){
+      var k=el.getAttribute("data-opt");
+      if(k==="base")el.textContent=eur(d.base.prix);
+      if(k==="abo")el.textContent=eur(d.abonnement.prixMois);
+    });
+  });
+})();
+</script>
 </body>
 </html>
