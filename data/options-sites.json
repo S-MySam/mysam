@@ -9,7 +9,7 @@
       "Appeler, WhatsApp et e-mail en un clic",
       "Horaires d’ouverture",
       "Carte et bouton itinéraire",
-      "Avis clients choisis, recopiés depuis vos vrais avis",
+      "Avis clients sélectionnés parmi vos avis réels",
       "Galerie photos",
       "Formulaire de contact",
       "Lien vers votre outil de réservation existant",
@@ -17,7 +17,7 @@
       "Questions fréquentes",
       "Référencement de base",
       "Mentions légales et confidentialité",
-      "Mise en ligne sur votre nom de domaine (le domaine est acheté par vous)"
+      "Mise en ligne sur votre nom de domaine (acheté par vos soins)"
     ]
   },
   "abonnement": {
@@ -29,57 +29,205 @@
       "Hébergement du site et adresse sécurisée (https)",
       "Sauvegarde du site",
       "Modifications : jusqu’à 1 h par mois (horaires, textes, photos, prix)",
-      "Réponse à vos demandes par e-mail",
+      "Assistance par e-mail",
       "Rappel avant le renouvellement de votre nom de domaine",
       "Rédaction des textes de votre site",
-      "2 pages en plus (services, tarifs, offres…)",
+      "2 pages supplémentaires (services, tarifs, offres…)",
       "Réservation intégrée au site",
       "Fiche Google créée ou optimisée",
       "Statistiques de visite"
     ],
-    "horsAbonnement": "Avis Google en direct, newsletter, espace pour modifier vous-même, page « On recrute », version anglaise, assistant, paiement en ligne, carnet de suivi des clients : ces options restent payantes, parce qu’elles demandent un compte à votre nom, un service qui coûte chaque mois ou beaucoup de travail."
+    "horsAbonnement": "Restent en supplément : avis Google en direct, newsletter, espace d’administration, page « On recrute », version anglaise, assistant virtuel, paiement en ligne, formulaire d’avis, parrainage et carnet de suivi des clients. Ces options nécessitent un compte à votre nom, un service facturé chaque mois ou un travail important."
   },
-  "suivi": { "prixMois": 19, "texte": "Suivi du site : hébergement, sauvegarde, 30 min de modifications par mois, vérification que tout marche, rappel du renouvellement du domaine." },
+  "suivi": {
+    "prixMois": 19,
+    "texte": "Suivi du site : hébergement, sauvegarde, 30 min de modifications par mois, vérification que tout marche, rappel du renouvellement du domaine."
+  },
   "options": [
-    { "id": "reservation", "groupe": "acces", "nom": "Réservation intégrée au site", "prix": 60, "jours": 1, "abo": true,
-      "avec": "On réserve sans quitter le site, à toute heure.", "sans": "Le client appelle, tombe sur la messagerie et réserve ailleurs." },
-    { "id": "fiche-google", "groupe": "acces", "nom": "Fiche Google créée ou optimisée", "prix": 60, "jours": 1, "abo": true,
-      "avec": "Vous apparaissez dans Google Maps et dans les recherches « près de moi ».", "sans": "Pour un commerce local, c’est souvent la première chose qu’on voit, et vous n’y êtes pas." },
-    { "id": "avis-google", "groupe": "acces", "nom": "Avis Google affichés en direct", "prix": 90, "jours": 1, "abo": false,
-      "avec": "Chaque nouvel avis apparaît tout seul sur le site.", "sans": "Il faut demander à MySam de les ajouter à la main." },
-    { "id": "stats", "groupe": "acces", "nom": "Statistiques de visite", "prix": 40, "jours": 0, "abo": true,
-      "avec": "Vous savez combien de personnes viennent et d’où.", "sans": "Vous pilotez à l’aveugle." },
-    { "id": "newsletter", "groupe": "acces", "nom": "Newsletter (inscription + premier modèle d’e-mail)", "prix": 70, "jours": 1, "abo": false,
-      "avec": "Vous gardez le contact et faites revenir vos clients.", "sans": "Un visiteur qui part ne revient pas." },
-    { "id": "textes", "groupe": "contenu", "nom": "Rédaction des textes", "prix": 100, "jours": 2, "abo": true,
-      "avec": "Des textes clairs, écrits pour vos clients.", "sans": "Vous écrivez tout vous-même et le projet traîne : c’est la première cause de retard d’un site." },
-    { "id": "recrutement", "groupe": "contenu", "nom": "Page « On recrute »", "prix": 120, "jours": 2, "abo": false,
-      "avec": "Les candidats voient pourquoi venir chez vous : offres, témoignages, comment postuler.", "sans": "Vous dépendez des sites d’annonces et recevez des candidatures au hasard." },
-    { "id": "page-plus", "groupe": "contenu", "nom": "Page en plus", "prix": 50, "jours": 1, "abo": true, "parPage": true,
-      "avec": "Un service, une offre ou vos tarifs détaillés sur une page, mieux trouvée sur Google.", "sans": "Tout est tassé sur une page." },
-    { "id": "anglais", "groupe": "contenu", "nom": "Version anglaise", "prix": 120, "jours": 2, "abo": false,
-      "avec": "Touristes et clients étrangers comprennent.", "sans": "Ils passent au suivant." },
-    { "id": "espace-modifier", "groupe": "lourd", "nom": "Espace pour modifier vous-même", "prix": 150, "jours": 3, "abo": false,
-      "avec": "Vous changez un horaire, une photo ou une actualité en une minute depuis votre téléphone.", "sans": "Chaque modification passe par MySam." },
-    { "id": "assistant", "groupe": "lourd", "nom": "Assistant qui répond aux visiteurs", "prix": 190, "jours": 3, "abo": false, "mensuel": 15, "exigeSuivi": true,
-      "avec": "Une question ne reste jamais sans réponse, même la nuit.", "sans": "Le visiteur pressé part. Chaque réponse coûte un peu d’IA : 15 € par mois, et le suivi du site est obligatoire." },
-    { "id": "paiement", "groupe": "lourd", "nom": "Paiement d’acompte ou bon cadeau", "prix": 90, "jours": 2, "abo": false,
-      "avec": "Moins de rendez-vous manqués, bons cadeaux vendus en ligne.", "sans": "Les rendez-vous non honorés coûtent." },
-    { "id": "avis-formulaire", "groupe": "lourd", "nom": "Formulaire pour que vos clients déposent un avis (vous validez avant publication)", "prix": 90, "jours": 2, "abo": false,
-      "avec": "Les avis arrivent chez vous, vous choisissez ceux qui s’affichent.", "sans": "Vous collectez les avis à la main ou ils restent ailleurs." },
-    { "id": "parrainage", "groupe": "lourd", "nom": "Offre de parrainage (page + formulaire « je parraine »)", "prix": 60, "jours": 1, "abo": false,
-      "avec": "Vos clients amènent leurs proches, vous recevez chaque parrainage par e-mail.", "sans": "Le bouche-à-oreille existe mais personne ne le récompense." },
-    { "id": "carnet-clients", "groupe": "devis", "nom": "Carnet de suivi des clients (venus, absents, à relancer)", "prix": null, "jours": null, "abo": false,
-      "avec": "Vous voyez qui est venu, qui n’est pas venu, qui relancer.", "sans": "Le suivi se fait dans un cahier ou un tableur à part. Nouveau : prix et délai donnés après étude de votre besoin." }
+    {
+      "id": "reservation",
+      "groupe": "acces",
+      "nom": "Réservation intégrée au site",
+      "prix": 60,
+      "jours": 1,
+      "abo": true,
+      "avec": "Vos clients réservent directement depuis le site, à toute heure.",
+      "sans": "La prise de rendez-vous passe par le téléphone ou un outil externe, avec un risque de demandes perdues."
+    },
+    {
+      "id": "fiche-google",
+      "groupe": "acces",
+      "nom": "Fiche Google créée ou optimisée",
+      "prix": 60,
+      "jours": 1,
+      "abo": true,
+      "avec": "Votre activité apparaît dans Google Maps et dans les recherches locales.",
+      "sans": "Votre établissement est moins visible dans les recherches locales, souvent le premier réflexe d’un client."
+    },
+    {
+      "id": "avis-google",
+      "groupe": "acces",
+      "nom": "Avis Google affichés en direct",
+      "prix": 90,
+      "jours": 1,
+      "abo": false,
+      "avec": "Les nouveaux avis s’affichent automatiquement sur le site.",
+      "sans": "Les avis doivent être ajoutés manuellement par MySam."
+    },
+    {
+      "id": "stats",
+      "groupe": "acces",
+      "nom": "Statistiques de visite",
+      "prix": 40,
+      "jours": 0,
+      "abo": true,
+      "avec": "Vous connaissez le nombre de visiteurs et leur provenance.",
+      "sans": "Vous ne disposez d’aucune donnée sur la fréquentation du site."
+    },
+    {
+      "id": "newsletter",
+      "groupe": "acces",
+      "nom": "Newsletter (formulaire d’inscription et premier modèle d’e-mail)",
+      "prix": 70,
+      "jours": 1,
+      "abo": false,
+      "avec": "Vous conservez le contact de vos clients et pouvez les informer de vos actualités.",
+      "sans": "Un visiteur qui quitte le site n’a aucun moyen de rester en contact avec vous."
+    },
+    {
+      "id": "textes",
+      "groupe": "contenu",
+      "nom": "Rédaction des textes",
+      "prix": 100,
+      "jours": 2,
+      "abo": true,
+      "avec": "Des textes clairs, rédigés pour vos clients.",
+      "sans": "Vous rédigez vous-même l’ensemble des textes, ce qui retarde souvent la mise en ligne."
+    },
+    {
+      "id": "recrutement",
+      "groupe": "contenu",
+      "nom": "Page « On recrute »",
+      "prix": 120,
+      "jours": 2,
+      "abo": false,
+      "avec": "Les candidats découvrent votre entreprise : offres, témoignages, démarche de candidature.",
+      "sans": "Vous dépendez uniquement des sites d’annonces et recevez des candidatures moins ciblées."
+    },
+    {
+      "id": "page-plus",
+      "groupe": "contenu",
+      "nom": "Page supplémentaire",
+      "prix": 50,
+      "jours": 1,
+      "abo": true,
+      "parPage": true,
+      "avec": "Un service, une offre ou vos tarifs détaillés sur une page dédiée, mieux référencée.",
+      "sans": "Tout le contenu est regroupé sur une seule page."
+    },
+    {
+      "id": "anglais",
+      "groupe": "contenu",
+      "nom": "Version anglaise",
+      "prix": 120,
+      "jours": 2,
+      "abo": false,
+      "avec": "Les clients étrangers et les touristes comprennent votre offre.",
+      "sans": "Votre site n’est pas accessible à une clientèle non francophone."
+    },
+    {
+      "id": "espace-modifier",
+      "groupe": "lourd",
+      "nom": "Espace d’administration pour modifier vous-même votre site",
+      "prix": 150,
+      "jours": 3,
+      "abo": false,
+      "avec": "Vous modifiez vous-même un horaire, une photo ou une actualité depuis votre téléphone.",
+      "sans": "Chaque modification est à demander à MySam."
+    },
+    {
+      "id": "assistant",
+      "groupe": "lourd",
+      "nom": "Assistant virtuel répondant aux visiteurs",
+      "prix": 190,
+      "jours": 3,
+      "abo": false,
+      "mensuel": 15,
+      "exigeSuivi": true,
+      "avec": "Les visiteurs obtiennent une réponse à toute heure.",
+      "sans": "Les questions restent sans réponse en dehors de vos horaires. Cette option génère un coût mensuel de 15 € et nécessite le suivi du site (19 € par mois)."
+    },
+    {
+      "id": "paiement",
+      "groupe": "lourd",
+      "nom": "Paiement d’acompte ou bon cadeau en ligne",
+      "prix": 90,
+      "jours": 2,
+      "abo": false,
+      "avec": "Vous encaissez des acomptes ou vendez des bons cadeaux en ligne.",
+      "sans": "Les rendez-vous non honorés ne sont pas couverts."
+    },
+    {
+      "id": "avis-formulaire",
+      "groupe": "lourd",
+      "nom": "Formulaire de dépôt d’avis par vos clients (publication après votre validation)",
+      "prix": 90,
+      "jours": 2,
+      "abo": false,
+      "avec": "Les avis vous parviennent directement et vous choisissez ceux qui sont publiés.",
+      "sans": "Les avis restent collectés à la main ou sur des plateformes externes."
+    },
+    {
+      "id": "parrainage",
+      "groupe": "lourd",
+      "nom": "Offre de parrainage (page dédiée et formulaire de parrainage)",
+      "prix": 60,
+      "jours": 1,
+      "abo": false,
+      "avec": "Vos clients recommandent votre activité et vous recevez chaque parrainage par e-mail.",
+      "sans": "Le bouche-à-oreille n’est ni valorisé ni suivi."
+    },
+    {
+      "id": "carnet-clients",
+      "groupe": "devis",
+      "nom": "Carnet de suivi des clients (venus, absents, à relancer)",
+      "prix": null,
+      "jours": null,
+      "abo": false,
+      "avec": "Vous visualisez les clients venus, absents ou à relancer.",
+      "sans": "Le suivi reste dans un cahier ou un tableur séparé. Prix et délai communiqués après étude de votre besoin."
+    }
   ],
   "packs": [
-    { "id": "visible", "nom": "Pack Visible", "ids": ["reservation", "fiche-google", "avis-google", "stats"], "remise": 50 },
-    { "id": "autonome", "nom": "Pack Autonome", "ids": ["reservation", "fiche-google", "avis-google", "stats", "espace-modifier", "newsletter"], "remise": 70 }
+    {
+      "id": "visible",
+      "nom": "Pack Visible",
+      "ids": [
+        "reservation",
+        "fiche-google",
+        "avis-google",
+        "stats"
+      ],
+      "remise": 50
+    },
+    {
+      "id": "autonome",
+      "nom": "Pack Autonome",
+      "ids": [
+        "reservation",
+        "fiche-google",
+        "avis-google",
+        "stats",
+        "espace-modifier",
+        "newsletter"
+      ],
+      "remise": 70
+    }
   ],
   "profils": [
     "Micro-entrepreneur / auto-entrepreneur",
-    "Indépendant·e, profession libérale",
-    "Je lance mon activité (pas encore immatriculé·e)",
+    "Indépendant, profession libérale",
+    "Je lance mon activité (pas encore immatriculé)",
     "Commerce, boutique, restaurant",
     "Artisan",
     "Association",

@@ -105,13 +105,13 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 </nav>
 <main class="container">
   <h1 style="font-family:Playfair Display, serif;font-size:2rem;margin:18px 0 8px">Demander mon site internet</h1>
-  <p class="lead">Micro-entrepreneur, indépendant·e, commerçant·e, artisan ou association&nbsp;: cochez ce que vous voulez, le prix et le délai s’affichent en direct. Envoyer la demande ne coûte rien et n’engage à rien.</p>
+  <p class="lead">Vous êtes micro-entrepreneur, indépendant, commerçant, artisan ou en association&nbsp;? Sélectionnez les options qui vous intéressent&nbsp;: le prix et le délai se mettent à jour au fur et à mesure. L’envoi de la demande est gratuit et ne vous engage à rien.</p>
 
   <ol class="steps" aria-label="Comment ça se passe">
-    <li><b>Vous envoyez cette demande.</b> Vos besoins, vos options, vos questions.</li>
-    <li><b>MySam vous répond par e-mail</b> pour confirmer que c’est faisable et le prix.</li>
-    <li><b>MySam vous écrit la liste exacte</b> de ce qu’il lui faut (logo, photos, horaires, couleurs…). Vous répondez par e-mail, rien à déposer ici.</li>
-    <li><b>Le site démarre le jour où tout est reçu</b> (ou le lendemain si c’est tard). Il est livré en 7 jours, plus quelques jours par option.</li>
+    <li><b>Vous transmettez votre demande&nbsp;:</b> votre activité, les options souhaitées et vos questions.</li>
+    <li><b>MySam vous recontacte par e-mail</b> pour confirmer la faisabilité du projet et le prix.</li>
+    <li><b>MySam vous envoie la liste des éléments nécessaires</b> (logo, photos, horaires, couleurs…). Vous les transmettez par e-mail&nbsp;; aucun fichier n’est à déposer sur ce site.</li>
+    <li><b>La réalisation commence dès réception de l’ensemble des éléments</b> (ou le lendemain, s’ils arrivent en fin de journée). Le site est livré en 7 jours, auxquels s’ajoutent quelques jours selon les options.</li>
   </ol>
 
   <div class="wrap2">
@@ -120,40 +120,40 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     <fieldset>
       <legend>1. Vous êtes</legend>
       <div class="opts" id="d-profils"></div>
-      <p class="hint" id="d-lance" hidden>Pas encore de numéro SIRET&nbsp;? On peut préparer le site en attendant. Il faudra ce numéro avant la mise en ligne, il apparaît dans les mentions légales.</p>
+      <p class="hint" id="d-lance" hidden>Vous n’avez pas encore de numéro SIRET&nbsp;? Le site peut être préparé en attendant. Ce numéro sera toutefois nécessaire avant la mise en ligne, car il figure dans les mentions légales.</p>
     </fieldset>
 
     <fieldset>
       <legend>2. Votre activité</legend>
       <label for="d-act">Nom de votre activité ou de votre marque</label>
       <input id="d-act" name="activite" type="text" placeholder="Ex. : Atelier Léa, coiffure à domicile" />
-      <label for="d-quoi">Ce que vous faites, pour qui</label>
+      <label for="d-quoi">Votre activité et vos clients</label>
       <textarea id="d-quoi" name="quoi" rows="3" placeholder="Ex. : je coupe et colore à domicile, surtout des femmes autour de Lyon"></textarea>
-      <label for="d-ville">Ville ou zone</label>
+      <label for="d-ville">Ville ou zone d’intervention</label>
       <input id="d-ville" name="ville" type="text" placeholder="Ex. : Lyon et alentours" />
-      <label for="d-actuel">Adresse de votre site actuel, s’il y en a un</label>
-      <input id="d-actuel" name="actuel" type="text" placeholder="Laissez vide si vous n’en avez pas" />
-      <label for="d-domaine">Nom de domaine (l’adresse de type monsite.fr)</label>
+      <label for="d-actuel">Adresse de votre site actuel (le cas échéant)</label>
+      <input id="d-actuel" name="actuel" type="text" placeholder="Laissez ce champ vide si vous n’en avez pas" />
+      <label for="d-domaine">Nom de domaine (l’adresse de votre site, par exemple monsite.fr)</label>
       <select id="d-domaine" name="domaine">
         <option value="">Choisir…</option>
         <option>J’en ai déjà un</option>
         <option>Je n’en ai pas encore</option>
-        <option>Je ne sais pas ce que c’est</option>
+        <option>Je ne sais pas</option>
       </select>
     </fieldset>
 
     <fieldset>
       <legend>3. Comment vous voulez payer</legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="formule" value="unique"><span><b>Tout en une fois</b> · <span class="p">290 € + vos options</span><br><small>Le site est à vous. Une modification plus tard se facture à la demande. Les textes et les pages en plus sont payants.</small></span></label>
-        <label class="opt"><input type="radio" name="formule" value="abo"><span><b>Site + abonnement</b> · <span class="p" id="d-aboprix">290 € une fois, puis un abonnement</span><br><small>Le site est payé une fois, puis un abonnement qui garde votre site à jour et vous évite de payer les petites choses à part. Minimum 1 mois, ensuite vous arrêtez quand vous voulez.</small></span></label>
-        <label class="opt"><input type="radio" name="formule" value="inconnu"><span><b>Je ne sais pas encore</b><br><small>On en parle ensemble. L’estimation à droite est faite en « tout en une fois ».</small></span></label>
+        <label class="opt"><input type="radio" name="formule" value="unique"><span><b>Paiement unique</b> · <span class="p">290 € + vos options</span><br><small>Le site vous appartient. Les modifications ultérieures sont facturées à la demande, de même que la rédaction des textes et les pages supplémentaires.</small></span></label>
+        <label class="opt"><input type="radio" name="formule" value="abo"><span><b>Site + abonnement</b> · <span class="p" id="d-aboprix">290 € une fois, puis un abonnement</span><br><small>Le site est réglé une fois, puis un abonnement assure son hébergement, sa mise à jour et inclut plusieurs prestations. Engagement minimum d’un mois, puis résiliation à tout moment.</small></span></label>
+        <label class="opt"><input type="radio" name="formule" value="inconnu"><span><b>Je ne sais pas encore</b><br><small>Le choix pourra être précisé avec MySam. L’estimation affichée correspond alors au paiement unique.</small></span></label>
       </div>
       <div id="d-abobox" class="abobox" hidden>
         <p><b>L’abonnement comprend&nbsp;:</b></p>
         <ul id="d-aboinclus"></ul>
         <p class="hint" id="d-abohors"></p>
-        <p style="margin-top:10px"><b>Vous préférez payer&nbsp;:</b></p>
+        <p style="margin-top:10px"><b>Périodicité de paiement&nbsp;:</b></p>
         <div class="opts inline">
           <label class="opt"><input type="radio" name="periode" value="mois" checked><span id="d-pmois">par mois</span></label>
           <label class="opt"><input type="radio" name="periode" value="an"><span id="d-pan">par an</span></label>
@@ -163,20 +163,20 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 
     <fieldset>
       <legend>4. Les options que vous voulez</legend>
-      <p class="hint" style="margin:0 0 6px">Le site de base (4 pages, contact, horaires, carte, avis choisis, galerie, mentions légales…) est toujours inclus. <a href="#d-base" id="d-baselink">Voir tout ce qu’il contient</a>.</p>
+      <p class="hint" style="margin:0 0 6px">Le site de base (4 pages, contact, horaires, carte, avis sélectionnés, galerie, mentions légales…) est toujours inclus. <a href="#d-base" id="d-baselink">Voir le détail</a>.</p>
       <div id="d-base" class="abobox" hidden><ul id="d-baseinclus"></ul></div>
       <div id="d-options"></div>
-      <p class="hint" id="d-optfail" hidden>Les options ne se sont pas chargées. Décrivez simplement ce que vous voulez dans la case ci-dessous, MySam fera le chiffrage.</p>
+      <p class="hint" id="d-optfail" hidden>Les options n’ont pas pu être chargées. Décrivez votre besoin dans le champ ci-dessous&nbsp;: MySam établira le chiffrage.</p>
     </fieldset>
 
     <fieldset>
       <legend>5. Votre besoin, avec vos mots</legend>
-      <label for="d-besoin">Tout ce qui est important pour vous, même ce qui n’est pas dans la liste</label>
-      <textarea id="d-besoin" name="besoin" rows="5" placeholder="Ex. : je voudrais suivre mes clientes venues ou absentes, un formulaire d’avis que je peux modérer, une offre de parrainage…"></textarea>
-      <label for="d-style">Couleurs, style, sites que vous aimez (facultatif)</label>
-      <textarea id="d-style" name="style" rows="2" placeholder="Ex. : doux, beige et vert sauge, comme tel site"></textarea>
-      <label for="d-date">Quand voulez-vous être en ligne&nbsp;? (facultatif)</label>
-      <input id="d-date" name="date" type="text" placeholder="Ex. : début février, avant l’ouverture" />
+      <label for="d-besoin">Vos besoins, y compris ceux qui ne figurent pas dans la liste</label>
+      <textarea id="d-besoin" name="besoin" rows="5" placeholder="Exemple : suivi des clientes venues ou absentes, formulaire d’avis avec validation, offre de parrainage…"></textarea>
+      <label for="d-style">Couleurs, style, sites dont vous aimez l’univers (facultatif)</label>
+      <textarea id="d-style" name="style" rows="2" placeholder="Exemple : univers doux, tons beige et vert sauge"></textarea>
+      <label for="d-date">Date de mise en ligne souhaitée (facultatif)</label>
+      <input id="d-date" name="date" type="text" placeholder="Exemple : début février, avant l’ouverture" />
     </fieldset>
 
     <fieldset>
@@ -187,13 +187,13 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       <input id="d-mail" name="email" type="email" autocomplete="email" placeholder="votre@email.fr" />
       <label for="d-tel">Téléphone (facultatif)</label>
       <input id="d-tel" name="tel" type="tel" autocomplete="tel" />
-      <label for="d-pref">Comment préférez-vous être recontacté·e&nbsp;?</label>
+      <label for="d-pref">Comment souhaitez-vous être recontacté(e)&nbsp;?</label>
       <select id="d-pref" name="pref"><option>Par e-mail</option><option>Par téléphone</option><option>Par WhatsApp</option></select>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
-      <label class="chk"><input type="checkbox" id="d-ok"> <span>J’accepte que MySam utilise ces informations pour me répondre (<a href="politique-confidentialite.html">confidentialité</a>).</span></label>
+      <label class="chk"><input type="checkbox" id="d-ok"> <span>J’accepte que MySam utilise ces informations pour répondre à ma demande (<a href="politique-confidentialite.html">confidentialité</a>).</span></label>
     </fieldset>
 
-    <p class="hint">Ne joignez rien ici. Vos logos, photos et documents se transmettent par e-mail, après la réponse de MySam.</p>
+    <p class="hint">Merci de ne rien joindre à ce formulaire. Vos logos, photos et documents seront à transmettre par e-mail, après la réponse de MySam.</p>
     <p class="mini" id="d-mini"></p>
     <button class="btn btn-or" type="submit" id="d-send">Envoyer ma demande</button>
     <p class="f-st" id="d-st" role="status" aria-live="polite"></p>
@@ -201,17 +201,17 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 
   <aside class="est" id="d-est" aria-live="polite">
     <h2>Votre estimation</h2>
-    <div id="d-estbody"><p class="hint">Choisissez une formule et vos options.</p></div>
-    <p class="hint">Estimation de lancement. MySam confirme le prix et le délai par e-mail avant tout engagement.</p>
+    <div id="d-estbody"><p class="hint">Sélectionnez une formule et vos options.</p></div>
+    <p class="hint">Estimation établie pendant la période de lancement. MySam confirme le prix et le délai par e-mail avant tout engagement.</p>
   </aside>
   </div>
 
   <section id="d-merci" class="merci" hidden tabindex="-1">
-    <h2>Demande envoyée</h2>
-    <p>Merci. MySam vous répond par e-mail pour confirmer que c’est faisable et le prix. Ensuite vous recevez la liste exacte de ce qu’il faut envoyer (logo, photos, horaires…), et le site démarre le jour où tout est reçu.</p>
+    <h2>Votre demande a bien été envoyée</h2>
+    <p>MySam vous recontactera par e-mail pour confirmer la faisabilité du projet et le prix. Vous recevrez ensuite la liste des éléments à transmettre (logo, photos, horaires…), et la réalisation de votre site commencera dès leur réception.</p>
     <p><a class="btn btn-or" href="index.html">Retour à l’accueil</a></p>
   </section>
-  <p class="f-info">Vous préférez appeler&nbsp;? 06 69 25 53 04, du lundi au samedi de 9&nbsp;h à 18&nbsp;h.</p>
+  <p class="f-info">Vous préférez téléphoner&nbsp;? 06 69 25 53 04, du lundi au samedi, de 9&nbsp;h à 18&nbsp;h.</p>
 </main>
 
 <footer>
@@ -261,9 +261,9 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     var html="",g="";
     D.options.forEach(function(o){
       if(o.groupe!==g){g=o.groupe;html+='<p class="grp">'+esc(GROUPES[g]||g)+"</p>";}
-      var tx='<small>Avec : '+esc(o.avec)+'<br>Sans : '+esc(o.sans)+"</small>";
+      var tx='<small>Apport : '+esc(o.avec)+'<br>Sans cette option : '+esc(o.sans)+"</small>";
       if(o.parPage){
-        html+='<div class="opt" style="display:flex;gap:10px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px"><span style="flex:1"><b>'+esc(o.nom)+'</b> <span class="p" data-p="'+o.id+'"></span><br>'+tx+'<span class="qty"><label for="q-'+o.id+'" style="margin:0;font-weight:600">Combien&nbsp;?</label><input id="q-'+o.id+'" type="number" min="0" max="10" value="0" inputmode="numeric"></span></span></div>';
+        html+='<div class="opt" style="display:flex;gap:10px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px"><span style="flex:1"><b>'+esc(o.nom)+'</b> <span class="p" data-p="'+o.id+'"></span><br>'+tx+'<span class="qty"><label for="q-'+o.id+'" style="margin:0;font-weight:600">Nombre de pages</label><input id="q-'+o.id+'" type="number" min="0" max="10" value="0" inputmode="numeric"></span></span></div>';
       }else{
         html+='<label class="opt"><input type="checkbox" name="opt" value="'+o.id+'"><span><b>'+esc(o.nom)+'</b> <span class="p" data-p="'+o.id+'"></span><br>'+tx+"</span></label>";
       }
@@ -284,7 +284,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       if(o.prix==null){devis=true;lines.push({n:o.nom,t:"sur devis"});return;}
       var cost=o.prix*q,label=o.nom,t;
       if(o.parPage){
-        label=q+" page"+(q>1?"s":"")+" en plus";
+        label=q+" page"+(q>1?"s":"")+" supplémentaire"+(q>1?"s":"");
         if(abo){var pay=Math.max(0,q-A.pagesOffertes),free=q-pay;cost=o.prix*pay;t=cost?eur(cost)+(free?" ("+free+" incluses)":""):"inclus";}
         else t=eur(cost);
       }else if(abo&&o.abo){cost=0;t="inclus";}
@@ -322,14 +322,14 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     var rows=c.lines.map(function(l){return "<tr><td>"+esc(l.n)+"</td><td>"+esc(l.t)+"</td></tr>";}).join("");
     var rec=c.rec.map(function(r){return "<tr><td>"+esc(r.n)+"</td><td>"+(r.y?eur(r.y)+" / an":eur(r.m)+" / mois")+"</td></tr>";}).join("");
     var h='<table>'+rows+"</table>";
-    h+='<div class="tot"><div class="row"><span>À payer une fois</span><span class="big">'+eur(c.once)+"</span></div>";
-    if(c.devis)h+='<p class="hint">+ le carnet de suivi, chiffré après étude.</p>';
-    if(rec.length)h+='<p class="hint" style="margin-top:10px"><b>Puis, chaque période</b></p><table>'+rec+"</table>";
-    h+='<p class="hint" style="margin-top:10px"><b>Délai :</b> '+jours(c.days)+(c.devis?" + le carnet de suivi":"")+" à partir du jour où MySam a reçu tous vos éléments.</p>";
-    if(!c.formule)h+='<p class="hint"><b>Choisissez une formule</b> (étape 3) pour un chiffrage exact.</p>';
+    h+='<div class="tot"><div class="row"><span>À régler une fois</span><span class="big">'+eur(c.once)+"</span></div>";
+    if(c.devis)h+='<p class="hint">+ carnet de suivi, chiffré après étude de votre besoin.</p>';
+    if(rec.length)h+='<p class="hint" style="margin-top:10px"><b>Puis, à chaque échéance</b></p><table>'+rec+"</table>";
+    h+='<p class="hint" style="margin-top:10px"><b>Délai estimé :</b> '+jours(c.days)+(c.devis?" + carnet de suivi":"")+" à compter de la réception de tous vos éléments.</p>";
+    if(!c.formule)h+='<p class="hint"><b>Sélectionnez une formule</b> (étape 3) pour obtenir un chiffrage précis.</p>';
     h+="</div>";
     $("d-estbody").innerHTML=h;
-    var mini="À payer une fois : "+eur(c.once);
+    var mini="À régler une fois : "+eur(c.once);
     if(c.y||c.m)mini+=" · puis "+(c.m?eur(c.m)+" / mois":"")+(c.m&&c.y?" + ":"")+(c.y?eur(c.y)+" / an":"");
     $("d-mini").textContent=mini+" · "+jours(c.days);
     window.__est=c;
@@ -342,11 +342,11 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
   }
 
   function build(){
-    var E=f.elements,c=D?compute():null,formule={unique:"Tout en une fois",abo:"Site + abonnement ("+(c&&c.per==="an"?"payé par an":"payé par mois")+")",inconnu:"Ne sait pas encore"}[val("formule")]||"";
+    var E=f.elements,c=D?compute():null,formule={unique:"Paiement unique",abo:"Site + abonnement ("+(c&&c.per==="an"?"payé par an":"payé par mois")+")",inconnu:"Ne sait pas encore"}[val("formule")]||"";
     var ch={"Profil":val("profil"),"Activité":E.activite.value.trim(),"Ce qu’il ou elle fait":E.quoi.value.trim(),"Ville ou zone":E.ville.value.trim(),"Site actuel":E.actuel.value.trim()||"aucun","Nom de domaine":E.domaine.value||"non précisé","Formule":formule};
     if(c){
       ch["Options choisies"]=resume(c);
-      ch["Estimation, à payer une fois"]=eur(c.once)+(c.discount?" (remise "+c.pack+" : "+eur(c.discount)+")":"")+(c.devis?" + carnet de suivi sur devis":"");
+      ch["Estimation, à régler une fois"]=eur(c.once)+(c.discount?" (remise "+c.pack+" : "+eur(c.discount)+")":"")+(c.devis?" + carnet de suivi sur devis":"");
       ch["Estimation, ensuite"]=c.rec.length?c.rec.map(function(r){return r.n+" : "+(r.y?eur(r.y)+" / an":eur(r.m)+" / mois");}).join(" ; "):"rien";
       ch["Délai estimé"]=jours(c.days)+" à partir de la réception de tous les éléments";
     }else ch["Options choisies"]="(options non chargées, voir le besoin ci-dessous)";
@@ -362,14 +362,14 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     var E=f.elements;
     if(E._honey.value)return;
     function bad(m,el){say(m,"bad");if(el)el.focus();}
-    if(!val("profil"))return bad("Choisissez ce qui vous décrit le mieux (étape 1).",f.querySelector('input[name="profil"]'));
-    if(!E.activite.value.trim())return bad("Indiquez le nom de votre activité.",E.activite);
-    if(!val("formule"))return bad("Choisissez comment vous voulez payer (étape 3).",f.querySelector('input[name="formule"]'));
-    if(!E.nom.value.trim())return bad("Indiquez votre nom.",E.nom);
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(E.email.value.trim()))return bad("Indiquez une adresse e-mail valide pour qu’on vous réponde.",E.email);
-    if(!$("d-ok").checked)return bad("Cochez la case d’accord pour que MySam puisse vous répondre.",$("d-ok"));
+    if(!val("profil"))return bad("Veuillez sélectionner votre profil (étape 1).",f.querySelector('input[name="profil"]'));
+    if(!E.activite.value.trim())return bad("Veuillez indiquer le nom de votre activité.",E.activite);
+    if(!val("formule"))return bad("Veuillez choisir un mode de paiement (étape 3).",f.querySelector('input[name="formule"]'));
+    if(!E.nom.value.trim())return bad("Veuillez indiquer votre nom.",E.nom);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(E.email.value.trim()))return bad("Veuillez saisir une adresse e-mail valide afin que MySam puisse vous répondre.",E.email);
+    if(!$("d-ok").checked)return bad("Veuillez cocher la case d’accord afin que MySam puisse vous répondre.",$("d-ok"));
     var ch=build(),sujet="Demande de site — "+E.activite.value.trim()+" ("+E.nom.value.trim()+")";
-    var b=$("d-send");b.disabled=true;say("Envoi…");
+    var b=$("d-send");b.disabled=true;say("Envoi en cours…");
     MySam.send({sujet:sujet,email:E.email.value.trim(),champs:ch}).then(function(ok){
       b.disabled=false;
       if(ok){
@@ -377,7 +377,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       }
       var txt=Object.keys(ch).map(function(k){return k+" : "+ch[k];}).join("\n")+"\n\n"+E.nom.value.trim()+"\n"+E.email.value.trim();
       var href="mailto:mysam.officiel@gmail.com?subject="+encodeURIComponent(sujet)+"&body="+encodeURIComponent(txt);
-      say('La demande n’est pas partie'+(MySam.send.last?' ('+esc(MySam.send.last)+')':'')+'. <a href="'+href+'">Envoyez-la par e-mail</a> (tout est déjà rempli) ou appelez le 06 69 25 53 04.',"bad");
+      say('Votre demande n’a pas pu être envoyée'+(MySam.send.last?' ('+esc(MySam.send.last)+')':'')+'. Vous pouvez <a href="'+href+'">l’envoyer par e-mail</a> (le message est déjà rédigé) ou téléphoner au 06 69 25 53 04.',"bad");
     });
   });
 
@@ -393,7 +393,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     if(!d||!d.options||!d.base||!d.abonnement){
       $("d-optfail").hidden=false;$("d-abobox").remove();
       D=null;
-      $("d-profils").innerHTML=["Micro-entrepreneur / auto-entrepreneur","Indépendant·e, profession libérale","Je lance mon activité (pas encore immatriculé·e)","Commerce, boutique, restaurant","Artisan","Association","Entreprise (TPE, PME)"].map(function(p){return '<label class="opt"><input type="radio" name="profil" value="'+esc(p)+'"><span>'+esc(p)+"</span></label>";}).join("");
+      $("d-profils").innerHTML=["Micro-entrepreneur / auto-entrepreneur","Indépendant, profession libérale","Je lance mon activité (pas encore immatriculé)","Commerce, boutique, restaurant","Artisan","Association","Entreprise (TPE, PME)"].map(function(p){return '<label class="opt"><input type="radio" name="profil" value="'+esc(p)+'"><span>'+esc(p)+"</span></label>";}).join("");
       $("d-estbody").innerHTML='<p class="hint">L’estimation n’est pas disponible pour le moment. MySam fera le chiffrage après votre demande.</p>';
       $("d-mini").hidden=true;
       return;
