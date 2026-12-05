@@ -17,8 +17,9 @@
       "Questions fréquentes",
       "Référencement de base",
       "Mentions légales et confidentialité",
-      "Mise en ligne sur votre nom de domaine (acheté par vos soins)"
-    ]
+      "Mise en ligne sur un hébergement à votre nom, créé avec vous (gratuit pour un site de ce type), et sur votre nom de domaine acheté par vos soins"
+    ],
+    "hebergement": "Avec le paiement unique, MySam crée et livre le site, mais n’en assure pas l’hébergement : il est mis en ligne sur un compte à votre nom, créé avec vous. Pour que MySam héberge votre site, choisissez le suivi du site (19 € par mois) ou l’abonnement."
   },
   "abonnement": {
     "prixMois": 29,
@@ -37,11 +38,11 @@
       "Fiche Google créée ou optimisée",
       "Statistiques de visite"
     ],
-    "horsAbonnement": "Restent en supplément : avis Google en direct, newsletter, espace d’administration, page « On recrute », version anglaise, assistant virtuel, paiement en ligne, formulaire d’avis, parrainage et carnet de suivi des clients. Ces options nécessitent un compte à votre nom, un service facturé chaque mois ou un travail important."
+    "horsAbonnement": "Restent en supplément : avis Google en direct, newsletter, espace d’administration, page « On recrute », version anglaise, assistant virtuel, paiement en ligne, formulaire d’avis, parrainage et carnet de suivi des clients. Les options qui reposent sur un stockage, des envois, un paiement ou un assistant sont hébergées par MySam et exigent un abonnement ou le suivi du site (19 € par mois) pour rester actives."
   },
   "suivi": {
     "prixMois": 19,
-    "texte": "Suivi du site : hébergement, sauvegarde, 30 min de modifications par mois, vérification que tout marche, rappel du renouvellement du domaine."
+    "texte": "Suivi du site : hébergement par MySam, sauvegarde, 30 min de modifications par mois, vérification que tout marche, rappel du renouvellement du domaine."
   },
   "options": [
     {
@@ -72,7 +73,8 @@
       "jours": 1,
       "abo": false,
       "avec": "Les nouveaux avis s’affichent automatiquement sur le site.",
-      "sans": "Les avis doivent être ajoutés manuellement par MySam."
+      "sans": "Les avis doivent être ajoutés manuellement par MySam.",
+      "exigeSuivi": true
     },
     {
       "id": "stats",
@@ -92,7 +94,8 @@
       "jours": 1,
       "abo": false,
       "avec": "Vous conservez le contact de vos clients et pouvez les informer de vos actualités.",
-      "sans": "Un visiteur qui quitte le site n’a aucun moyen de rester en contact avec vous."
+      "sans": "Un visiteur qui quitte le site n’a aucun moyen de rester en contact avec vous.",
+      "exigeSuivi": true
     },
     {
       "id": "textes",
@@ -143,7 +146,8 @@
       "jours": 3,
       "abo": false,
       "avec": "Vous modifiez vous-même un horaire, une photo ou une actualité depuis votre téléphone.",
-      "sans": "Chaque modification est à demander à MySam."
+      "sans": "Chaque modification est à demander à MySam.",
+      "exigeSuivi": true
     },
     {
       "id": "assistant",
@@ -165,7 +169,8 @@
       "jours": 2,
       "abo": false,
       "avec": "Vous encaissez des acomptes ou vendez des bons cadeaux en ligne.",
-      "sans": "Les rendez-vous non honorés ne sont pas couverts."
+      "sans": "Les rendez-vous non honorés ne sont pas couverts.",
+      "exigeSuivi": true
     },
     {
       "id": "avis-formulaire",
@@ -175,7 +180,8 @@
       "jours": 2,
       "abo": false,
       "avec": "Les avis vous parviennent directement et vous choisissez ceux qui sont publiés.",
-      "sans": "Les avis restent collectés à la main ou sur des plateformes externes."
+      "sans": "Les avis restent collectés à la main ou sur des plateformes externes.",
+      "exigeSuivi": true
     },
     {
       "id": "parrainage",
@@ -185,7 +191,8 @@
       "jours": 1,
       "abo": false,
       "avec": "Vos clients recommandent votre activité et vous recevez chaque parrainage par e-mail.",
-      "sans": "Le bouche-à-oreille n’est ni valorisé ni suivi."
+      "sans": "Le bouche-à-oreille n’est ni valorisé ni suivi.",
+      "exigeSuivi": true
     },
     {
       "id": "carnet-clients",
@@ -195,7 +202,8 @@
       "jours": null,
       "abo": false,
       "avec": "Vous visualisez les clients venus, absents ou à relancer.",
-      "sans": "Le suivi reste dans un cahier ou un tableur séparé. Prix et délai communiqués après étude de votre besoin."
+      "sans": "Le suivi reste dans un cahier ou un tableur séparé. Prix et délai communiqués après étude de votre besoin.",
+      "exigeSuivi": true
     }
   ],
   "packs": [

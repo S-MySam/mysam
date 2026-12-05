@@ -149,8 +149,8 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     <fieldset>
       <legend>3. Comment vous voulez payer</legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="formule" value="unique"><span><b>Paiement unique</b> · <span class="p">290 € + vos options</span><br><small>Le site vous appartient. Les modifications ultérieures sont facturées à la demande, de même que la rédaction des textes et les pages supplémentaires.</small></span></label>
-        <label class="opt"><input type="radio" name="formule" value="abo"><span><b>Site + abonnement</b> · <span class="p" id="d-aboprix">290 € une fois, puis un abonnement</span><br><small>Le site est réglé une fois, puis un abonnement assure son hébergement, sa mise à jour et inclut plusieurs prestations. Engagement minimum d’un mois, puis résiliation à tout moment.</small></span></label>
+        <label class="opt"><input type="radio" name="formule" value="unique"><span><b>Paiement unique</b> · <span class="p">290 € + vos options</span><br><small>Le site vous appartient et est mis en ligne sur un hébergement à votre nom, que MySam vous aide à créer : MySam n’héberge pas votre site. Les modifications ultérieures sont facturées à la demande, de même que la rédaction des textes et les pages supplémentaires. Pour que MySam l’héberge, le suivi du site est proposé à 19 € par mois.</small></span></label>
+        <label class="opt"><input type="radio" name="formule" value="abo"><span><b>Site + abonnement</b> · <span class="p" id="d-aboprix">290 € une fois, puis un abonnement</span><br><small>Le site est réglé une fois, puis un abonnement assure son hébergement par MySam, sa mise à jour et inclut plusieurs prestations. Engagement minimum d’un mois, puis résiliation à tout moment.</small></span></label>
         <label class="opt"><input type="radio" name="formule" value="inconnu"><span><b>Je ne sais pas encore</b><br><small>Le choix pourra être précisé avec MySam. L’estimation affichée correspond alors au paiement unique.</small></span></label>
       </div>
       <div id="d-abobox" class="abobox" hidden>
@@ -266,6 +266,7 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
     D.options.forEach(function(o){
       if(o.groupe!==g){g=o.groupe;html+='<p class="grp">'+esc(GROUPES[g]||g)+"</p>";}
       var tx='<small>Apport : '+esc(o.avec)+'<br>Sans cette option : '+esc(o.sans)+"</small>";
+      if(o.exigeSuivi&&o.id!=="assistant")tx=tx.replace("</small>","<br>Hébergée par MySam : nécessite le suivi du site ("+eur(D.suivi.prixMois)+" par mois) ou l’abonnement.</small>");
       if(o.parPage){
         html+='<div class="opt" style="display:flex;gap:10px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px"><span style="flex:1"><b>'+esc(o.nom)+'</b> <span class="p" data-p="'+o.id+'"></span><br>'+tx+'<span class="qty"><label for="q-'+o.id+'" style="margin:0;font-weight:600">Nombre de pages</label><input id="q-'+o.id+'" type="number" min="0" max="10" value="0" inputmode="numeric"></span></span></div>';
       }else{
@@ -300,7 +301,8 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
       var best=null;
       D.packs.forEach(function(p){if(p.ids.every(function(i){return sel[i];})&&(!best||p.remise>best.remise))best=p;});
       if(best){discount=best.remise;packNom=best.nom;once-=discount;lines.push({n:packNom+" : remise",t:"−"+eur(discount)});}
-      if(sel.assistant)rec.push({n:"Suivi du site (obligatoire avec l’assistant)",m:D.suivi.prixMois});
+      var heb=D.options.filter(function(o){return o.exigeSuivi&&sel[o.id];});
+      if(heb.length)rec.push({n:"Suivi du site (obligatoire : hébergement par MySam des options choisies)",m:D.suivi.prixMois});
     }else{
       rec.unshift(per==="an"?{n:"Abonnement (par an)",y:A.prixAn}:{n:"Abonnement",m:A.prixMois});
     }
