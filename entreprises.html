@@ -44,6 +44,10 @@
     /* Hero */
     .hero{background:var(--dp);color:#fff;padding:clamp(3.5rem,10vw,6rem) 2rem}
     .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+    .hero-photo{margin:0;justify-self:end}
+    .hero-photo img{display:block;width:100%;max-width:340px;height:auto;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+    @media(min-width:1025px){.hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}}
+    @media(max-width:1024px){.hero-photo{justify-self:center}.hero-photo img{max-width:300px}}
     .hero-brow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
     .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:700;line-height:1.2;margin-bottom:1.2rem}
     .hero h1 em{font-style:normal;color:var(--lm)}
@@ -150,6 +154,7 @@
                   <div><div class="stat-n">100%</div><div class="stat-l">D&eacute;di&eacute; &agrave; votre succ&egrave;s</div></div>
                 </div>
               </div>
+              <figure class="hero-photo"><img src="assets/photo-entreprises.webp" alt="Une femme en veste en jean, le regard tourné vers le ciel, avec le logo MySam en haut à gauche" width="427" height="472"></figure>
             </div>
         </section>
 
