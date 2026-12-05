@@ -54,6 +54,28 @@
     "[data-realisations][hidden],[data-si-partenaires][hidden]{display:none!important}";
   document.head.appendChild(css);
 
+  /* ---------- encart « exemples de réalisations » ---------- */
+  var cx = document.createElement("style");
+  cx.id = "msb-ex-css";
+  cx.textContent =
+    ".msb-ex{background:#FAF9FF;padding:64px 24px;font-family:Inter,system-ui,sans-serif;color:#4A3870}" +
+    ".msb-ex-in{max-width:1200px;margin:0 auto;text-align:center}" +
+    ".msb-ex h2{margin:0 0 8px;font:700 clamp(1.6rem,4vw,2.1rem)/1.25 Inter,system-ui,sans-serif;color:#3B1F6B}" +
+    ".msb-ex-sub{margin:0 auto 32px;max-width:560px;font-size:1rem;line-height:1.65}" +
+    ".msb-ex-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;text-align:left;margin-bottom:28px}" +
+    ".msb-ex-card{flex:1 1 260px;max-width:360px;background:#fff;border:1.5px solid #E0D8F5;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}" +
+    ".msb-ex-img{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:#EDE7FF}" +
+    ".msb-ex-ph{aspect-ratio:16/10;display:grid;place-items:center;padding:16px;text-align:center;color:#fff;font:700 1.05rem/1.3 Inter,system-ui,sans-serif;background:linear-gradient(135deg,#3B1F6B,#7B4FCF)}" +
+    ".msb-ex-body{padding:16px 18px 20px;display:grid;gap:6px}" +
+    ".msb-ex-tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A2FA3}" +
+    ".msb-ex-card h3{margin:0;font-size:1.05rem;line-height:1.35;color:#1A1030}" +
+    ".msb-ex-card p{margin:0;font-size:.92rem;line-height:1.55}" +
+    ".msb-ex-empty{max-width:620px;margin:0 auto 28px;border:1.5px dashed #C9B8F0;border-radius:16px;padding:24px;background:#fff;color:#4A3870}" +
+    ".msb-ex-all{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#5A2FA3;text-decoration:none}" +
+    ".msb-ex-all:hover{text-decoration:underline}" +
+    "@media(max-width:480px){.msb-ex{padding:48px 16px}}";
+  document.head.appendChild(cx);
+
   /* ---------- badge bêta ---------- */
   function addBeta() {
     var logo = document.querySelector(".nav .logo, nav .logo, header .logo");
@@ -116,6 +138,35 @@
     });
   }
 
+
+  var EX_NOMS = { entreprises: "Entreprises", particuliers: "Particuliers", commerces: "Commerces" };
+  var EX_SUB = {
+    tous: "Des sites, des accompagnements et des documents réalisés pour des clients, avec le besoin de départ et le résultat.",
+    entreprises: "Des missions menées pour des organisations : le besoin de départ, ce qui a été mis en place et le résultat.",
+    particuliers: "Des parcours de personnes accompagnées, avec leur accord : le besoin de départ et le résultat.",
+    commerces: "Des commerces accompagnés : le besoin de départ, ce qui a été mis en place et le résultat."
+  };
+  function applyExemples(list) {
+    list = (Array.isArray(list) ? list : []).filter(function (r) { return r && r.titre && r.accord !== false; });
+    list.sort(function (a, b) { return String(b.date || "") < String(a.date || "") ? -1 : 1; });
+    [].forEach.call(document.querySelectorAll("[data-exemples]"), function (el) {
+      var u = el.getAttribute("data-exemples");
+      if (!EX_SUB[u]) u = "tous";
+      var items = list.filter(function (r) { return u === "tous" || r.univers === u; }).slice(0, 3);
+      var href = "realisations.html" + (u === "tous" ? "" : "?univers=" + u);
+      var body = items.length ? '<div class="msb-ex-grid">' + items.map(function (r) {
+        var im = safeImg(r.image1), client = r.anonyme ? "" : r.client;
+        var res = String(r.resultat || r.action || r.besoin || "");
+        if (res.length > 130) res = res.slice(0, 127).replace(/\s+\S*$/, "") + "…";
+        return '<article class="msb-ex-card">' + (im ? '<img class="msb-ex-img" src="' + esc(im) + '" alt="" loading="lazy">' : '<div class="msb-ex-ph" aria-hidden="true">' + esc(r.titre) + '</div>') +
+          '<div class="msb-ex-body"><span class="msb-ex-tag">' + esc([EX_NOMS[r.univers] || "", client].filter(Boolean).join(" · ")) + '</span><h3>' + esc(r.titre) + '</h3>' + (res ? '<p>' + esc(res) + '</p>' : "") + '</div></article>';
+      }).join("") + '</div>' : '<div class="msb-ex-empty">Les premières réalisations seront publiées ici très prochainement.</div>';
+      el.className = "msb-ex";
+      el.innerHTML = '<div class="msb-ex-in"><h2>Ce que MySam a déjà réalisé</h2><p class="msb-ex-sub">' + esc(EX_SUB[u]) + '</p>' + body +
+        '<a class="msb-ex-all" href="' + href + '">Voir toutes les réalisations <span aria-hidden="true">→</span></a></div>';
+    });
+  }
+
   /* ---------- formulaires ---------- */
   function send(o) {
     // o = { sujet, email, champs: { Nom: "...", Message: "..." } }
@@ -158,6 +209,7 @@
     });
     if (document.querySelector("[data-partenaires],[data-partenaires-count],[data-si-partenaires]")) data("partenaires").then(applyPartenaires);
     if (document.querySelector("[data-realisations]")) data("realisations").then(applyRealisations);
+    if (document.querySelector("[data-exemples]")) data("realisations").then(applyExemples);
     // pages qui se redessinent (Particuliers) : on réapplique quand un nouveau bouton apparaît
     if (window.MutationObserver) {
       var t = null;
