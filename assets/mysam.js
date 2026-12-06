@@ -167,6 +167,29 @@
     });
   }
 
+  /* ---------- statistiques (GoatCounter, sans cookies) ---------- */
+  var GC = "mysam";
+  function track(nom) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: nom, title: nom, event: true }); } catch (e) {}
+  }
+  function initStats() {
+    var h = location.hostname;
+    if (h !== "my-sam.pro" && h !== "www.my-sam.pro") return;
+    if (/^\/admin(\/|$)/.test(location.pathname)) return;
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.setAttribute("data-goatcounter", "https://" + GC + ".goatcounter.com/count");
+    document.head.appendChild(sc);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a");
+      if (!a) return;
+      var g = a.getAttribute("data-gc"), h2 = a.getAttribute("href") || "";
+      if (!g) g = /calendar\.app\.google/.test(h2) ? "clic/rendez-vous" : /^mailto:/.test(h2) ? "clic/mail" : /^tel:/.test(h2) ? "clic/telephone" : "";
+      if (g) track(g);
+    });
+  }
+
   /* ---------- formulaires ---------- */
   function send(o) {
     // o = { sujet, email, champs: { Nom: "...", Message: "..." } }
@@ -187,6 +210,7 @@
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d = d || {}; d._http = r.status; return d; }); })
         .then(function (d) {
           var okk = String(d.success) === "true";
+          if (okk) track("formulaire/" + String(o.sujet || "message").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40));
           send.last = okk ? "" : (nom + " : " + (d.message || (d.body && d.body.message) || ("erreur " + d._http)));
           return okk;
         })
@@ -199,10 +223,11 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
 
-  window.MySam = { ROOT: ROOT, WORKER: WORKER, EMAIL: EMAIL, data: data, esc: esc, safeImg: safeImg, safeUrl: safeUrl, send: send, mailto: mailto };
+  window.MySam = { ROOT: ROOT, WORKER: WORKER, EMAIL: EMAIL, data: data, esc: esc, safeImg: safeImg, safeUrl: safeUrl, send: send, mailto: mailto, track: track };
 
   function boot() {
     addBeta();
+    initStats();
     data("site").then(function (site) {
       applyChiffres(site);
       if (site && site.beta === false) [].forEach.call(document.querySelectorAll(".msb-beta"), function (b) { b.remove(); });

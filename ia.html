@@ -286,8 +286,8 @@ function run(apps){
 
   function linkAttrs(a){
     return a.bouton === 'telecharger'
-      ? 'href="' + esc(a.lien) + '" download'
-      : 'href="' + esc(a.lien) + '" target="_blank" rel="noopener"';
+      ? 'data-gc="app/' + esc(a.nom) + '" href="' + esc(a.lien) + '" download'
+      : 'data-gc="app/' + esc(a.nom) + '" href="' + esc(a.lien) + '" target="_blank" rel="noopener"';
   }
   function button(a){
     var dl = a.bouton === 'telecharger';
