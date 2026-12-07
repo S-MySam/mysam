@@ -54,15 +54,6 @@
     "statut": "En test"
   },
   {
-    "nom": "Qui va finir… ?",
-    "description": "Un jeu de soirée : une question, tout le monde vote, le groupe désigne. Vote secret ou à trois, thèmes au choix, vos propres questions. Un seul téléphone, rien n’est envoyé.",
-    "visuel": "assets/mysam-ia/qui-va-finir.webp",
-    "lien": "ia/qui-va-finir/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "En test"
-  },
-  {
     "nom": "The Board",
     "description": "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
     "visuel": "assets/mysam-ia/the-board.webp",
@@ -70,6 +61,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "Site"
+  },
+  {
+    "nom": "Qui va finir… ?",
+    "description": "Un jeu de soirée : une question, tout le monde vote, le groupe désigne. Vote secret ou à trois, thèmes au choix, vos propres questions. Un seul téléphone, rien n’est envoyé.",
+    "visuel": "assets/mysam-ia/qui-va-finir.webp",
+    "lien": "ia/qui-va-finir/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
   },
   {
     "nom": "Creator Intelligence · Instagram",
