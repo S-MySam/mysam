@@ -54,6 +54,15 @@
     "statut": "En test"
   },
   {
+    "nom": "Qui va finir… ?",
+    "description": "Un jeu de soirée : une question, tout le monde vote, le groupe désigne. Vote secret ou à trois, thèmes au choix, vos propres questions. Un seul téléphone, rien n’est envoyé.",
+    "visuel": "assets/mysam-ia/qui-va-finir.webp",
+    "lien": "ia/qui-va-finir/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
+  },
+  {
     "nom": "Pronos entre amis",
     "description": "Lancez des pronostics et des défis entre amis avec des points virtuels, sans argent réel. Un seul téléphone, rien n’est envoyé.",
     "visuel": "assets/mysam-ia/pronos-entre-amis.webp",

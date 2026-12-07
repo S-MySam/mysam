@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qui va finir… ? · MySam</title>
+<meta name="description" content="Un jeu de soirée : une question, tout le monde vote, le groupe désigne. Un seul téléphone, rien n’est envoyé.">
+<link rel="icon" href="../../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#3B1F6B,#140B26);--ink:light-dark(#FFFFFF,#F3EEFF);--sub:light-dark(#E0D8F5,#C9B8F0);
+--card:light-dark(#FFFFFF,#241540);--cink:light-dark(#1A1030,#F3EEFF);--soft:light-dark(#6F5D96,#C9B8F0);
+--line:light-dark(#E0D8F5,#3B2762);--tint:light-dark(#F7F4FC,#2E1B52);
+--hot:#FF6B35;--hotink:light-dark(#B93A0A,#FF8459);
+--btn:#FF6B35;--btnink:#1A1030;--sun:#FFC2A3;
+--c3:#FF6B35;--c2:light-dark(#5A2FA3,#3B1F6B);--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--sun);color:#1A1030}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card :focus-visible,.panel :focus-visible{outline-color:var(--cink)}
+.wrap{max-width:560px;margin:0 auto;padding:max(18px,3vh) max(4vw,16px) 0;min-height:100dvh;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,.q,.who,.winner,.digit,.pos,.k{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+h1{font-size:clamp(36px,10vw,48px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.home{display:inline-block;min-height:44px;line-height:44px;color:var(--sub);font-weight:600;font-size:14px;text-decoration:none}
+.home:hover{color:var(--ink)}
+.lede{margin:0 0 26px;font-weight:600;max-width:36ch;color:var(--sub)}
+h2{font:800 17px/1.3 Inter,sans-serif;margin:28px 0 12px}
+.panel h2:first-child{margin-top:0}
+.deck{position:relative;height:clamp(210px,52vw,250px);margin:4px 6px 34px;cursor:pointer;border-radius:22px}
+.c{position:absolute;inset:0;border-radius:22px;background:var(--card);box-shadow:0 14px 32px -14px rgba(10,2,30,.6)}
+.c3{background:var(--c3);transform:rotate(-6deg) translate(-4px,10px)}
+.c2{background:var(--c2);transform:rotate(4deg) translate(6px,4px)}
+.c1{display:flex;flex-direction:column;gap:8px;padding:20px 22px;color:var(--cink)}
+.c1 .q{font-size:clamp(24px,7vw,32px);line-height:1.15;margin:auto 0;text-wrap:balance}
+.tag{font:800 13px/1.2 Inter,sans-serif;color:var(--hotink)}
+.hint{font-size:13px;font-weight:600;color:var(--soft)}
+.panel,.card{background:var(--card);color:var(--cink);border-radius:24px;box-shadow:0 18px 40px -20px rgba(10,2,30,.7)}
+.panel{padding:24px 20px}
+.add{display:flex;gap:8px}
+input[type=text],input:not([type]),textarea{flex:1;width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--tint);color:inherit;font:600 16px/1.4 Inter,sans-serif;padding:10px 14px}
+input:focus,textarea:focus{outline:none;border-color:var(--cink)}
+::placeholder{color:var(--soft);opacity:1}
+textarea{margin-top:10px;resize:vertical;min-height:110px}
+.chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;min-height:44px;padding-left:16px;border-radius:999px;background:var(--tint);font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
+.chips li.empty{padding:0;background:none;box-shadow:none;font-weight:600;color:var(--soft);min-height:0}
+.rm{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.rm:hover{color:var(--hotink)}
+.keep{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer}
+.keep input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#5A2FA3}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggles.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tg{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:none;color:inherit;font:700 15px/1 Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.toggles.four .tg{padding:0 6px}
+.tg small{font-size:13px;font-weight:600;margin-left:8px;color:var(--soft)}
+.tg[aria-pressed=true]{background:var(--cink);border-color:var(--cink);color:var(--card)}
+.tg[aria-pressed=true] small{color:inherit;opacity:.8}
+details{margin-top:14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--hotink)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;gap:2px;text-align:left;padding:14px 16px 14px 48px;border-radius:16px;border:2px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer;position:relative}
+.opt::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft)}
+.opt[aria-checked=true]{border-color:var(--cink);background:var(--tint)}
+.opt[aria-checked=true]::before{box-shadow:inset 0 0 0 6px var(--hot)}
+.opt b{font-weight:800}.opt span{font-size:14px;color:var(--soft);line-height:1.4}
+.dock{position:sticky;bottom:0;margin-top:auto;padding:16px 0 18px;background:var(--bg);display:grid;gap:10px;z-index:2}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.btn{appearance:none;border:0;border-radius:999px;min-height:48px;padding:0 22px;background:var(--btn);color:var(--btnink);font:800 16px/1.2 Inter,sans-serif;cursor:pointer;transition:transform .12s var(--ease),opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.big{width:100%;min-height:60px;font-size:18px}
+.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+.why{margin:0;text-align:center;font-weight:700;font-size:14px;color:var(--sub);min-height:1.5em}
+.sign{text-align:center;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:14px;font-weight:800}
+.link{border:0;background:none;color:inherit;font:700 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:0}
+.card{padding:24px 22px;display:flex;flex-direction:column;gap:10px;min-height:min(58vh,440px)}
+.card .q{font-size:clamp(30px,8.5vw,42px);line-height:1.12;margin:auto 0;text-wrap:balance;overflow-wrap:break-word}
+.card.mini{min-height:0;padding:18px 20px;gap:6px}
+.card .q.sm{font-size:clamp(20px,5.6vw,26px);margin:0}
+.pass{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:50vh;padding:20px 0}
+.pass p{margin:0;font-weight:700}
+.pass .who{font-size:clamp(48px,15vw,84px);line-height:1.05;margin:10px 0 14px;overflow-wrap:anywhere;max-width:100%}
+.sub{font-size:15px;color:var(--sub);max-width:30ch}
+.pass .digit{font-size:clamp(120px,38vw,190px);line-height:1;margin:6px 0 10px}
+.pass .digit.go{font-size:clamp(52px,16vw,90px)}
+.lbl{font-weight:800;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.pick{min-height:68px;border:0;border-radius:18px;background:var(--card);color:var(--cink);font:800 18px/1.2 Inter,sans-serif;padding:10px 12px;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 8px 20px -14px rgba(10,2,30,.7);transition:transform .12s var(--ease),background .15s}
+.pick:active{transform:scale(.97)}
+.pick small{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-top:2px}
+.pick[aria-pressed=true]{background:var(--sun);color:#1A1030}
+.card.rv{min-height:0}
+.winner{font-size:clamp(44px,13vw,72px);line-height:1.12;margin:8px 0 0;overflow-wrap:anywhere}
+mark{background:var(--sun);color:#1A1030;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
+.verdict{font:800 20px/1.35 Inter,sans-serif;margin:6px 0 10px}
+.bars{display:grid;gap:10px;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4ch;gap:12px;align-items:center;font-weight:700;font-size:15px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:12px;border-radius:99px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.fill{display:block;height:100%;border-radius:inherit;background:var(--soft)}
+.row.top .fill{background:var(--hot)}
+.ct{text-align:right;font-variant-numeric:tabular-nums}
+.rank{list-style:none;margin:0;padding:0}
+.rank>li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.rank>li:first-child{border-top:0;padding-top:0}
+.pos{font-size:30px;line-height:1}
+.rank .nm{font:800 20px/1.25 Inter,sans-serif;margin:2px 0 0;overflow-wrap:anywhere}
+.crown{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--hotink)}
+.titles{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.titles li::before{content:"— "}
+.none{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.k{font-size:30px;line-height:1;text-align:right}
+.k small{display:block;font:700 13px Inter,sans-serif;color:var(--soft);margin-top:4px}
+.deal{animation:deal .5s var(--ease) both}
+@keyframes deal{from{opacity:0;transform:translateY(28px) rotate(-3deg)}}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.deal{animation:none}.btn,.pick,.tg{transition:none}}
+</style>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script>
+{
+const Q={
+avenir:{n:"L'avenir",q:["va finir millionnaire","va finir par se marier en premier","va finir par vivre à l'autre bout du monde","va finir avec cinq chats et zéro regret","va finir par vivre de ses vidéos sur les réseaux","va finir par lancer sa propre boîte","va finir dans une émission de télé-réalité","va finir par tout plaquer pour élever des chèvres","va finir par écrire un livre sur sa vie","va finir avec un tatouage regretté dès le lendemain","va finir avec le plus d'enfants","va finir par vivre dans un van aménagé","va finir par retourner chez ses parents à 35 ans","va finir célèbre pour une raison complètement absurde","va finir par gagner au Loto et tout claquer en un an","va finir dans un documentaire Netflix","va finir par ouvrir son propre restaurant","va finir coach de vie sur Instagram","va finir avec une maison et une piscine","va finir par ne plus répondre à personne","va finir maire de son village","va finir par se marier à Las Vegas sur un coup de tête","va finir à la campagne avec un potager","va finir par devenir le boss de quelqu'un ici","va finir avec la crise de la quarantaine la plus spectaculaire","va finir par faire le tour du monde","va finir viral pour une vidéo gênante","va finir par être la dernière personne célibataire du groupe","va finir avec la plus belle retraite","va finir dans les livres d'histoire","va finir par changer complètement de vie à 40 ans","va finir avec une rue à son nom"]},
+quotidien:{n:"Au quotidien",q:["arriverait en retard à son propre mariage","perdrait son téléphone en pleine soirée","s'endormirait en premier en soirée","répondrait à un message trois semaines plus tard","se perdrait même avec un GPS","mangerait la dernière part sans demander","pleurerait devant un dessin animé","dépenserait tout son salaire en un week-end","taperait la discute avec un inconnu pendant une heure","oublierait l'anniversaire de son meilleur pote","se ferait arnaquer sur Vinted","annulerait un plan à la dernière minute","aurait un fou rire au pire moment possible","enverrait des vocaux de cinq minutes","finirait une série entière en une nuit","ferait un scandale au restaurant","se ferait recaler à l'entrée de la boîte","balancerait un secret en moins de 24 heures","dirait « j'arrive dans 5 minutes » en sortant à peine de la douche","ramènerait un animal trouvé dans la rue","chanterait le plus fort au karaoké","passerait deux heures à choisir un film pour finalement rien regarder","serait la première personne à danser en soirée","commanderait un truc inutile en ligne à 3 heures du matin","laisserait ses clés sur la porte","deviendrait philosophe après minuit","raconterait la même anecdote pour la dixième fois","aurait 3 000 notifications non lues","prendrait 200 photos pour en poster une seule","serait encore en pyjama à 16 heures un dimanche","se ferait inviter partout sans jamais sortir sa carte"]},
+piquant:{n:"Piquant",q:["se remettrait avec son ex après avoir juré « plus jamais »","stalkerait son ex à 2 heures du matin","enverrait un message à la mauvaise personne","mentirait sur son âge sur une appli de rencontre","aurait un crush sur quelqu'un du boulot","ghosterait quelqu'un après un super date","lirait les messages de sa moitié en douce","aurait un coup de foudre en vacances","garderait des captures d'écran de toutes ses conversations","aurait le plus de dossiers sur les gens du groupe","trahirait le groupe pour 1 000 €","se ferait griller en mentant en moins de 10 secondes","aurait un faux compte pour espionner les gens","craquerait pour quelqu'un de ce groupe","accepterait un date juste pour le resto gratuit","utiliserait la même technique de drague depuis 10 ans","matcherait avec son boss sur une appli","inventerait une fausse urgence pour fuir un date","vérifierait qui a vu sa story toutes les 10 minutes","posterait une story juste pour rendre son ex jaloux","ferait semblant d'adorer un cadeau horrible","draguerait le serveur ou la serveuse","oserait dire ses quatre vérités à tout le monde ici","trahirait tout le monde à Koh-Lanta","aurait le plus de « situationships » en cours","avouerait un énorme secret pendant un action ou vérité","se marierait juste pour la fête","aurait un historique de recherche à faire disparaître","enverrait un « tu dors ? » à 1 heure du matin","larguerait quelqu'un par SMS"]},
+taff:{n:"Taff & études",q:["deviendrait le boss de la boîte","répondrait « ok » à un mail de trois pages","organiserait une réunion qui aurait pu être un mail","démissionnerait en plein milieu d'une réunion","rejoindrait une visio en pyjama","ferait un exposé sans rien préparer et aurait la meilleure note","rendrait son mémoire à 23 h 59","s'endormirait en réunion","dirait « on se cale un point » pour tout et n'importe quoi","quitterait son taff pour devenir artiste","serait le chouchou de la hiérarchie","ferait écrire tous ses mails par une IA","ferait un « répondre à tous » catastrophique","mettrait « maîtrise d'Excel » sur son CV sans savoir faire une somme","négocierait le meilleur salaire","organiserait l'afterwork et partirait en premier","télétravaillerait depuis la plage sans prévenir personne","passerait sa pause déj sur TikTok","changerait de métier tous les deux ans","se ferait recadrer par les RH","connaîtrait tous les potins de la boîte","enchaînerait les masters pour repousser la vie active","volerait le yaourt de quelqu'un dans le frigo du bureau","dirait « je reviens vers toi » et ne reviendrait jamais","aurait 247 onglets ouverts en permanence","monterait une start-up à un milliard","serait la dernière personne à quitter le bureau","ferait semblant de bosser quand le boss passe","ferait un PowerPoint pour annoncer son anniversaire","deviendrait prof après avoir détesté l'école"]},
+absurde:{n:"Absurde",q:["gagnerait un combat contre une oie","survivrait à une apocalypse zombie","mourrait en premier dans un film d'horreur","se ferait enlever par des extraterrestres","se lierait d'amitié avec un pigeon","survivrait le plus longtemps sur une île déserte","mangerait un insecte pour 20 €","parlerait à ses plantes tous les matins","gagnerait un concours de mangeurs de hot-dogs","partirait faire le tour de France à vélo sur un coup de tête","tomberait de la scène en plein concert","resterait coincé dans un ascenseur avec son ex","inventerait un sport complètement ridicule","aurait un lama comme animal de compagnie","se porterait volontaire pour le premier voyage sur Mars","se perdrait dans un IKEA","dormirait 15 heures d'affilée","deviendrait champion du monde de pierre-feuille-ciseaux","se mettrait au trapèze à 60 ans","finirait chaque soirée par un kebab à 5 heures","se battrait avec une mouette pour un sandwich","croirait encore au Père Noël","survivrait seul dans la jungle avec un couteau suisse","adopterait un raton laveur","se ferait battre aux échecs par un enfant de 6 ans","parlerait avec un accent étranger après une semaine de vacances"]}
+};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+const KEY='mysam-qvf-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+if(saved.keep!==true)saved={};
+const S={
+ keep:saved.keep===true,
+ players:Array.isArray(saved.players)?saved.players.filter(p=>typeof p==='string').map(p=>p.slice(0,16)).slice(0,16):[],
+ cats:Array.isArray(saved.cats)?saved.cats.filter(k=>Q[k]):['avenir','quotidien','absurde'],
+ mode:saved.mode==='point'?'point':'secret',
+ rounds:[10,15,20,'all'].includes(saved.rounds)?saved.rounds:15,
+ custom:typeof saved.custom==='string'?saved.custom.slice(0,4000):'',
+ screen:'setup',deck:[],i:0,votes:[],vi:0,picked:[],res:[],seen:new Set(),timer:0,ft:0,t0:0,peek:null
+};
+const save=()=>{try{if(S.keep)localStorage.setItem(KEY,JSON.stringify({keep:true,players:S.players,cats:S.cats,mode:S.mode,rounds:S.rounds,custom:S.custom}))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const qtext=p=>'Qui '+p+' ?';
+const all=Object.values(Q).flatMap(v=>v.q.map(p=>({c:v.n,p})));
+const rand=()=>{let r;do{r=all[Math.random()*all.length|0]}while(S.peek&&r.p===S.peek.p);return r};
+const customList=()=>S.custom.split('\n').map(l=>l.trim().replace(/^qui\s+/i,'').replace(/\s*\?+\s*$/,'')).filter(Boolean).map(p=>({c:'Vos questions',p}));
+const pool=()=>S.cats.flatMap(k=>Q[k].q.map(p=>({c:Q[k].n,p}))).concat(customList());
+const bar=()=>`<div class="bar"><span>Question ${S.i+1} / ${S.deck.length}</span><button class="link" data-act="stop">Terminer la partie</button></div>`;
+
+function setup(){
+ if(!S.peek)S.peek=rand();
+ const modes=[["secret","Vote secret","On se passe le téléphone, chacun vote en cachette. Résultats détaillés."],["point","Tout le monde pointe","À trois, chacun pointe quelqu'un du doigt. Plus rapide en grand groupe."]];
+ app.innerHTML=`<header><a class="home" href="../../ia.html">← MySam IA</a><h1>Qui va finir… ?</h1><p class="lede">Une question, tout le monde vote, le groupe désigne. À la fin, on sait qui va finir comment.</p></header>
+ <div class="deck" id="deck" data-act="peek" role="button" tabindex="0" aria-label="Piocher une autre question d'exemple">
+  <div class="c c3"></div><div class="c c2"></div>
+  <div class="c c1" id="top"><span class="tag" id="ptag">${esc(S.peek.c)}</span><p class="q" id="pq">${esc(qtext(S.peek.p))}</p><span class="hint">Touche la carte pour en piocher une autre</span></div>
+ </div>
+ <section class="panel">
+  <h2>Les joueurs</h2>
+  <form class="add" id="addf"><label class="sr" for="pname">Prénom</label><input id="pname" placeholder="Un prénom" maxlength="16" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">Ajouter</button></form>
+  <ul class="chips" id="chips"></ul>
+  <label class="keep"><input type="checkbox" id="keep"${S.keep?' checked':''}><span>Garder les prénoms et les réglages sur cet appareil. Rien n'est envoyé ailleurs. Décochez pour tout effacer.</span></label>
+  <h2>Les thèmes</h2>
+  <div class="toggles">${Object.entries(Q).map(([k,v])=>`<button type="button" class="tg" data-act="cat" data-k="${k}" aria-pressed="${S.cats.includes(k)}">${esc(v.n)}<small>${v.q.length}</small></button>`).join('')}</div>
+  <details${S.custom.trim()?' open':''}><summary>Ajouter vos propres questions</summary><label class="sr" for="custom">Vos questions, une par ligne</label><textarea id="custom" rows="4" placeholder="Une par ligne, ex : Qui va finir DJ à Ibiza ?">${esc(S.custom)}</textarea></details>
+  <h2>Le vote</h2>
+  <div class="opts" role="radiogroup" aria-label="Mode de vote">${modes.map(([k,t,d])=>`<button type="button" class="opt" role="radio" data-act="mode" data-k="${k}" aria-checked="${S.mode===k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <h2>Nombre de questions</h2>
+  <div class="toggles four">${[10,15,20,'all'].map(r=>`<button type="button" class="tg" data-act="rounds" data-k="${r}" aria-pressed="${S.rounds===r}">${r==='all'?'Toutes':r}</button>`).join('')}</div>
+ </section>
+ <div class="dock"><button class="btn big" id="startb" data-act="start">Lancer la partie</button><p class="why" id="why" aria-live="polite"></p></div>
+ <p class="sign">Une appli MySam</p>`;
+ chips();dock();
+}
+function chips(){
+ const el=document.getElementById('chips');if(!el)return;
+ el.innerHTML=S.players.length?S.players.map((p,i)=>`<li>${esc(p)}<button type="button" class="rm" data-act="rm" data-i="${i}" aria-label="Retirer ${esc(p)}">${X}</button></li>`).join(''):`<li class="empty">Personne pour l'instant. Il faut au moins 3 joueurs.</li>`;
+}
+function dock(){
+ const b=document.getElementById('startb'),w=document.getElementById('why');if(!b||!w)return;
+ const n=S.players.length,p=pool().length;
+ b.disabled=n<3||!p;
+ w.textContent=n<3?`Encore ${3-n} joueur${3-n>1?'s':''} à ajouter`:!p?'Choisis au moins un thème':`${n} joueurs · ${S.rounds==='all'?p:Math.min(S.rounds,p)} questions`;
+}
+function flash(m){const w=document.getElementById('why');if(!w)return;w.textContent=m;clearTimeout(S.ft);S.ft=setTimeout(dock,1800)}
+
+function card(){
+ const q=S.deck[S.i];S.seen.add(q.p);
+ app.innerHTML=`${bar()}<article class="card deal"><span class="tag">${esc(q.c)}</span><p class="q">${esc(qtext(q.p))}</p><span class="hint">${S.mode==='secret'?'Chacun vote en secret, puis on révèle.':'Réfléchissez… à trois, tout le monde pointe.'}</span></article>
+ <div class="dock">${S.mode==='secret'?'<button class="btn big" data-act="beginVote">On vote</button>':'<button class="btn big" data-act="countdown">Lancer le compte à rebours</button>'}<button class="btn ghost" data-act="skip">Passer cette question</button></div>`;
+}
+function pass(){
+ const p=S.players[S.vi],prev=S.players[S.vi-1];
+ app.innerHTML=`${bar()}<div class="pass"><p>Passe le téléphone à</p><p class="who">${esc(p)}</p><p class="sub">Vote ${S.vi+1} sur ${S.players.length}. Les autres, on regarde ailleurs.</p></div>
+ <div class="dock"><button class="btn big" data-act="iam">C'est moi, je vote</button>${S.vi>0?`<button class="btn ghost" data-act="back">${esc(prev)} veut changer son vote</button>`:''}</div>`;
+}
+function vote(){
+ const q=S.deck[S.i],me=S.players[S.vi];
+ app.innerHTML=`${bar()}<article class="card mini"><span class="tag">${esc(q.c)}</span><p class="q sm">${esc(qtext(q.p))}</p></article>
+ <p class="lbl">${esc(me)}, tu votes pour…</p>
+ <div class="grid">${S.players.map((p,i)=>`<button class="pick" data-act="cast" data-i="${i}">${esc(p)}${i===S.vi?'<small>toi</small>':''}</button>`).join('')}</div>`;
+}
+function count(){
+ let k=3;
+ app.innerHTML=`${bar()}<div class="pass"><p>Préparez vos doigts</p><p class="digit" id="dg" aria-live="assertive">3</p><p class="sub">Au top, chacun pointe la personne qui ${esc(S.deck[S.i].p)}.</p></div>`;
+ const tick=()=>{const d=document.getElementById('dg');if(!d)return;k--;
+  if(k>0){d.textContent=k;S.timer=setTimeout(tick,800)}
+  else{d.textContent='Pointez !';d.classList.add('go');S.timer=setTimeout(()=>{S.picked=[];go('point')},1400)}};
+ S.timer=setTimeout(tick,800);
+}
+function point(){
+ app.innerHTML=`${bar()}<article class="card mini"><p class="q sm">${esc(qtext(S.deck[S.i].p))}</p></article>
+ <p class="lbl">Qui a récolté le plus de doigts ? En cas d'égalité, touche plusieurs noms.</p>
+ <div class="grid">${S.players.map((p,i)=>`<button class="pick" data-act="tog" data-i="${i}" aria-pressed="false">${esc(p)}</button>`).join('')}</div>
+ <div class="dock"><button class="btn big" id="valid" data-act="validate" disabled>Valider</button><button class="btn ghost" data-act="countdown">Refaire le compte à rebours</button></div>`;
+}
+function finish(){
+ const n=S.players.length,q=S.deck[S.i];let w,counts=null;
+ if(S.mode==='secret'){counts=Array(n).fill(0);S.votes.forEach(v=>counts[v]++);const m=Math.max(...counts);w=counts.map((c,i)=>c===m?i:-1).filter(i=>i>=0)}
+ else w=S.picked.slice();
+ S.res.push({q,w,counts});go('reveal');
+}
+function reveal(){
+ const r=S.res[S.res.length-1],names=r.w.map(i=>S.players[i]),tie=names.length>1,last=S.i+1>=S.deck.length;
+ let bars='';
+ if(r.counts){const m=Math.max(...r.counts);bars=`<div class="bars">${S.players.map((p,i)=>({p,c:r.counts[i]})).sort((a,b)=>b.c-a.c).map(o=>`<div class="row${o.c===m?' top':''}"><span class="nm">${esc(o.p)}</span><span class="track"><span class="fill" style="width:${m?o.c/m*100:0}%"></span></span><span class="ct">${o.c}</span></div>`).join('')}</div>`}
+ app.innerHTML=`${bar()}<article class="card rv deal"><span class="tag">${tie?'Égalité':'Le groupe a parlé'}</span><p class="winner"><mark>${names.map(esc).join(' & ')}</mark></p><p class="verdict">${tie?`Ex æquo sur « ${esc(r.q.p)} ».`:esc(r.q.p)+'.'}</p>${bars}</article>
+ <div class="dock"><button class="btn big" data-act="next">${last?'Voir le palmarès':'Question suivante'}</button></div>`;
+}
+function end(){
+ const t=S.players.map(p=>({p,k:0,v:0,ti:[]}));
+ S.res.forEach(r=>{r.w.forEach(i=>{t[i].k++;t[i].ti.push(r.q.p)});if(r.counts)r.counts.forEach((c,i)=>t[i].v+=c)});
+ t.sort((a,b)=>b.k-a.k||b.v-a.v);
+ let pos=0,pk=null,pv=null;t.forEach((o,j)=>{if(o.k!==pk||o.v!==pv){pos=j+1;pk=o.k;pv=o.v}o.pos=pos});
+ const n=S.res.length,more=S.i<S.deck.length;
+ app.innerHTML=`<header><h1>Le palmarès</h1><p class="lede">${n?`${n} question${n>1?'s':''} jouée${n>1?'s':''}. Voilà qui va finir comment.`:"Aucune question jouée pour l'instant."}</p></header>
+ ${n?`<section class="panel deal"><ol class="rank">${t.map(o=>{const top=o.pos===1&&o.k>0;return `<li><span class="pos">${o.pos}</span><div><p class="nm">${top?`<mark>${esc(o.p)}</mark>`:esc(o.p)}</p>${top?'<p class="crown">En tête des votes</p>':''}${o.ti.length?`<ul class="titles">${o.ti.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="none">Aucune désignation</p>'}</div><span class="k">${o.k}<small>fois</small></span></li>`}).join('')}</ol></section>`:''}
+ <div class="dock">${more?'<button class="btn big" data-act="resume">Reprendre la partie</button><button class="btn ghost" data-act="again">Nouvelle partie, même équipe</button>':'<button class="btn big" data-act="again">Rejouer avec la même équipe</button>'}<button class="btn ghost" data-act="settings">Changer les joueurs ou les thèmes</button></div>`;
+}
+
+const V={setup,card,pass,vote,count,point,reveal,end};
+function go(s){clearTimeout(S.timer);S.screen=s;S.t0=Date.now();V[s]();window.scrollTo(0,0)}
+const next=()=>{S.i++;go(S.i>=S.deck.length?'end':'card')};
+const A={
+ peek(){S.peek=rand();const t=document.getElementById('top');document.getElementById('pq').textContent=qtext(S.peek.p);document.getElementById('ptag').textContent=S.peek.c;t.classList.remove('deal');void t.offsetWidth;t.classList.add('deal')},
+ cat(b){const k=b.dataset.k;S.cats=S.cats.includes(k)?S.cats.filter(x=>x!==k):S.cats.concat(k);b.setAttribute('aria-pressed',S.cats.includes(k));save();dock()},
+ mode(b){S.mode=b.dataset.k;b.parentNode.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',o===b));save()},
+ rounds(b){S.rounds=b.dataset.k==='all'?'all':+b.dataset.k;b.parentNode.querySelectorAll('.tg').forEach(o=>o.setAttribute('aria-pressed',o===b));save();dock()},
+ rm(b){S.players.splice(+b.dataset.i,1);save();chips();dock()},
+ start(){
+  const p=pool();if(S.players.length<3||!p.length)return;
+  const want=S.rounds==='all'?p.length:Math.min(S.rounds,p.length);
+  let fresh=p.filter(x=>!S.seen.has(x.p));if(fresh.length<want){S.seen.clear();fresh=p}
+  S.deck=shuffle(fresh).slice(0,want);S.i=0;S.res=[];go('card');
+ },
+ beginVote(){S.votes=[];S.vi=0;go('pass')},
+ iam(){go('vote')},
+ back(){S.vi--;go('vote')},
+ cast(b){S.votes[S.vi]=+b.dataset.i;S.vi++;S.vi>=S.players.length?finish():go('pass')},
+ countdown(){go('count')},
+ tog(b){const i=+b.dataset.i;S.picked=S.picked.includes(i)?S.picked.filter(x=>x!==i):S.picked.concat(i);b.setAttribute('aria-pressed',S.picked.includes(i));document.getElementById('valid').disabled=!S.picked.length},
+ validate(){if(S.picked.length)finish()},
+ next,skip:next,
+ stop(){if(S.screen==='reveal')S.i++;go('end')},
+ resume(){go(S.i>=S.deck.length?'end':'card')},
+ again(){A.start()},
+ settings(){go('setup')}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(Date.now()-S.t0<350&&S.screen!=='setup')return;const f=A[b.dataset.act];if(f)f(b)});
+app.addEventListener('keydown',e=>{if(e.target.id==='deck'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.peek()}});
+app.addEventListener('input',e=>{if(e.target.id==='custom'){S.custom=e.target.value;save();dock()}});
+app.addEventListener('change',e=>{if(e.target.id==='keep'){S.keep=e.target.checked;if(S.keep)save();else{try{localStorage.removeItem(KEY)}catch(x){}}}});
+app.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().replace(/\s+/g,' ');if(!v)return;
+ if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){i.select();flash('Ce prénom est déjà dans la liste');return}
+ if(S.players.length>=16){flash('16 joueurs maximum');return}
+ S.players.push(v);i.value='';save();chips();dock();i.focus()});
+go('setup');
+}
+</script>
+</body>
+</html>
