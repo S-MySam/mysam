@@ -423,12 +423,20 @@ function viewDemandes(v){
         '<label class="f">Message reçu<small>Collez le mail ou le brief du client.</small><textarea class="in big" name="message" style="min-height:200px">'+esc(x.message)+'</textarea></label>'+
         '<label class="f">Statut<select class="in" name="statut">'+DEM_ST.map(function(s){return '<option value="'+s[0]+'"'+(x.statut===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join("")+'</select></label>'+
         '<label class="f">Note interne <em>(facultatif)</em><textarea class="in" name="note">'+esc(x.note||"")+'</textarea></label>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o" type="button" id="ana">Analyser avec l’IA</button><button class="btn btn-p" type="button" id="sv">Enregistrer</button>'+(idx>-1?'<button class="btn btn-d" type="button" id="del">Supprimer</button>':'')+'</div><p class="err" id="ae" role="alert" hidden></p></form>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o" type="button" id="ana">Analyser avec l’IA</button><button class="btn btn-g" type="button" id="tpl">Mail type : récupérer les documents</button><button class="btn btn-p" type="button" id="sv">Enregistrer</button>'+(idx>-1?'<button class="btn btn-d" type="button" id="del">Supprimer</button>':'')+'</div><p class="err" id="ae" role="alert" hidden></p></form>'+
         (an?'<div class="card stack" style="margin-top:16px;gap:8px"><h3>Analyse</h3><p><b>'+esc(CAT_L[an.categorie]||"")+'</b>'+(an.domaine?' · '+esc(an.domaine):'')+'</p><p>'+esc(an.resume)+'</p>'+(an.manque&&an.manque.length?'<p class="muted">Informations à demander :</p><ul style="padding-left:20px">'+an.manque.map(function(m){return '<li>'+esc(m)+'</li>';}).join("")+'</ul>':'')+(an.rdv?'<p class="muted">Un rendez-vous d’une heure est conseillé.</p>':'')+'<p class="muted">L’IA peut se tromper : vérifiez le brouillon avant de l’envoyer.</p></div>':'')+
         '<div id="mb" style="margin-top:16px"'+(an||x.reponse?'':' hidden')+'></div>'+journalHTML(x.journal);
         document.getElementById("back").addEventListener("click",draw);
         document.getElementById("sv").addEventListener("click",function(){enreg("Enregistré.").then(rendu,function(){});});
         var del=document.getElementById("del");if(del)del.addEventListener("click",function(){if(!confirm("Supprimer cette demande ?"))return;var c=list.slice();c.splice(idx,1);persist(c,"Supprimé.").then(draw);});
+        document.getElementById("tpl").addEventListener("click",function(){
+          lire();if(!x.nom){toast("Indiquez d’abord le nom du client.",true);return;}
+          if(x.reponse&&!confirm("Remplacer le brouillon actuel par le mail type ?"))return;
+          var pr=x.nom.split(" ")[0];
+          x.analyse={categorie:"informations_manquantes",domaine:"",resume:"Mail type : liste des documents à récupérer.",manque:[],rdv:false,objet:"Les éléments à me transmettre pour votre site"};
+          x.reponse="Bonjour "+pr+",\n\nMerci pour votre confiance. Pour lancer votre site, j’ai besoin des éléments suivants :\n\n- Votre logo (fichier image) ; si vous n’en avez pas, dites-le-moi\n- Les photos que vous souhaitez voir sur le site\n- Vos coordonnées : adresse, téléphone, e-mail et horaires d’ouverture\n- La liste de vos services ou prestations, avec les tarifs si vous souhaitez les afficher\n- Quelques lignes de présentation de votre activité\n- Les liens de vos réseaux sociaux, de votre outil de réservation et de votre fiche Google, s’ils existent\n- Quelques avis clients réels que vous acceptez de voir publiés\n- Votre nom de domaine, si vous en avez déjà un\n\nVous pouvez répondre directement à ce message avec les fichiers en pièce jointe (lien de partage si les fichiers sont volumineux). Le délai de réalisation court à partir de la réception du dossier complet.\n\nCordialement,\nSamuel Mauviard\nMySam";
+          x.validee=false;enreg("Mail type prêt.","Mail type « documents » préparé","","a-valider").then(rendu,function(){});
+        });
         document.getElementById("ana").addEventListener("click",function(){
           lire();var e=document.getElementById("ae"),b=this;
           if(x.message.trim().length<10){e.textContent="Collez d’abord le message du client.";e.hidden=false;return;}
