@@ -36,7 +36,7 @@
     "statut": "Avec compte gratuit"
   },
   {
-    "nom": "Cartographie des établissements",
+    "nom": "Cartographie animée",
     "description": "Importez votre liste d’écoles ou d’établissements, choisissez ceux à suivre, visualisez-les sur une carte, filtrez, recherchez et exportez. Vos données restent dans votre navigateur.",
     "visuel": "assets/mysam-ia/cartographie-etablissements.webp",
     "lien": "ia/cartographie-etablissements/",
