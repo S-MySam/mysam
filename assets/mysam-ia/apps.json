@@ -18,15 +18,6 @@
     "statut": "Gratuit"
   },
   {
-    "nom": "M’entraîner à l’entretien",
-    "description": "Clark, l’IA de MySam, joue le recruteur : 5 questions adaptées au poste, un retour après chaque réponse et un bilan noté sur 10.",
-    "visuel": "assets/mysam-ia/entretien-clark.webp",
-    "lien": "particuliers.html#entretien",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "Avec compte gratuit"
-  },
-  {
     "nom": "Le Globe",
     "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
     "visuel": "assets/mysam-ia/le-globe.webp",
@@ -34,6 +25,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "M’entraîner à l’entretien",
+    "description": "Clark, l’IA de MySam, joue le recruteur : 5 questions adaptées au poste, un retour après chaque réponse et un bilan noté sur 10.",
+    "visuel": "assets/mysam-ia/entretien-clark.webp",
+    "lien": "particuliers.html#entretien",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "Avec compte gratuit"
   },
   {
     "nom": "Cartographie des établissements",
