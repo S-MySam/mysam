@@ -361,6 +361,7 @@ function stL(s){var r=DEM_ST.filter(function(x){return x[0]===s;})[0];return r?r
 function fd(iso){return iso?frDate(iso):"—";}
 function stamp(){return new Date().toISOString().slice(0,16).replace("T"," ");}
 function plusJ(iso,n){var d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function vieuxRelais(v,e){if(/404|introuvable|not found|inconnue/i.test(e&&e.message||"")){v.innerHTML='<div class="empty"><p class="err">Le relais en ligne n’a pas encore cette fonction.</p><p>Mettez à jour le relais dans Cloudflare avec le fichier _worker/mysam-worker.js, puis rechargez cette page.</p></div>';}else fail(v,e);}
 function noKV(v){v.innerHTML='<div class="empty"><p class="err">Le stockage privé (KV) n’est pas relié au relais.</p></div>';}
 function journalHTML(j){return (j&&j.length)?'<h3 style="margin:18px 0 8px">Journal</h3><div class="list">'+j.slice().reverse().map(function(e){return '<div class="item" style="padding:8px 12px"><div class="t"><b>'+esc(e.a)+'</b><span>'+esc(e.d)+(e.t?' · '+esc(e.t):'')+'</span></div></div>';}).join("")+'</div>':'';}
 var _lienRdv=null;
@@ -456,7 +457,7 @@ function viewDemandes(v){
       rendu();
     }
     draw();
-  }).catch(function(e){fail(v,e);});
+  }).catch(function(e){vieuxRelais(v,e);});
 }
 function pct(p){var t=0,f=0;(p.taches||[]).forEach(function(k){t+=k.p;if(k.f)f+=k.p;});return t?Math.round(f/t*100):(p.livre?100:0);}
 function barre(n){var k=Math.round(n/10);return new Array(k+1).join("█")+new Array(11-k).join("░");}
@@ -528,7 +529,7 @@ function viewProjets(v){
       rendu();
     }
     draw();
-  }).catch(function(e){fail(v,e);});
+  }).catch(function(e){vieuxRelais(v,e);});
 }
 function fieldHTML(x){return function(f){
   var val=x[f.k]==null?"":x[f.k],lab=esc(f.l)+(f.opt?' <em>(facultatif)</em>':''),help=f.help?'<small>'+f.help+'</small>':'';
