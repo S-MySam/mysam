@@ -181,7 +181,7 @@ var COLS={
       {k:"statut",l:"Petit texte à côté",t:"text",opt:true,help:"Ex. : En test, Nouveau, Gratuit"}
     ]}
 };
-var TABS=[["avis","Avis"],["actualites","Actualités"],["realisations","Réalisations"],["partenaires","Partenaires"],["apps","MySam IA"],["abos","Abonnements"],["site","Chiffres et tarifs"]];
+var TABS=[["avis","Avis"],["demandes","Demandes"],["projets","Projets"],["actualites","Actualités"],["realisations","Réalisations"],["partenaires","Partenaires"],["apps","MySam IA"],["abos","Abonnements"],["site","Chiffres et tarifs"]];
 var cur="avis",pending=0;
 
 function start(){
@@ -203,6 +203,8 @@ function go(tab){
   if(tab==="avis")return viewAvis(v);
   if(tab==="site")return viewSite(v);
   if(tab==="abos")return viewAbos(v);
+  if(tab==="demandes")return viewDemandes(v);
+  if(tab==="projets")return viewProjets(v);
   viewList(v,tab);
 }
 function load(path){return api("GET","/admin/fichier?path="+encodeURIComponent(path)).then(function(d){return d.data;});}
@@ -351,6 +353,174 @@ function viewAbos(v){
     }
     draw();
   }).catch(function(err){fail(v,err);});
+}
+/* ---------- Demandes clients et projets (privé) ---------- */
+var DEM_ST=[["nouvelle","Nouvelle demande"],["analyse","En analyse"],["a-valider","Réponse à valider"],["attente-client","En attente du client"],["rdv","Rendez-vous nécessaire"],["accepte","Accepté"],["refuse","Refusé"]];
+var CAT_L={complete:"Demande complète",informations_manquantes:"Informations manquantes",complexe:"Demande complexe (rendez-vous d’une heure)",hors_cadre:"Hors cadre"};
+function stL(s){var r=DEM_ST.filter(function(x){return x[0]===s;})[0];return r?r[1]:s;}
+function fd(iso){return iso?frDate(iso):"—";}
+function stamp(){return new Date().toISOString().slice(0,16).replace("T"," ");}
+function plusJ(iso,n){var d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function noKV(v){v.innerHTML='<div class="empty"><p class="err">Le stockage privé (KV) n’est pas relié au relais.</p></div>';}
+function journalHTML(j){return (j&&j.length)?'<h3 style="margin:18px 0 8px">Journal</h3><div class="list">'+j.slice().reverse().map(function(e){return '<div class="item" style="padding:8px 12px"><div class="t"><b>'+esc(e.a)+'</b><span>'+esc(e.d)+(e.t?' · '+esc(e.t):'')+'</span></div></div>';}).join("")+'</div>':'';}
+var _lienRdv=null;
+function lienRdv(){return _lienRdv!==null?Promise.resolve(_lienRdv):load("data/site.json").then(function(s){_lienRdv=(s&&s.contact&&s.contact.lienReservation)||"";return _lienRdv;}).catch(function(){return "";});}
+/* bloc de mail : rien ne part sans relecture et validation de Sam */
+function mailBloc(host,o){
+  var valide=!!o.dejaValide;
+  host.innerHTML='<div class="card stack" style="gap:10px"><h3>'+esc(o.titre)+'</h3>'+
+    (o.verrou?'<p class="help" style="background:#FFF0E9;color:#B93A0A">'+esc(o.verrou)+'</p>':'')+
+    '<label class="f">Objet<input class="in" data-s value="'+esc(o.sujet)+'" '+(o.verrou?'disabled':'')+'></label>'+
+    '<label class="f">Message<textarea class="in big" data-c style="min-height:220px" '+(o.verrou?'disabled':'')+'>'+esc(o.corps)+'</textarea></label>'+
+    '<p class="muted" data-st></p><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button class="btn btn-p btn-s" type="button" data-val '+(o.verrou?'disabled':'')+'>J’ai relu et je valide</button>'+
+    '<button class="btn btn-g btn-s" type="button" data-copy>Copier</button><a class="btn btn-o btn-s" data-mail>Ouvrir dans ma messagerie</a>'+
+    '<button class="btn btn-g btn-s" type="button" data-sent>Marquer comme envoyé</button></div></div>';
+  var s=host.querySelector("[data-s]"),c=host.querySelector("[data-c]"),st=host.querySelector("[data-st]"),mail=host.querySelector("[data-mail]");
+  var bs=[host.querySelector("[data-copy]"),host.querySelector("[data-sent]")];
+  function maj(){
+    bs.forEach(function(b){b.disabled=!valide;});mail.style.opacity=valide?1:.5;mail.style.pointerEvents=valide?"auto":"none";
+    st.textContent=valide?"Validé : vous pouvez copier ou ouvrir le message. Rien n’est envoyé automatiquement.":"À relire et valider avant tout envoi.";
+    var u="mailto:"+encodeURIComponent(o.email||"")+"?subject="+encodeURIComponent(s.value)+"&body="+encodeURIComponent(c.value);
+    if(valide&&u.length>1900){mail.removeAttribute("href");st.textContent="Message long : utilisez « Copier » puis collez-le dans votre messagerie.";}else mail.setAttribute("href",u);
+  }
+  [s,c].forEach(function(e){e.addEventListener("input",function(){if(valide){valide=false;o.onEdit&&o.onEdit();}maj();});});
+  host.querySelector("[data-val]").addEventListener("click",function(){valide=true;maj();o.onValide&&o.onValide(s.value,c.value);});
+  bs[0].addEventListener("click",function(){var t="Objet : "+s.value+"\n\n"+c.value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Copié.");}).catch(function(){c.select();toast("Sélectionné : copiez avec Ctrl+C.");});});
+  bs[1].addEventListener("click",function(){o.onEnvoye&&o.onEnvoye(s.value,c.value);});
+  maj();
+}
+function viewDemandes(v){
+  api("GET","/admin/demandes").then(function(d){
+    if(d.kv===false)return noKV(v);
+    var list=d.demandes||[],fil="";
+    function persist(c,msg){return api("PUT","/admin/demandes",{demandes:c}).then(function(r){list=r.demandes;if(msg)toast(msg);return r;}).catch(function(e){toast(e.message,true);throw e;});}
+    function draw(){
+      var rows=list.map(function(a,i){return {a:a,i:i};}).filter(function(o){return !fil||o.a.statut===fil;}).sort(function(x,y){return (y.a.date||"")<(x.a.date||"")?-1:1;});
+      v.innerHTML='<div class="head"><div><h2>Demandes</h2><p class="muted">'+list.length+' demande'+(list.length>1?"s":"")+'. L’IA prépare, vous validez et vous envoyez.</p></div><button class="btn btn-o" type="button" id="add">+ Nouvelle demande</button></div>'+
+        '<p class="help" style="margin-bottom:16px">Collez le message d’un client : l’IA l’analyse et prépare un brouillon de réponse. Rien n’est envoyé sans votre relecture et votre validation. Les demandes restent privées (relais, jamais publiées).</p>'+
+        '<label class="f" style="max-width:300px;margin-bottom:14px">Filtrer par statut<select class="in" id="fil"><option value="">Tous</option>'+DEM_ST.map(function(s){return '<option value="'+s[0]+'"'+(fil===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join("")+'</select></label>'+
+        (rows.length?'<div class="list">'+rows.map(function(o){var a=o.a;return '<div class="item" style="flex-wrap:wrap"><div class="t" style="flex:1;min-width:200px"><b>'+esc(a.nom)+'</b><span>'+esc(stL(a.statut))+(a.analyse?' · '+esc(CAT_L[a.analyse.categorie]||""):'')+' · '+esc(fd((a.date||"").slice(0,10)))+'</span>'+(a.analyse&&a.analyse.resume?'<span>'+esc(a.analyse.resume)+'</span>':'')+'</div><div class="a"><button class="btn btn-g btn-s" data-o="'+o.i+'">Ouvrir</button></div></div>';}).join("")+'</div>':'<div class="empty">Aucune demande pour l’instant.</div>');
+      document.getElementById("add").addEventListener("click",function(){ouvrir(-1);});
+      document.getElementById("fil").addEventListener("change",function(e){fil=e.target.value;draw();});
+      [].forEach.call(v.querySelectorAll("[data-o]"),function(b){b.addEventListener("click",function(){ouvrir(+b.getAttribute("data-o"));});});
+    }
+    function ouvrir(i){
+      var x=i>-1?JSON.parse(JSON.stringify(list[i])):{nom:"",email:"",message:"",statut:"nouvelle",date:stamp(),journal:[],reponse:"",validee:false,analyse:null};
+      var idx=i;
+      function lire(){var f=document.getElementById("df");if(!f)return;x.nom=f.elements.nom.value.trim();x.email=f.elements.email.value.trim();x.message=f.elements.message.value;x.statut=f.elements.statut.value;x.note=f.elements.note.value;}
+      function enreg(msg,act,t,st){
+        lire();if(st)x.statut=st;if(!x.nom){toast("Le nom est obligatoire.",true);return Promise.reject();}
+        if(act)x.journal.push({d:stamp(),a:act,t:t||""});
+        var c=list.slice();if(idx>-1)c[idx]=x;else{c.push(x);}
+        return persist(c,msg).then(function(){if(idx<0)idx=list.length-1;x=JSON.parse(JSON.stringify(list[idx]));});
+      }
+      function rendu(){
+        var an=x.analyse;
+        v.innerHTML='<div class="head"><div><h2>'+(idx>-1?esc(x.nom):"Nouvelle demande")+'</h2><p class="muted">'+esc(stL(x.statut))+'</p></div><button class="btn btn-g" type="button" id="back">← Retour</button></div>'+
+        '<form class="card stack" id="df" novalidate><label class="f">Nom du client<input class="in" name="nom" value="'+esc(x.nom)+'"></label>'+
+        '<label class="f">E-mail <em>(facultatif)</em><input class="in" name="email" type="email" value="'+esc(x.email)+'"></label>'+
+        '<label class="f">Message reçu<small>Collez le mail ou le brief du client.</small><textarea class="in big" name="message" style="min-height:200px">'+esc(x.message)+'</textarea></label>'+
+        '<label class="f">Statut<select class="in" name="statut">'+DEM_ST.map(function(s){return '<option value="'+s[0]+'"'+(x.statut===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join("")+'</select></label>'+
+        '<label class="f">Note interne <em>(facultatif)</em><textarea class="in" name="note">'+esc(x.note||"")+'</textarea></label>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o" type="button" id="ana">Analyser avec l’IA</button><button class="btn btn-p" type="button" id="sv">Enregistrer</button>'+(idx>-1?'<button class="btn btn-d" type="button" id="del">Supprimer</button>':'')+'</div><p class="err" id="ae" role="alert" hidden></p></form>'+
+        (an?'<div class="card stack" style="margin-top:16px;gap:8px"><h3>Analyse</h3><p><b>'+esc(CAT_L[an.categorie]||"")+'</b>'+(an.domaine?' · '+esc(an.domaine):'')+'</p><p>'+esc(an.resume)+'</p>'+(an.manque&&an.manque.length?'<p class="muted">Informations à demander :</p><ul style="padding-left:20px">'+an.manque.map(function(m){return '<li>'+esc(m)+'</li>';}).join("")+'</ul>':'')+(an.rdv?'<p class="muted">Un rendez-vous d’une heure est conseillé.</p>':'')+'<p class="muted">L’IA peut se tromper : vérifiez le brouillon avant de l’envoyer.</p></div>':'')+
+        '<div id="mb" style="margin-top:16px"'+(an||x.reponse?'':' hidden')+'></div>'+journalHTML(x.journal);
+        document.getElementById("back").addEventListener("click",draw);
+        document.getElementById("sv").addEventListener("click",function(){enreg("Enregistré.").then(rendu,function(){});});
+        var del=document.getElementById("del");if(del)del.addEventListener("click",function(){if(!confirm("Supprimer cette demande ?"))return;var c=list.slice();c.splice(idx,1);persist(c,"Supprimé.").then(draw);});
+        document.getElementById("ana").addEventListener("click",function(){
+          lire();var e=document.getElementById("ae"),b=this;
+          if(x.message.trim().length<10){e.textContent="Collez d’abord le message du client.";e.hidden=false;return;}
+          e.hidden=true;b.disabled=true;b.innerHTML='<span class="spin"></span> Analyse en cours';
+          api("POST","/admin/demandes/analyse",{nom:x.nom,message:x.message}).then(function(r){
+            x.analyse={categorie:r.categorie,domaine:r.domaine,resume:r.resume,manque:r.manque,rdv:r.rdv,objet:r.objet};x.reponse=r.reponse;x.validee=false;
+            return enreg("Brouillon préparé.","Analyse IA et brouillon préparés",CAT_L[r.categorie]||"","a-valider");
+          }).then(rendu).catch(function(er){b.disabled=false;b.textContent="Analyser avec l’IA";if(er&&er.message){e.textContent=er.message;e.hidden=false;}});
+        });
+        if(an||x.reponse){
+          mailBloc(document.getElementById("mb"),{titre:"Brouillon de réponse",email:x.email,sujet:(an&&an.objet)||"Votre demande",corps:x.reponse,dejaValide:x.validee,
+            onEdit:function(){x.validee=false;},
+            onValide:function(s,c){x.reponse=c;x.validee=true;if(an)an.objet=s;enreg("Validé.","Réponse validée par Sam").then(function(){});},
+            onEnvoye:function(s,c){x.reponse=c;var ns=(an&&an.rdv)?"rdv":"attente-client";enreg("Marqué envoyé.","Réponse envoyée par Sam",stL(ns),ns).then(rendu,function(){});}});
+        }
+      }
+      rendu();
+    }
+    draw();
+  }).catch(function(e){fail(v,e);});
+}
+function pct(p){var t=0,f=0;(p.taches||[]).forEach(function(k){t+=k.p;if(k.f)f+=k.p;});return t?Math.round(f/t*100):(p.livre?100:0);}
+function barre(n){var k=Math.round(n/10);return new Array(k+1).join("█")+new Array(11-k).join("░");}
+function viewProjets(v){
+  api("GET","/admin/projets").then(function(d){
+    if(d.kv===false)return noKV(v);
+    var list=d.projets||[];
+    function persist(c,msg){return api("PUT","/admin/projets",{projets:c}).then(function(r){list=r.projets;if(msg)toast(msg);}).catch(function(e){toast(e.message,true);throw e;});}
+    function etat(p){if(p.livre)return "Livré";var ok=p.offre&&p.dossier&&p.paiement;return ok?"En cours":"À lancer";}
+    function draw(){
+      v.innerHTML='<div class="head"><div><h2>Projets</h2><p class="muted">'+list.length+' projet'+(list.length>1?"s":"")+'</p></div><button class="btn btn-o" id="add" type="button">+ Nouveau projet</button></div>'+
+      '<p class="help" style="margin-bottom:16px">Suivi privé de vos projets : conditions de lancement, date de livraison, avancement pondéré, brouillons d’e-mails à valider et plaquette PDF. Rien n’est envoyé automatiquement.</p>'+
+      (list.length?'<div class="list">'+list.map(function(p,i){return '<div class="item" style="flex-wrap:wrap"><div class="t" style="flex:1;min-width:200px"><b>'+esc(p.client)+(p.projet?' · '+esc(p.projet):'')+'</b><span>'+esc(etat(p))+' · '+pct(p)+' %'+(p.dossier?' · livraison '+esc(fd(plusJ(p.dossier,p.delai))):'')+'</span></div><div class="a"><button class="btn btn-g btn-s" data-o="'+i+'">Ouvrir</button></div></div>';}).join("")+'</div>':'<div class="empty">Aucun projet pour l’instant.</div>');
+      document.getElementById("add").addEventListener("click",function(){ouvrir(-1);});
+      [].forEach.call(v.querySelectorAll("[data-o]"),function(b){b.addEventListener("click",function(){ouvrir(+b.getAttribute("data-o"));});});
+    }
+    function ouvrir(i){
+      var x=i>-1?JSON.parse(JSON.stringify(list[i])):{client:"",email:"",projet:"",offre:false,dossier:"",paiement:false,delai:7,taches:[{n:"Maquette et structure",p:30,f:false},{n:"Contenus et pages",p:40,f:false},{n:"Tests et mise en ligne",p:30,f:false}],livre:false,journal:[],note:""};
+      var idx=i;
+      function lire(){var f=document.getElementById("pf");if(!f)return;x.client=f.elements.client.value.trim();x.email=f.elements.email.value.trim();x.projet=f.elements.projet.value.trim();x.delai=Math.max(1,parseInt(f.elements.delai.value,10)||7);x.dossier=f.elements.dossier.value;x.offre=f.elements.offre.checked;x.paiement=f.elements.paiement.checked;x.livre=f.elements.livre.checked;x.note=f.elements.note.value;
+        x.taches=[].map.call(f.querySelectorAll("[data-t]"),function(r){return {n:r.querySelector("[data-n]").value.trim(),p:parseInt(r.querySelector("[data-p]").value,10)||1,f:r.querySelector("[data-f]").checked};}).filter(function(t){return t.n;});}
+      function enreg(msg,act,t){lire();if(!x.client){toast("Le nom du client est obligatoire.",true);return Promise.reject();}
+        if(act)x.journal.push({d:stamp(),a:act,t:t||""});var c=list.slice();if(idx>-1)c[idx]=x;else c.push(x);
+        return persist(c,msg).then(function(){if(idx<0)idx=list.length-1;x=JSON.parse(JSON.stringify(list[idx]));});}
+      function plaquette(fin){
+        lire();var n=pct(x),liv=x.dossier?plusJ(x.dossier,x.delai):"";var w=window.open("","_blank");if(!w){toast("Autorisez les fenêtres pour générer le PDF.",true);return;}
+        var rows=x.taches.map(function(t){return '<tr><td>'+esc(t.n)+'</td><td style="width:90px;text-align:center">'+(t.f?'Terminé':'À venir')+'</td></tr>';}).join("");
+        w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>'+esc(fin?"Livraison":"Point d’avancement")+' · '+esc(x.projet||x.client)+'</title><style>@page{size:A4;margin:18mm}body{font:14px/1.5 Inter,Arial,sans-serif;color:#1A1030;margin:0}h1{font:700 26px Georgia,serif;color:#3B1F6B;margin:0 0 4px}.k{color:#FF6B35;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}.bd{height:14px;background:#EDE7FF;border-radius:7px;overflow:hidden;margin:10px 0}.bd i{display:block;height:100%;background:linear-gradient(90deg,#5A2FA3,#FF6B35)}table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:9px 10px;border-bottom:1px solid #E0D8F5}.f{margin-top:30px;color:#6F5D96;font-size:12px;border-top:2px solid #FF6B35;padding-top:10px}</style></head><body>'+
+        '<img src="'+location.origin+'/assets/Logo%20MySam.png" alt="MySam" style="height:44px"><p class="k" style="margin-top:22px">'+(fin?'Livraison du projet':'Point d’avancement')+'</p><h1>'+esc(x.projet||x.client)+'</h1><p>Client : '+esc(x.client)+'</p>'+
+        '<p style="margin-top:18px"><b>Avancement : '+n+' %</b></p><div class="bd"><i style="width:'+n+'%"></i></div>'+
+        '<p>Début : '+esc(fd(x.dossier))+' · Livraison prévue : '+esc(fd(liv))+'</p><table>'+rows+'</table>'+
+        (fin?'<p style="margin-top:20px">Votre projet est livré. Si vous souhaitez ajuster quelque chose, répondez simplement à notre dernier message.</p>':'<p style="margin-top:20px">Prochaine étape : poursuite des tâches à venir. Un échange d’une heure peut être organisé si vous le souhaitez.</p>')+
+        '<div class="f">MySam · my-sam.pro · Document généré le '+esc(fd(today()))+'</div><script>window.onload=function(){setTimeout(function(){print();},300);};<\/script></body></html>');w.document.close();
+      }
+      function rendu(){
+        var n=pct(x),conds=[[x.offre,"offre et conditions validées"],[!!x.dossier,"dossier complet reçu"],[x.paiement,"paiement confirmé"]],ok=conds.every(function(c){return c[0];}),liv=x.dossier?plusJ(x.dossier,x.delai):"",mi=x.dossier?plusJ(x.dossier,Math.round(x.delai/2)):"";
+        v.innerHTML='<div class="head"><div><h2>'+(idx>-1?esc(x.client):"Nouveau projet")+'</h2><p class="muted">'+esc(etat(x))+' · '+n+' %</p></div><button class="btn btn-g" id="back" type="button">← Retour</button></div>'+
+        '<form class="card stack" id="pf" novalidate><label class="f">Client<input class="in" name="client" value="'+esc(x.client)+'"></label><label class="f">E-mail <em>(facultatif)</em><input class="in" name="email" type="email" value="'+esc(x.email)+'"></label>'+
+        '<label class="f">Projet<input class="in" name="projet" value="'+esc(x.projet)+'" placeholder="Site vitrine, refonte…"></label>'+
+        '<label class="check"><input type="checkbox" name="offre"'+(x.offre?' checked':'')+'><span>Offre et conditions validées par le client</span></label>'+
+        '<label class="f">Date de réception du dossier complet <em>(facultatif)</em><input class="in" name="dossier" type="date" value="'+esc(x.dossier)+'"></label>'+
+        '<label class="check"><input type="checkbox" name="paiement"'+(x.paiement?' checked':'')+'><span>Paiement confirmé</span></label>'+
+        '<label class="f">Délai de livraison (jours, à partir du dossier complet)<small>7 jours pour l’offre Essentiel, plus les jours des options. Jours calendaires.</small><input class="in" name="delai" type="number" min="1" max="365" value="'+esc(x.delai)+'"></label>'+
+        '<h3>Tâches et avancement pondéré</h3><div id="tl" class="stack" style="gap:8px">'+x.taches.map(trow).join("")+'</div><button class="btn btn-g btn-s" type="button" id="at" style="justify-self:start">+ Ajouter une tâche</button>'+
+        '<label class="check"><input type="checkbox" name="livre"'+(x.livre?' checked':'')+'><span>Projet livré</span></label>'+
+        '<label class="f">Note interne <em>(facultatif)</em><textarea class="in" name="note">'+esc(x.note||"")+'</textarea></label>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p" type="button" id="sv">Enregistrer</button><button class="btn btn-g" type="button" id="pi">Plaquette intermédiaire (PDF)</button><button class="btn btn-g" type="button" id="pf2">Plaquette finale (PDF)</button>'+(idx>-1?'<button class="btn btn-d" type="button" id="del">Supprimer</button>':'')+'</div></form>'+
+        '<div class="card stack" style="margin-top:16px;gap:6px"><h3>Calculs</h3><p>Avancement : <b>'+n+' %</b> <span style="font-family:monospace">'+barre(n)+'</span></p><p>Livraison prévue : <b>'+esc(fd(liv))+'</b>'+(mi?' · point à mi-parcours vers le '+esc(fd(mi)):'')+'</p><p class="muted">Lancement possible si : '+conds.map(function(c){return (c[0]?'✓ ':'✗ ')+c[1];}).join(' · ')+'</p></div>'+
+        '<div id="m1" style="margin-top:16px"></div><div id="m2" style="margin-top:16px"></div><div id="m3" style="margin-top:16px"></div>'+journalHTML(x.journal);
+        document.getElementById("back").addEventListener("click",draw);
+        document.getElementById("sv").addEventListener("click",function(){enreg("Enregistré.").then(rendu,function(){});});
+        document.getElementById("pi").addEventListener("click",function(){plaquette(false);});document.getElementById("pf2").addEventListener("click",function(){plaquette(true);});
+        var del=document.getElementById("del");if(del)del.addEventListener("click",function(){if(!confirm("Supprimer ce projet ?"))return;var c=list.slice();c.splice(idx,1);persist(c,"Supprimé.").then(draw);});
+        document.getElementById("at").addEventListener("click",function(){lire();x.taches.push({n:"Nouvelle tâche",p:10,f:false});rendu();});
+        [].forEach.call(v.querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){lire();x.taches.splice(+b.getAttribute("data-rm"),1);rendu();});});
+        var nom=x.projet||"votre projet",sig="\n\nCordialement,\nSamuel Mauviard\nMySam";
+        lienRdv().then(function(rdv){
+          var fait=x.taches.filter(function(t){return t.f;}),reste=x.taches.filter(function(t){return !t.f;});
+          function logEnv(t){return function(){x.journal.push({d:stamp(),a:t,t:""});enreg("Journal mis à jour.").then(rendu,function(){});};}
+          mailBloc(document.getElementById("m1"),{titre:"E-mail de lancement",email:x.email,sujet:"Lancement de "+nom,verrou:ok?"":"Verrouillé : il manque "+conds.filter(function(c){return !c[0];}).map(function(c){return c[1];}).join(", ")+".",
+            corps:"Bonjour "+x.client+",\n\nTout est en place : l’offre est validée, votre dossier est complet (reçu le "+fd(x.dossier)+") et le paiement est confirmé. "+nom.charAt(0).toUpperCase()+nom.slice(1)+" est donc lancé.\n\nDate de livraison prévue : "+fd(liv)+" ("+x.delai+" jours à partir de la réception du dossier complet).\n\nJe vous ferai un point d’avancement vers le "+fd(mi)+". Si une information manque ou change d’ici là, répondez simplement à ce message."+sig,onEnvoye:logEnv("E-mail de lancement envoyé par Sam"),onValide:function(){}});
+          mailBloc(document.getElementById("m2"),{titre:"E-mail à mi-parcours",email:x.email,sujet:"Point d’avancement : "+nom,
+            corps:"Bonjour "+x.client+",\n\nPoint d’avancement sur "+nom+" : "+n+" % réalisé.\n"+barre(n)+" "+n+" %\n\nTerminé :\n"+(fait.length?fait.map(function(t){return "- "+t.n;}).join("\n"):"- (rien pour l’instant)")+"\n\nÀ venir :\n"+(reste.length?reste.map(function(t){return "- "+t.n;}).join("\n"):"- (plus rien)")+"\n\nLivraison prévue : "+fd(liv)+"."+(rdv?"\n\nSi vous souhaitez faire le point en visio (1 heure), vous pouvez réserver un créneau ici : "+rdv:"\n\nSi vous souhaitez faire le point en visio (1 heure), répondez à ce message.")+sig,onEnvoye:logEnv("E-mail à mi-parcours envoyé par Sam"),onValide:function(){}});
+          mailBloc(document.getElementById("m3"),{titre:"E-mail de livraison",email:x.email,sujet:"Livraison de "+nom,verrou:(x.livre||n===100)?"":"Disponible quand le projet est marqué livré ou à 100 %.",
+            corps:"Bonjour "+x.client+",\n\n"+nom.charAt(0).toUpperCase()+nom.slice(1)+" est livré. Prenez le temps de tout parcourir ; si quelque chose est à ajuster, répondez simplement à ce message.\n\nMerci de votre confiance."+sig,onEnvoye:logEnv("E-mail de livraison envoyé par Sam"),onValide:function(){}});
+        });
+      }
+      function trow(t){return '<div data-t style="display:grid;grid-template-columns:1fr 80px auto auto;gap:8px;align-items:center"><input class="in" data-n value="'+esc(t.n)+'" aria-label="Tâche"><input class="in" data-p type="number" min="1" max="100" value="'+esc(t.p)+'" aria-label="Poids"><label class="check" style="white-space:nowrap"><input data-f type="checkbox"'+(t.f?' checked':'')+'><span>Fait</span></label><button class="btn btn-d btn-s" type="button" data-rm="'+x.taches.indexOf(t)+'" aria-label="Retirer la tâche">✕</button></div>';}
+      rendu();
+    }
+    draw();
+  }).catch(function(e){fail(v,e);});
 }
 function fieldHTML(x){return function(f){
   var val=x[f.k]==null?"":x[f.k],lab=esc(f.l)+(f.opt?' <em>(facultatif)</em>':''),help=f.help?'<small>'+f.help+'</small>':'';
