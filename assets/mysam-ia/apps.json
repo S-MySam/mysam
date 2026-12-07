@@ -9,15 +9,6 @@
     "statut": "Gratuit"
   },
   {
-    "nom": "Créer mon CV avec l’IA",
-    "description": "Importez votre CV ou remplissez le formulaire : l’IA reformule, vous choisissez la mise en page et vous téléchargez un PDF d’une page.",
-    "visuel": "assets/mysam-ia/creer-mon-cv.webp",
-    "lien": "particuliers.html#cv",
-    "bouton": "ouvrir",
-    "version": "v2",
-    "statut": "Gratuit"
-  },
-  {
     "nom": "Le Globe",
     "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
     "visuel": "assets/mysam-ia/le-globe.webp",
@@ -25,6 +16,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "Créer mon CV avec l’IA",
+    "description": "Importez votre CV ou remplissez le formulaire : l’IA reformule, vous choisissez la mise en page et vous téléchargez un PDF d’une page.",
+    "visuel": "assets/mysam-ia/creer-mon-cv.webp",
+    "lien": "particuliers.html#cv",
+    "bouton": "ouvrir",
+    "version": "v2",
+    "statut": "Gratuit"
   },
   {
     "nom": "M’entraîner à l’entretien",
