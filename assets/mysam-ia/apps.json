@@ -72,15 +72,6 @@
     "statut": "En test"
   },
   {
-    "nom": "Creator Intelligence · Instagram",
-    "description": "Comparez des profils Instagram et suivez les tendances. Les chiffres de cette démo sont simulés.",
-    "visuel": "assets/mysam-ia/sam-analyser.webp",
-    "lien": "ia/sam-analyser/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "Démo"
-  },
-  {
     "nom": "Pronos entre amis",
     "description": "Lancez des pronostics et des défis entre amis avec des points virtuels, sans argent réel. Un seul téléphone, rien n’est envoyé.",
     "visuel": "assets/mysam-ia/pronos-entre-amis.webp",
