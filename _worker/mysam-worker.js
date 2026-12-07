@@ -18,7 +18,7 @@
  * Secrets / variables (Cloudflare → Worker → Settings → Variables and Secrets) :
  *   ANTHROPIC_API_KEY  (ou GROQ_API_KEY)  clé de l'IA
  *   MODEL              facultatif, modèle Anthropic (défaut claude-haiku-4-5, repli claude-haiku-5-5)
- *   GROQ_MODEL         facultatif (défaut llama-3.3-70b-versatile)
+ *   GROQ_MODEL         facultatif (défaut openai/gpt-oss-120b, puis gpt-oss-20b, puis llama-3.3-70b-versatile)
  *   ADMIN_PASSWORD     mot de passe de my-sam.pro/admin
  *   GITHUB_TOKEN       jeton GitHub « fine-grained », droit Contents en écriture sur S-MySam/mysam
  *   GITHUB_REPO        facultatif (défaut S-MySam/mysam), GITHUB_BRANCH facultatif (défaut main)
@@ -153,6 +153,12 @@ async function listeEcrire(req, env, json, cle, nom, clean) {
   await env.MYSAM_KV.put(cle, s);
   return json({ ok: true, [nom]: out });
 }
+function groqModels(env) { return [...new Set([env.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"].filter(Boolean))]; }
+function groqBody(model, maxTokens, messages) {
+  const o = { model, max_tokens: maxTokens, messages };
+  if (model.indexOf("gpt-oss") !== -1) { o.reasoning_effort = "low"; o.max_tokens = maxTokens + 1200; }
+  return JSON.stringify(o);
+}
 async function iaTexte(env, system, user, maxTokens) {
   if (env.ANTHROPIC_API_KEY) {
     for (const model of [...new Set([env.MODEL, "claude-haiku-4-5", "claude-haiku-5-5"].filter(Boolean))]) {
@@ -165,8 +171,8 @@ async function iaTexte(env, system, user, maxTokens) {
   }
   if (env.GROQ_API_KEY) {
     let last = "";
-    for (const model of [...new Set([env.GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"].filter(Boolean))]) {
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "system", content: system }, { role: "user", content: user }] }) });
+    for (const model of groqModels(env)) {
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" }, body: groqBody(model, maxTokens, [{ role: "system", content: system }, { role: "user", content: user }]) });
       const d = await r.json().catch(() => ({}));
       if (r.ok) return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "";
       last = "Groq " + r.status + " : " + String((d && d.error && d.error.message) || "").slice(0, 200);
@@ -242,12 +248,16 @@ async function ai(req, env, json) {
 
   if (env.GROQ_API_KEY) {
     const msgs = (system ? [{ role: "system", content: system }] : []).concat(messages.map((m) => ({ role: m.role, content: typeof m.content === "string" ? m.content : JSON.stringify(m.content) })));
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: env.GROQ_MODEL || "llama-3.3-70b-versatile", max_tokens: maxTokens, messages: msgs })
-    });
-    const d = await r.json().catch(() => ({}));
+    let r = null, d = {};
+    for (const model of groqModels(env)) {
+      r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
+        body: groqBody(model, maxTokens, msgs)
+      });
+      d = await r.json().catch(() => ({}));
+      if (r.ok || r.status === 401 || r.status === 403) break;
+    }
     if (!r.ok) return json({ error: "L’IA a refusé la demande", status: r.status, detail: d && d.error && d.error.message }, 502);
     const text = (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "";
     return json({ content: [{ type: "text", text }] });
