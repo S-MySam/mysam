@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartographie des établissements · MySam IA</title>
+<meta name="description" content="Importez votre liste d'écoles ou d'établissements, choisissez ceux à suivre, visualisez votre réseau sur une carte, filtrez, recherchez et exportez. Vos données restent dans votre navigateur.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dp:#3B1F6B;--mp:#5A2FA3;--sp:#7B4FCF;--ll:#EDE7FF;--lm:#C9B8F0;--or:#FF6B35;--oh:#E85520;--wh:#fff;--ow:#FAF9FF;--td:#1A1030;--tm:#4A3870;--tl:#6B5A92;--bd:#E0D8F5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--td);background:var(--ow);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;color:var(--dp)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 24px;background:var(--wh);border-bottom:1px solid var(--bd)}
+header.top a.back{color:var(--tm);text-decoration:none;font-size:13px;font-weight:600}
+header.top a.back:hover{color:var(--or)}
+header.top h1{font-size:22px;line-height:1.2}
+header.top p{margin:2px 0 0;font-size:13px;color:var(--tm)}
+.sp{flex:1}
+.btn{border:1px solid var(--lm);background:var(--wh);color:var(--dp);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;min-height:38px}
+.btn:hover{border-color:var(--sp)}
+.btn.main{background:var(--dp);border-color:var(--dp);color:#fff}
+.btn.main:hover{background:var(--mp)}
+.btn.warn{color:#9a2a10;border-color:#f1c2b4}
+.priv{display:flex;align-items:flex-start;gap:10px;padding:10px 24px;background:var(--ll);font-size:13px;color:var(--tm)}
+.priv label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;color:var(--dp);white-space:nowrap}
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 140px)}
+aside.ctl{padding:18px 20px;background:var(--wh);border-right:1px solid var(--bd);overflow:auto}
+aside.ctl h2{font-size:15px;margin:18px 0 8px}
+aside.ctl h2:first-child{margin-top:0}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.f label{font-size:12px;font-weight:600;color:var(--tm)}
+.f input,.f select,.f textarea{border:1px solid var(--lm);border-radius:8px;background:var(--wh);padding:8px 10px;font-size:14px;width:100%;min-height:38px}
+.f textarea{min-height:76px;resize:vertical}
+.leg{list-style:none;margin:0;padding:0}
+.leg li{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:13.5px}
+.leg input{accent-color:var(--mp);width:16px;height:16px;margin:0}
+.leg .n{margin-left:auto;color:var(--tl);font-variant-numeric:tabular-nums}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid}
+.count{font-size:13px;color:var(--tm);margin:6px 0 0}
+main.stage{position:relative;min-width:0}
+.tabs{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid var(--bd);background:var(--wh)}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--tm);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--dp);border-bottom-color:var(--or)}
+.view{display:none;position:relative}
+.view.on{display:block}
+#map{display:block;width:100%;height:calc(100vh - 200px);min-height:420px;touch-action:none;cursor:grab;background:var(--ow)}
+#map.drag{cursor:grabbing}
+.ring{fill:none;stroke:var(--lm);stroke-width:1}
+.ringlab{fill:var(--tl);font-size:13px;font-weight:600;text-anchor:middle}
+.secl{stroke:var(--bd);stroke-dasharray:3 5}
+.seclab{fill:var(--dp);font-size:15px;font-weight:700}
+.nd{cursor:pointer}
+.nd circle.c{stroke-width:2.2}
+.nd:hover circle.c,.nd.sel circle.c{stroke:var(--or)!important;stroke-width:3.2}
+.nd text{font-size:13px;fill:var(--td);paint-order:stroke;stroke:var(--ow);stroke-width:3px}
+.hub{fill:var(--dp)}
+.hubt{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--lm);background:var(--wh);font-size:18px;font-weight:700;color:var(--dp)}
+.tip{position:absolute;pointer-events:none;background:var(--dp);color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;display:none;max-width:240px;z-index:5}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+.empty.on{display:flex}
+.empty .box{max-width:460px;background:var(--wh);border:1px solid var(--bd);border-radius:16px;padding:28px}
+.empty h2{font-size:21px;margin-bottom:8px}
+.empty p{color:var(--tm);margin:0 0 16px;font-size:14px}
+.empty .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tablewrap{overflow:auto;padding:16px 20px 40px}
+table{width:100%;border-collapse:collapse;background:var(--wh);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{background:var(--ll);color:var(--dp);font-size:12px;font-weight:700;position:sticky;top:0}
+tbody tr:hover{background:var(--ow)}
+td.nm{font-weight:600;color:var(--dp)}
+td.nm button{border:0;background:none;padding:0;text-align:left;font-weight:600;color:var(--dp);text-decoration:underline;text-decoration-color:var(--lm);text-underline-offset:3px}
+td select{border:1px solid var(--lm);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px}
+td input[type=checkbox]{accent-color:var(--mp);width:16px;height:16px}
+.fiche{position:fixed;right:0;top:0;bottom:0;width:380px;max-width:100%;background:var(--wh);border-left:1px solid var(--bd);box-shadow:-12px 0 40px rgba(59,31,107,.14);padding:22px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .25s cubic-bezier(.16,1,.3,1),visibility 0s linear .25s;z-index:20}
+.fiche.on{transform:none;visibility:visible;transition-delay:0s}
+.fiche h2{font-size:19px;margin-bottom:14px;padding-right:36px}
+.fiche .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:8px;border:1px solid var(--lm);background:#fff;font-size:16px}
+.fiche .acts{display:flex;gap:8px;margin-top:6px}
+.help{font-size:12.5px;color:var(--tl);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dp);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;display:none;z-index:30;max-width:90vw}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside.ctl{border-right:0;border-top:1px solid var(--bd);order:2}
+  main.stage{order:1}
+  #map{height:70vh}
+  header.top{padding:14px 16px}
+  .priv{padding:10px 16px;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){.fiche{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../../ia.html">← MySam IA</a>
+    <h1>Cartographie des établissements</h1>
+    <p>Écoles, universités, centres de formation : visualisez et suivez votre réseau.</p>
+  </div>
+  <span class="sp"></span>
+  <button class="btn" id="bImport" type="button">Importer un fichier</button>
+  <button class="btn" id="bAdd" type="button">Ajouter</button>
+  <button class="btn main" id="bExportCsv" type="button">Exporter (CSV)</button>
+  <button class="btn" id="bExportJson" type="button">Exporter (JSON)</button>
+  <input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json" hidden>
+</header>
+<div class="priv" role="note">
+  <span>Vos données restent dans votre navigateur : rien n’est envoyé à MySam ni à un serveur. Fermez l’onglet, elles disparaissent, sauf si vous choisissez de les garder sur cet appareil.</span>
+  <label><input type="checkbox" id="keep"> Garder sur cet appareil</label>
+</div>
+<div class="layout">
+  <aside class="ctl" aria-label="Filtres">
+    <h2>Rechercher</h2>
+    <div class="f"><label for="q">Nom, ville ou note</label><input id="q" type="search" autocomplete="off"></div>
+    <div class="f"><label for="fType">Type</label><select id="fType"></select></div>
+    <div class="f"><label for="fVille">Ville</label><select id="fVille"></select></div>
+    <h2>Statut</h2>
+    <ul class="leg" id="leg"></ul>
+    <h2>Sélection</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="bAll" type="button">Tout afficher</button>
+      <button class="btn" id="bNone" type="button">Tout masquer</button>
+    </div>
+    <p class="help">Dans l’onglet Liste, cochez les établissements à afficher sur la carte. Les exports contiennent la sélection affichée.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+    <h2>Modèle</h2>
+    <button class="btn" id="bModel" type="button">Télécharger un modèle CSV</button>
+    <p class="help">Colonnes reconnues : nom, type, ville, statut, site, note.</p>
+  </aside>
+  <main class="stage">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabCarte" aria-selected="true" aria-controls="vCarte" type="button">Carte</button>
+      <button role="tab" id="tabListe" aria-selected="false" aria-controls="vListe" type="button">Liste</button>
+    </div>
+    <section class="view on" id="vCarte" role="tabpanel" aria-labelledby="tabCarte">
+      <svg id="map" role="img" aria-label="Carte des établissements"></svg>
+      <div class="zoom"><button id="zi" type="button" aria-label="Zoom avant">+</button><button id="zo" type="button" aria-label="Zoom arrière">−</button><button id="zr" type="button" aria-label="Recentrer">⌂</button></div>
+      <div class="tip" id="tip"></div>
+      <div class="empty" id="empty">
+        <div class="box">
+          <h2>Votre carte est vide</h2>
+          <p>Importez un fichier CSV ou JSON, ajoutez vos établissements un par un, ou chargez un exemple fictif pour voir comment cela fonctionne.</p>
+          <div class="row">
+            <button class="btn main" id="eImport" type="button">Importer un fichier</button>
+            <button class="btn" id="eAdd" type="button">Ajouter</button>
+            <button class="btn" id="eDemo" type="button">Voir un exemple</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="vListe" role="tabpanel" aria-labelledby="tabListe">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Afficher</span>✓</th><th scope="col">Établissement</th><th scope="col">Type</th><th scope="col">Ville</th><th scope="col">Statut</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<aside class="fiche" id="fiche" aria-label="Fiche établissement" aria-hidden="true">
+  <button class="x" id="fx" type="button" aria-label="Fermer">✕</button>
+  <h2 id="fTitle">Établissement</h2>
+  <div class="f"><label for="eNom">Nom</label><input id="eNom" maxlength="120"></div>
+  <div class="f"><label for="eType">Type</label><input id="eType" list="dlType" maxlength="60" placeholder="École d’ingénieurs, Université…"></div>
+  <datalist id="dlType"></datalist>
+  <div class="f"><label for="eVille">Ville</label><input id="eVille" maxlength="60"></div>
+  <div class="f"><label for="eStatut">Statut</label><select id="eStatut"></select></div>
+  <div class="f"><label for="eSite">Site web</label><input id="eSite" type="url" placeholder="https://" maxlength="300"></div>
+  <div class="f"><label for="eNote">Note</label><textarea id="eNote" maxlength="1000"></textarea></div>
+  <div class="acts">
+    <button class="btn main" id="fSave" type="button">Enregistrer</button>
+    <button class="btn warn" id="fDel" type="button">Supprimer</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var STATUTS=["Partenaire","En contact","À contacter","Pas prioritaire"];
+var COUL=["#5A2FA3","#FF6B35","#7B4FCF","#9a8bbd","#2d8a6e","#b0407a"];
+var KEY="mysam-cartographie-v1";
+var S={items:[],q:"",type:"",ville:"",hidStatut:{},keep:false,sel:null,seq:1};
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none";},3200);}
+function uid(){return "e"+(S.seq++)+"-"+Math.random().toString(36).slice(2,6);}
+
+/* ---------- persistance (uniquement si consentement) ---------- */
+function save(){ if(!S.keep)return; try{localStorage.setItem(KEY,JSON.stringify({items:S.items}));}catch(e){} }
+function load(){ try{var r=localStorage.getItem(KEY);if(!r)return;var d=JSON.parse(r);if(d&&Array.isArray(d.items)){S.items=d.items.map(clean).filter(Boolean);S.keep=true;$("keep").checked=true;}}catch(e){} }
+$("keep").addEventListener("change",function(){S.keep=this.checked;if(S.keep){save();toast("Vos données sont gardées sur cet appareil.");}else{try{localStorage.removeItem(KEY);}catch(e){}toast("Données retirées de cet appareil.");}});
+
+function clean(o){
+  if(!o)return null;var nom=String(o.nom||"").trim().slice(0,120);if(!nom)return null;
+  return {id:o.id||uid(),nom:nom,type:String(o.type||"").trim().slice(0,60),ville:String(o.ville||"").trim().slice(0,60),
+    statut:String(o.statut||"").trim().slice(0,40)||STATUTS[2],site:safeUrl(o.site).slice(0,300),note:String(o.note||"").trim().slice(0,1000),visible:o.visible!==false};
+}
+function statuts(){var a=STATUTS.slice();S.items.forEach(function(i){if(a.indexOf(i.statut)<0)a.push(i.statut);});return a;}
+function typesList(){var m={};S.items.forEach(function(i){var t=i.type||"Non classé";m[t]=(m[t]||0)+1;});return Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b,"fr");});}
+function couleur(st){var k=statuts().indexOf(st);return COUL[(k<0?3:k)%COUL.length];}
+function match(i){
+  if(S.q){var h=norm(i.nom+" "+i.ville+" "+i.note+" "+i.type);if(h.indexOf(norm(S.q))<0)return false;}
+  if(S.type&&(i.type||"Non classé")!==S.type)return false;
+  if(S.ville&&i.ville!==S.ville)return false;
+  if(S.hidStatut[i.statut])return false;
+  return true;
+}
+function filtered(){return S.items.filter(match);}
+function shown(){return S.items.filter(function(i){return match(i)&&i.visible;});}
+
+/* ---------- import ---------- */
+var ALIAS={nom:["nom","name","etablissement","ecole","school","institution","universite"],type:["type","categorie","category","secteur","domaine","filiere"],ville:["ville","city","localite","commune"],statut:["statut","status","relation"],site:["site","url","lien","web","siteweb"],note:["note","notes","commentaire","commentaires","remarque","remarques"]};
+function parseCSV(t){
+  t=t.replace(/^﻿/,"");var first=t.split(/\r?\n/)[0]||"";
+  var d=[";","\t",","].map(function(c){return [c,first.split(c).length];}).sort(function(a,b){return b[1]-a[1];})[0][0];
+  var rows=[],row=[],f="",q=false,i,c;
+  for(i=0;i<t.length;i++){c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;
+    else if(c===d){row.push(f);f="";}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.length>1||row[0]!=="")rows.push(row);row=[];}
+    else f+=c;}
+  row.push(f);if(row.length>1||row[0]!=="")rows.push(row);
+  return rows;
+}
+function fromRows(rows){
+  if(rows.length<2)return [];
+  var map={};rows[0].forEach(function(h,ix){var k=norm(h).replace(/[^a-z]/g,"");Object.keys(ALIAS).forEach(function(f){if(ALIAS[f].indexOf(k)>=0&&map[f]===undefined)map[f]=ix;});});
+  if(map.nom===undefined)map.nom=0;
+  return rows.slice(1).map(function(r){var o={};Object.keys(map).forEach(function(f){o[f]=r[map[f]];});return o;});
+}
+function importText(txt,name){
+  var list=[];
+  try{
+    if(/\.json$/i.test(name)||/^\s*[\[{]/.test(txt)){var j=JSON.parse(txt);list=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:[]);}
+    else list=fromRows(parseCSV(txt));
+  }catch(e){toast("Fichier illisible. Vérifiez qu’il s’agit d’un CSV ou d’un JSON.");return;}
+  var have={};S.items.forEach(function(i){have[norm(i.nom)+"|"+norm(i.ville)]=1;});
+  var add=0,skip=0;
+  list.slice(0,2000).forEach(function(o){var c=clean(o);if(!c){skip++;return;}var k=norm(c.nom)+"|"+norm(c.ville);if(have[k]){skip++;return;}have[k]=1;c.id=uid();S.items.push(c);add++;});
+  after();
+  toast(add?add+" établissement"+(add>1?"s":"")+" ajouté"+(add>1?"s":"")+(skip?" ("+skip+" ignoré"+(skip>1?"s":"")+")":"")+".":"Aucun établissement ajouté. Une colonne « nom » est nécessaire.");
+}
+$("file").addEventListener("change",function(){var f=this.files[0];if(!f)return;if(f.size>2e6){toast("Fichier trop volumineux (2 Mo maximum).");this.value="";return;}
+  var r=new FileReader();r.onload=function(){importText(String(r.result),f.name);};r.readAsText(f,"utf-8");this.value="";});
+["bImport","eImport"].forEach(function(i){$(i).addEventListener("click",function(){$("file").click();});});
+
+/* ---------- export ---------- */
+function download(name,mime,content){var b=new Blob([content],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}
+function csvCell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function exportCsv(){var l=shown();if(!l.length){toast("Rien à exporter : aucun établissement affiché.");return;}
+  var out=["nom;type;ville;statut;site;note"].concat(l.map(function(i){return [i.nom,i.type,i.ville,i.statut,i.site,i.note].map(csvCell).join(";");}));
+  download("etablissements.csv","text/csv;charset=utf-8","﻿"+out.join("\r\n"));}
+function exportJson(){var l=shown();if(!l.length){toast("Rien à exporter : aucun établissement affiché.");return;}
+  download("etablissements.json","application/json",JSON.stringify(l.map(function(i){return {nom:i.nom,type:i.type,ville:i.ville,statut:i.statut,site:i.site,note:i.note};}),null,2));}
+$("bExportCsv").addEventListener("click",exportCsv);$("bExportJson").addEventListener("click",exportJson);
+$("bModel").addEventListener("click",function(){download("modele-etablissements.csv","text/csv;charset=utf-8","﻿nom;type;ville;statut;site;note\r\nExemple Établissement;École d’ingénieurs;Lyon;À contacter;https://exemple.fr;Note libre");});
+
+/* ---------- exemple fictif ---------- */
+$("eDemo").addEventListener("click",function(){
+  var d=[["École Atlas","École d’ingénieurs","Lyon","Partenaire"],["Institut Borée","École d’ingénieurs","Toulouse","En contact"],["Académie Cérès","École de commerce","Paris","Partenaire"],["Business School Delta","École de commerce","Lille","À contacter"],["Université Éole","Université","Bordeaux","En contact"],["Université Fenix","Université","Nantes","À contacter"],["IUT Gaïa","IUT / BUT","Rennes","Partenaire"],["IUT Hélios","IUT / BUT","Grenoble","Pas prioritaire"],["Campus Iris","Formation en alternance","Marseille","En contact"],["Centre Junon","Formation en alternance","Strasbourg","À contacter"],["École Kairos","Design / Communication","Paris","À contacter"],["Institut Lyra","Design / Communication","Montpellier","Pas prioritaire"]];
+  d.forEach(function(r){S.items.push(clean({nom:r[0],type:r[1],ville:r[2],statut:r[3]}));});
+  after();toast("Exemple fictif chargé. Tout effacer le retire en un clic.");});
+
+/* ---------- rendu carte ---------- */
+var VB={cx:0,cy:0,s:830};
+var svg=$("map"),NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function dims(){var cw=svg.clientWidth||1,ch=svg.clientHeight||1,s=cw>=ch?VB.s:VB.s*1.3;return cw>=ch?{w:s*cw/ch,h:s}:{w:s,h:s*ch/cw};}
+function setVB(){var d=dims();svg.setAttribute("viewBox",(VB.cx-d.w/2)+" "+(VB.cy-d.h/2)+" "+d.w+" "+d.h);}
+function renderMap(){
+  svg.innerHTML="";var list=shown(),sts=statuts(),types=typesList();
+  $("empty").classList.toggle("on",!S.items.length);
+  if(!S.items.length)return;
+  var nT=Math.max(types.length,1),R0=135,R1=335,step=(R1-R0)/Math.max(sts.length-1,1);
+  function rad(si){return sts.length===1?(R0+R1)/2:R0+si*step;}
+  sts.forEach(function(s,si){el("circle",{cx:0,cy:0,r:rad(si),"class":"ring"},svg);var t=el("text",{x:0,y:-rad(si)-5,"class":"ringlab"},svg);t.textContent=s;});
+  types.forEach(function(t,ti){var a0=-90+ti*360/nT,a=a0*Math.PI/180;
+    if(nT>1)el("line",{x1:Math.cos(a)*R0*.6,y1:Math.sin(a)*R0*.6,x2:Math.cos(a)*(R1+30),y2:Math.sin(a)*(R1+30),"class":"secl"},svg);
+    var m=(a0+180/nT)*Math.PI/180,lx=Math.cos(m)*(R1+62),ly=Math.sin(m)*(R1+62);
+    var tx=el("text",{x:lx,y:ly,"class":"seclab","text-anchor":Math.abs(lx)<30?"middle":(lx>0?"start":"end")},svg);tx.textContent=t.length>26?t.slice(0,25)+"…":t;});
+  el("circle",{cx:0,cy:0,r:72,"class":"hub"},svg);var h=el("text",{x:0,y:5,"class":"hubt"},svg);h.textContent=list.length+" / "+S.items.length;
+  var groups={};list.forEach(function(i){var k=(i.type||"Non classé")+"|"+i.statut;(groups[k]=groups[k]||[]).push(i);});
+  var many=list.length<=24,tip=$("tip");
+  Object.keys(groups).forEach(function(k){
+    var g=groups[k],p=k.split("|"),ti=types.indexOf(p[0]),si=sts.indexOf(p[1]);if(ti<0||si<0)return;
+    var r=rad(si),w=360/nT,use=w*.78,start=-90+ti*w+(w-use)/2;
+    g.sort(function(a,b){return a.nom.localeCompare(b.nom,"fr");});
+    g.forEach(function(it,ix){
+      var off=(si-(sts.length-1)/2)*Math.min(8,w/6);
+      var ang=((g.length===1?-90+ti*w+w/2:start+(ix+.5)*use/g.length)+off)*Math.PI/180;
+      var rr=r+(g.length>4?(ix%2?-11:11):0),x=Math.cos(ang)*rr,y=Math.sin(ang)*rr;
+      var n=el("g",{"class":"nd"+(S.sel===it.id?" sel":""),tabindex:0,role:"button","aria-label":it.nom+", "+(it.type||"Non classé")+", "+it.statut,transform:"translate("+x+","+y+")"},svg);
+      var plein=(it.statut===sts[0]||it.statut===sts[1]);
+      el("circle",{r:S.sel===it.id?10:8,"class":"c",fill:plein?couleur(it.statut):"#fff",stroke:couleur(it.statut)},n);
+      if(many){var tt=el("text",{x:0,y:24,"text-anchor":"middle"},n);tt.textContent=it.nom.length>18?it.nom.slice(0,17)+"…":it.nom;}
+      n.addEventListener("mouseenter",function(e){tip.innerHTML="<b>"+esc(it.nom)+"</b><br>"+esc(it.ville||"")+(it.ville?" · ":"")+esc(it.statut);tip.style.display="block";});
+      n.addEventListener("mousemove",function(e){var b=svg.getBoundingClientRect();tip.style.left=(e.clientX-b.left+14)+"px";tip.style.top=(e.clientY-b.top+14)+"px";});
+      n.addEventListener("mouseleave",function(){tip.style.display="none";});
+      n.addEventListener("click",function(){if(moved>4)return;openFiche(it.id);});
+      n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openFiche(it.id);}});
+    });
+  });
+}
+/* zoom / déplacement */
+var drag=null,moved=0;
+function unit(){return VB.s*(svg.clientWidth>=svg.clientHeight?1:1.12)/Math.min(svg.clientWidth||1,svg.clientHeight||1);}
+svg.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,cx:VB.cx,cy:VB.cy};moved=0;});
+window.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){svg.classList.add("drag");VB.cx=drag.cx-dx*unit();VB.cy=drag.cy-dy*unit();setVB();}});
+window.addEventListener("pointerup",function(){drag=null;svg.classList.remove("drag");});
+function zoom(f,px,py){var d=dims(),b=svg.getBoundingClientRect();px=px==null?b.width/2:px;py=py==null?b.height/2:py;
+  var wx=VB.cx-d.w/2+px/b.width*d.w,wy=VB.cy-d.h/2+py/b.height*d.h,ns=Math.min(Math.max(VB.s*f,200),2200),r=ns/VB.s;
+  VB.cx=wx-(wx-VB.cx)*r;VB.cy=wy-(wy-VB.cy)*r;VB.s=ns;setVB();}
+svg.addEventListener("wheel",function(e){e.preventDefault();var b=svg.getBoundingClientRect();zoom(e.deltaY>0?1.12:.89,e.clientX-b.left,e.clientY-b.top);},{passive:false});
+$("zi").addEventListener("click",function(){zoom(.8);});$("zo").addEventListener("click",function(){zoom(1.25);});
+$("zr").addEventListener("click",function(){VB={cx:0,cy:0,s:830};setVB();});
+window.addEventListener("resize",setVB);
+
+/* ---------- liste, filtres ---------- */
+function fillSelect(sel,vals,first,cur){sel.innerHTML="";var o=document.createElement("option");o.value="";o.textContent=first;sel.appendChild(o);vals.forEach(function(v){var x=document.createElement("option");x.value=v;x.textContent=v;sel.appendChild(x);});sel.value=vals.indexOf(cur)>=0?cur:"";}
+function renderCtl(){
+  var types=typesList(),villes=[];S.items.forEach(function(i){if(i.ville&&villes.indexOf(i.ville)<0)villes.push(i.ville);});villes.sort(function(a,b){return a.localeCompare(b,"fr");});
+  if(types.indexOf(S.type)<0)S.type="";if(villes.indexOf(S.ville)<0)S.ville="";
+  fillSelect($("fType"),types,"Tous les types",S.type);fillSelect($("fVille"),villes,"Toutes les villes",S.ville);
+  var cnt={};S.items.forEach(function(i){cnt[i.statut]=(cnt[i.statut]||0)+1;});
+  var leg=$("leg");leg.innerHTML="";
+  statuts().forEach(function(s){var li=document.createElement("li"),id="st-"+norm(s).replace(/[^a-z0-9]/g,"");
+    li.innerHTML='<input type="checkbox" id="'+id+'"'+(S.hidStatut[s]?"":" checked")+'><span class="sw" style="border-color:'+couleur(s)+';background:'+(statuts().indexOf(s)<2?couleur(s):"#fff")+'"></span><label for="'+id+'">'+esc(s)+'</label><span class="n">'+(cnt[s]||0)+'</span>';
+    li.querySelector("input").addEventListener("change",function(){S.hidStatut[s]=!this.checked;render();});leg.appendChild(li);});
+  var dl=$("dlType");dl.innerHTML=types.map(function(t){return '<option value="'+esc(t)+'">';}).join("");
+  var es=$("eStatut");es.innerHTML=statuts().map(function(s){return '<option>'+esc(s)+'</option>';}).join("");
+  $("count").textContent=S.items.length?shown().length+" affiché"+(shown().length>1?"s":"")+" sur "+S.items.length+" établissement"+(S.items.length>1?"s":"")+".":"";
+}
+function renderList(){
+  var tb=$("tb");tb.innerHTML="";
+  filtered().sort(function(a,b){return a.nom.localeCompare(b.nom,"fr");}).forEach(function(i){
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td><input type="checkbox" aria-label="Afficher '+esc(i.nom)+' sur la carte"'+(i.visible?" checked":"")+'></td><td class="nm"><button type="button">'+esc(i.nom)+'</button></td><td>'+esc(i.type||"Non classé")+'</td><td>'+esc(i.ville)+'</td><td></td>';
+    var sel=document.createElement("select");sel.setAttribute("aria-label","Statut de "+i.nom);statuts().forEach(function(s){var o=document.createElement("option");o.textContent=s;sel.appendChild(o);});sel.value=i.statut;
+    sel.addEventListener("change",function(){i.statut=sel.value;save();render();});tr.lastChild.appendChild(sel);
+    tr.querySelector("input").addEventListener("change",function(){i.visible=this.checked;save();renderMap();renderCtl();});
+    tr.querySelector(".nm button").addEventListener("click",function(){openFiche(i.id);});
+    tb.appendChild(tr);});
+  if(!tb.children.length){var r=document.createElement("tr");r.innerHTML='<td colspan="5" style="color:#6B5A92">'+(S.items.length?"Aucun résultat avec ces filtres.":"Aucun établissement pour l’instant.")+'</td>';tb.appendChild(r);}
+}
+function render(){renderCtl();renderMap();renderList();}
+function after(){save();render();}
+$("q").addEventListener("input",function(){S.q=this.value;render();});
+$("fType").addEventListener("change",function(){S.type=this.value;render();});
+$("fVille").addEventListener("change",function(){S.ville=this.value;render();});
+$("bAll").addEventListener("click",function(){filtered().forEach(function(i){i.visible=true;});after();});
+$("bNone").addEventListener("click",function(){filtered().forEach(function(i){i.visible=false;});after();});
+
+/* ---------- fiche ---------- */
+function openFiche(id){
+  var it=id?S.items.filter(function(i){return i.id===id;})[0]:null;S.sel=it?it.id:null;S.cur=it||null;
+  $("fTitle").textContent=it?it.nom:"Nouvel établissement";
+  $("eNom").value=it?it.nom:"";$("eType").value=it?it.type:"";$("eVille").value=it?it.ville:"";$("eStatut").value=it?it.statut:STATUTS[2];$("eSite").value=it?it.site:"";$("eNote").value=it?it.note:"";
+  $("fDel").style.display=it?"":"none";
+  var f=$("fiche");f.classList.add("on");f.setAttribute("aria-hidden","false");$("eNom").focus();renderMap();
+}
+function closeFiche(){var f=$("fiche");f.classList.remove("on");f.setAttribute("aria-hidden","true");S.sel=null;S.cur=null;renderMap();}
+$("fx").addEventListener("click",closeFiche);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fiche").classList.contains("on"))closeFiche();});
+$("fSave").addEventListener("click",function(){
+  var c=clean({id:S.cur&&S.cur.id,nom:$("eNom").value,type:$("eType").value,ville:$("eVille").value,statut:$("eStatut").value,site:$("eSite").value,note:$("eNote").value,visible:S.cur?S.cur.visible:true});
+  if(!c){toast("Le nom est obligatoire.");$("eNom").focus();return;}
+  if($("eSite").value.trim()&&!c.site){toast("L’adresse du site doit commencer par http:// ou https://.");return;}
+  if(S.cur)Object.assign(S.cur,c);else{c.id=uid();S.items.push(c);}
+  closeFiche();after();toast("Enregistré.");
+});
+$("fDel").addEventListener("click",function(){if(!S.cur)return;if(!confirm("Supprimer « "+S.cur.nom+" » ?"))return;S.items=S.items.filter(function(i){return i!==S.cur;});closeFiche();after();});
+["bAdd","eAdd"].forEach(function(i){$(i).addEventListener("click",function(){openFiche(null);});});
+
+/* ---------- onglets ---------- */
+function tab(w){["Carte","Liste"].forEach(function(n){var on=n===w;$("tab"+n).setAttribute("aria-selected",on);$("v"+n).classList.toggle("on",on);});if(w==="Carte")setVB();}
+$("tabCarte").addEventListener("click",function(){tab("Carte");});$("tabListe").addEventListener("click",function(){tab("Liste");});
+
+/* ---------- tout effacer (via la barre de filtres) ---------- */
+var clr=document.createElement("button");clr.className="btn warn";clr.type="button";clr.textContent="Tout effacer";clr.style.marginTop="14px";
+clr.addEventListener("click",function(){if(!S.items.length)return;if(!confirm("Effacer tous les établissements de cette page ?"))return;S.items=[];try{localStorage.removeItem(KEY);}catch(e){}closeFiche();render();toast("Tout a été effacé.");});
+$("bModel").parentNode.appendChild(clr);
+
+load();render();setVB();
+})();
+</script>
+</body>
+</html>
