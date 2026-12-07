@@ -164,10 +164,15 @@ async function iaTexte(env, system, user, maxTokens) {
     throw new Error("L’IA a refusé la demande");
   }
   if (env.GROQ_API_KEY) {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ model: env.GROQ_MODEL || "llama-3.3-70b-versatile", max_tokens: maxTokens, messages: [{ role: "system", content: system }, { role: "user", content: user }] }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error("L’IA a refusé la demande");
-    return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "";
+    let last = "";
+    for (const model of [...new Set([env.GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"].filter(Boolean))]) {
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "system", content: system }, { role: "user", content: user }] }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "";
+      last = "Groq " + r.status + " : " + String((d && d.error && d.error.message) || "").slice(0, 200);
+      if (r.status === 401 || r.status === 403) break;
+    }
+    throw new Error("L’IA a refusé la demande (" + last + ")");
   }
   throw new Error("Aucune clé d’IA configurée sur le relais");
 }
