@@ -1,14 +1,5 @@
 [
   {
-    "nom": "Scorer mon CV",
-    "description": "Déposez votre CV : une note sur 100, ce qui marche déjà et les 3 corrections qui comptent. La lecture est vérifiée comme par un logiciel de recrutement.",
-    "visuel": "assets/mysam-ia/scorer-mon-cv.webp",
-    "lien": "particuliers.html#score",
-    "bouton": "ouvrir",
-    "version": "v2",
-    "statut": "Gratuit"
-  },
-  {
     "nom": "Le Globe",
     "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
     "visuel": "assets/mysam-ia/le-globe.webp",
@@ -16,6 +7,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "Scorer mon CV",
+    "description": "Déposez votre CV : une note sur 100, ce qui marche déjà et les 3 corrections qui comptent. La lecture est vérifiée comme par un logiciel de recrutement.",
+    "visuel": "assets/mysam-ia/scorer-mon-cv.webp",
+    "lien": "particuliers.html#score",
+    "bouton": "ouvrir",
+    "version": "v2",
+    "statut": "Gratuit"
   },
   {
     "nom": "Créer mon CV avec l’IA",
