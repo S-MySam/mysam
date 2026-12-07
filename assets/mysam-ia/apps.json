@@ -63,15 +63,6 @@
     "statut": "En test"
   },
   {
-    "nom": "Pronos entre amis",
-    "description": "Lancez des pronostics et des défis entre amis avec des points virtuels, sans argent réel. Un seul téléphone, rien n’est envoyé.",
-    "visuel": "assets/mysam-ia/pronos-entre-amis.webp",
-    "lien": "ia/pronos-entre-amis/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "En test"
-  },
-  {
     "nom": "The Board",
     "description": "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
     "visuel": "assets/mysam-ia/the-board.webp",
@@ -79,6 +70,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "Site"
+  },
+  {
+    "nom": "Pronos entre amis",
+    "description": "Lancez des pronostics et des défis entre amis avec des points virtuels, sans argent réel. Un seul téléphone, rien n’est envoyé.",
+    "visuel": "assets/mysam-ia/pronos-entre-amis.webp",
+    "lien": "ia/pronos-entre-amis/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
   },
   {
     "nom": "Creator Intelligence · Instagram",
