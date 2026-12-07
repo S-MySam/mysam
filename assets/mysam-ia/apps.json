@@ -88,14 +88,5 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "Site"
-  },
-  {
-    "nom": "Concept de site My Sam",
-    "description": "Une autre façon de présenter MySam où chacun choisit son point de départ. Avec un CV commenté section par section.",
-    "visuel": "assets/mysam-ia/mon-cv.webp",
-    "lien": "ia/mon-cv/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "Maquette"
   }
 ]
