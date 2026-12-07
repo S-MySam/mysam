@@ -156,6 +156,16 @@ footer :focus-visible{outline-color:var(--lm)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.keep{padding:56px 0 0}
+.keep details{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:0}
+.keep summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;color:var(--dp);display:flex;justify-content:space-between;gap:16px;min-height:44px}
+.keep summary::-webkit-details-marker{display:none}
+.keep summary::after{content:"+";font-size:22px;line-height:1;color:var(--mp)}
+.keep details[open] summary::after{content:"\2212"}
+.keep-body{padding:0 22px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;color:var(--tm)}
+.keep-body h3{font-size:15px;color:var(--td);margin-bottom:4px}
+.keep-body p{font-size:15px}
+@media(max-width:860px){.keep{padding-top:40px}.keep-body{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -211,6 +221,20 @@ footer :focus-visible{outline-color:var(--lm)}
       <div id="feat"></div>
       <div class="grid" id="grid"></div>
       <noscript><p class="empty">Activez JavaScript pour voir les applis.</p></noscript>
+    </div>
+  </section>
+
+  <section class="keep" aria-labelledby="keep-t">
+    <div class="container">
+      <details>
+        <summary id="keep-t">Retrouver une appli facilement</summary>
+        <div class="keep-body">
+          <div><h3>Dans vos favoris</h3><p>Sur ordinateur, ouvrez l&rsquo;appli puis appuyez sur Ctrl + D (&#8984; + D sur Mac). Sur t&eacute;l&eacute;phone, utilisez le menu du navigateur et choisissez &laquo;&nbsp;Ajouter aux favoris&nbsp;&raquo;.</p></div>
+          <div><h3>Sur l&rsquo;&eacute;cran d&rsquo;accueil de l&rsquo;iPhone</h3><p>Ouvrez l&rsquo;appli dans Safari, touchez le bouton Partager, puis &laquo;&nbsp;Sur l&rsquo;&eacute;cran d&rsquo;accueil&nbsp;&raquo;. Un raccourci s&rsquo;ajoute&nbsp;; l&rsquo;appli reste sur le site.</p></div>
+          <div><h3>Sur l&rsquo;&eacute;cran d&rsquo;accueil d&rsquo;Android</h3><p>Ouvrez l&rsquo;appli dans Chrome, touchez le menu &#8942;, puis &laquo;&nbsp;Ajouter &agrave; l&rsquo;&eacute;cran d&rsquo;accueil&nbsp;&raquo;.</p></div>
+          <div><h3>Raccourci sur le bureau</h3><p>Dans Chrome ou Edge, ouvrez le menu, puis &laquo;&nbsp;Enregistrer et partager&nbsp;&raquo; et &laquo;&nbsp;Cr&eacute;er un raccourci&nbsp;&raquo;. Le nom du menu peut varier selon votre navigateur.</p></div>
+        </div>
+      </details>
     </div>
   </section>
 

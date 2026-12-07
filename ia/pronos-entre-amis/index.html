@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronos entre amis · MySam</title>
+<meta name="description" content="Pronostics et défis entre amis, avec des points virtuels. Un seul téléphone, aucune donnée envoyée.">
+<link rel="icon" href="../../assets/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{--dp:#3B1F6B;--mp:#5A2FA3;--or:#FF6B35;--bg:#F7F4FC;--ink:#1A1030;--soft:#6F5D96;--line:#E0D8F5;--ok:#1F7A4D;--ko:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+h1{font:700 26px/1.15 "Playfair Display",Georgia,serif;color:var(--dp);margin:0}
+h2{font:700 18px "Playfair Display",Georgia,serif;color:var(--dp);margin:22px 0 8px}
+.sub{color:var(--soft);margin:4px 0 0;font-size:14px}
+a.home{font-size:14px;color:var(--mp)}
+nav{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto}
+nav button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--soft);border-radius:10px;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 10px;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--dp);border-color:var(--dp);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card p{margin:0 0 6px}
+.muted{color:var(--soft);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{min-height:70px}
+button.b{min-height:44px;border:0;border-radius:10px;background:var(--mp);color:#fff;font:600 15px Inter,sans-serif;padding:0 16px;cursor:pointer}
+button.b.o{background:#fff;color:var(--mp);border:1.5px solid var(--mp)}
+button.b.pour{background:var(--ok)}button.b.contre{background:var(--ko)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button.b:hover:not(:disabled){filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.row input,.row select{width:auto;flex:1;min-width:90px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#EDE7FF;color:var(--dp);border-radius:999px;padding:5px 6px 5px 12px;font-weight:600;font-size:14px}
+.chip button{border:0;background:transparent;color:var(--soft);cursor:pointer;min-width:28px;min-height:28px;font-size:16px}
+.tag{display:inline-block;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-left:6px}
+.tag.won{background:#DDF3E7;color:var(--ok)}.tag.lost{background:#FBE1DF;color:var(--ko)}.tag.cancel{background:#EEE;color:#555}
+.rank{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.rank .n{font:700 22px "Playfair Display",serif;color:var(--soft)}.rank:first-child .n{color:var(--or)}
+.rank .pt{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.help{background:#FFF0E9;border-radius:10px;padding:10px 12px;font-size:14px;color:#7A2D0C}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--dp);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;max-width:90vw;text-align:center}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft);margin-top:18px}
+.consent input{width:22px;min-height:22px;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s}.card:hover{box-shadow:0 4px 14px rgba(59,31,107,.08)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Pronos entre amis</h1><p class="sub">Pronostics et défis avec des points virtuels. Pas d’argent réel.</p></div><a class="home" href="../../ia.html">← MySam IA</a></header>
+<nav role="tablist"><button role="tab" data-t="joueurs" aria-selected="true">Joueurs</button><button role="tab" data-t="paris" aria-selected="false">Paris</button><button role="tab" data-t="missions" aria-selected="false">Missions</button><button role="tab" data-t="classement" aria-selected="false">Classement</button></nav>
+<main id="v"></main>
+<label class="consent"><input type="checkbox" id="keep"><span>Garder cette partie sur cet appareil (rien n’est envoyé ailleurs). Décochez pour l’effacer.</span></label>
+<p class="muted"><button class="b o" id="reset" type="button">Tout effacer</button></p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+var KEY="mysam-pronos-v1",START=50;
+var S={players:[],bets:[],missions:[],claims:[],tx:[]},tab="joueurs",keep=false;
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(s){return document.querySelector(s);}
+function toast(t){var e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true;},2400);}
+function save(){try{if(keep)localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.players){S=d;keep=true;$("#keep").checked=true;}}}catch(e){}}
+function bal(p){return START+S.tx.filter(function(t){return t.p===p;}).reduce(function(a,t){return a+t.a;},0);}
+function addTx(p,a,why){S.tx.push({p:p,a:a,why:why,at:Date.now()});}
+function pools(b){var pour=0,contre=0;b.w.forEach(function(x){if(x.s==="pour")pour+=x.a;else contre+=x.a;});return {pour:pour,contre:contre,total:pour+contre};}
+function cote(side,tot){return side>0?(tot/side).toFixed(2)+"×":"—";}
+function opts(list,sel){return list.map(function(p){return '<option'+(p===sel?' selected':'')+'>'+esc(p)+'</option>';}).join("");}
+function go(t){tab=t;[].forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t);});draw();}
+function draw(){
+  var v=$("#v"),P=S.players;
+  if(tab==="joueurs"){
+    v.innerHTML='<div class="card"><h2 style="margin-top:0">Qui joue ?</h2><div class="chips">'+(P.map(function(p,i){return '<span class="chip">'+esc(p)+' <button data-rm="'+i+'" aria-label="Retirer '+esc(p)+'">×</button></span>';}).join("")||'<span class="muted">Ajoutez au moins 2 prénoms.</span>')+'</div><form id="fj" class="row"><input id="nj" maxlength="20" placeholder="Prénom" aria-label="Prénom du joueur"><button class="b" type="submit">Ajouter</button></form></div><p class="help">Chacun démarre avec '+START+' points. Les points n’ont aucune valeur : ce sont des jetons pour le jeu. Passez-vous le téléphone pour miser.</p><div class="row"><button class="b o" id="demo" type="button">Voir un exemple</button></div>';
+    $("#fj").addEventListener("submit",function(e){e.preventDefault();var n=$("#nj").value.trim().slice(0,20);if(!n)return;if(P.length>=8)return toast("8 joueurs maximum.");if(P.some(function(p){return p.toLowerCase()===n.toLowerCase();}))return toast("Ce prénom existe déjà.");P.push(n);save();draw();});
+    [].forEach.call(v.querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){var n=P[+b.dataset.rm];if(S.tx.length&&!confirm("Retirer "+n+" ? Ses points disparaissent."))return;P.splice(+b.dataset.rm,1);S.tx=S.tx.filter(function(t){return t.p!==n;});save();draw();});});
+    $("#demo").addEventListener("click",function(){if(P.length&&!confirm("Remplacer la partie actuelle par l’exemple ?"))return;S={players:["Camille","Noé","Léa"],bets:[],missions:[{id:uid(),t:"Chanter dans la rue",r:5},{id:uid(),t:"Faire le café pour tout le monde",r:3}],claims:[],tx:[]};var id=uid();S.bets.push({id:id,by:"Camille",target:"Noé",text:"Se perd au moins une fois ce week-end",status:"open",w:[{p:"Camille",s:"pour",a:10},{p:"Léa",s:"contre",a:5}]});addTx("Camille",-10,"mise");addTx("Léa",-5,"mise");save();go("paris");});
+    return;
+  }
+  if(P.length<2){v.innerHTML='<div class="card">Ajoutez d’abord au moins 2 joueurs dans l’onglet Joueurs.</div>';return;}
+  if(tab==="paris"){
+    var open=S.bets.filter(function(b){return b.status==="open";}),done=S.bets.filter(function(b){return b.status!=="open";});
+    v.innerHTML='<div class="card"><h2 style="margin-top:0">Nouveau pari</h2><form id="fb"><label for="bt">Sur qui</label><select id="bt">'+opts(P)+'</select><label for="bx">Le pari</label><textarea id="bx" maxlength="160" placeholder="Arrive en retard au rendez-vous" required></textarea><label for="bb">Qui le lance</label><select id="bb">'+opts(P)+'</select><div class="row"><button class="b" type="submit">Lancer le pari</button></div></form></div>'+
+    '<h2>En cours</h2>'+(open.length?open.map(function(b){var q=pools(b);return '<div class="card" data-id="'+b.id+'"><p><b>'+esc(b.target)+'</b> : '+esc(b.text)+'</p><p class="muted">Lancé par '+esc(b.by)+' · Pour '+q.pour+' pts ('+cote(q.pour,q.total)+') · Contre '+q.contre+' pts ('+cote(q.contre,q.total)+')</p>'+
+      '<div class="row"><select data-w aria-label="Joueur qui mise">'+opts(P)+'</select><input data-a type="number" min="1" step="1" value="5" aria-label="Mise en points"><button class="b pour" data-s="pour">Pour</button><button class="b contre" data-s="contre">Contre</button></div>'+
+      '<div class="row"><button class="b o" data-r="won">C’est arrivé</button><button class="b o" data-r="lost">Raté</button><button class="b o" data-r="cancel">Annuler et rembourser</button></div></div>';}).join(""):'<p class="muted">Aucun pari en cours.</p>')+
+      '<h2>Terminés</h2>'+(done.length?done.slice().reverse().map(function(b){var l=b.status==="won"?"C’est arrivé":b.status==="lost"?"Raté":"Annulé";return '<div class="card"><p><b>'+esc(b.target)+'</b> : '+esc(b.text)+'<span class="tag '+b.status+'">'+l+'</span></p><p class="muted">'+esc(b.summary||"")+'</p></div>';}).join(""):'<p class="muted">Rien pour l’instant.</p>');
+    $("#fb").addEventListener("submit",function(e){e.preventDefault();var t=$("#bx").value.trim();if(!t)return;S.bets.push({id:uid(),by:$("#bb").value,target:$("#bt").value,text:t,status:"open",w:[]});save();toast("Pari lancé.");draw();});
+    [].forEach.call(v.querySelectorAll("[data-s]"),function(b){b.addEventListener("click",function(){var c=b.closest(".card"),bet=S.bets.filter(function(x){return x.id===c.dataset.id;})[0],pl=c.querySelector("[data-w]").value,a=Math.floor(+c.querySelector("[data-a]").value);if(!(a>=1))return toast("Mise d’au moins 1 point.");if(a>bal(pl))return toast(pl+" n’a que "+bal(pl)+" points.");bet.w.push({p:pl,s:b.dataset.s,a:a});addTx(pl,-a,"mise");save();toast(pl+" mise "+a+" points.");draw();});});
+    [].forEach.call(v.querySelectorAll("[data-r]"),function(b){b.addEventListener("click",function(){var c=b.closest(".card"),bet=S.bets.filter(function(x){return x.id===c.dataset.id;})[0],o=b.dataset.r;if(!confirm("Clôturer ce pari ? Les points sont distribués tout de suite."))return;resolve(bet,o);save();draw();});});
+    return;
+  }
+  if(tab==="missions"){
+    var need=Math.min(2,P.length-1),pend=S.claims.filter(function(c){return c.status==="pending";});
+    v.innerHTML=(pend.length?'<h2 style="margin-top:0">À valider</h2>'+pend.map(function(c){var ok=Object.keys(c.ok).length;return '<div class="card" data-c="'+c.id+'"><p><b>'+esc(c.p)+'</b> dit avoir fait : « '+esc(c.t)+' » (+'+c.r+' pts)</p><p class="muted">'+ok+'/'+need+' validation'+(need>1?"s":"")+'</p><div class="row"><select data-v aria-label="Qui valide">'+opts(P.filter(function(p){return p!==c.p;}))+'</select><button class="b pour" data-ok>Validé</button><button class="b o" data-no>Annuler la demande</button></div></div>';}).join(""):"")+
+    '<h2'+(pend.length?'':' style="margin-top:0"')+'>Missions</h2><p class="muted">Faites la mission devant les autres. '+need+' autre'+(need>1?"s":"")+' joueur'+(need>1?"s":"")+' doi'+(need>1?"vent":"t")+' la valider.</p>'+(S.missions.length?S.missions.map(function(m){return '<div class="card" data-m="'+m.id+'"><p><b>'+esc(m.t)+'</b> <span class="muted">+'+m.r+' pts</span></p><div class="row"><select data-p aria-label="Qui l’a faite">'+opts(P)+'</select><button class="b" data-claim>Je l’ai fait</button></div></div>';}).join(""):'<p class="muted">Aucune mission.</p>')+
+    '<div class="card"><form id="fm"><label for="mt">Nouvelle mission</label><input id="mt" maxlength="100" required placeholder="Raconter son pire souvenir de vacances"><label for="mr">Récompense (points)</label><input id="mr" type="number" min="1" max="50" value="5"><div class="row"><button class="b" type="submit">Ajouter</button></div></form></div>';
+    $("#fm").addEventListener("submit",function(e){e.preventDefault();var t=$("#mt").value.trim();if(!t)return;S.missions.push({id:uid(),t:t,r:Math.min(50,Math.max(1,Math.floor(+$("#mr").value)||5))});save();draw();});
+    [].forEach.call(v.querySelectorAll("[data-claim]"),function(b){b.addEventListener("click",function(){var c=b.closest(".card"),m=S.missions.filter(function(x){return x.id===c.dataset.m;})[0],pl=c.querySelector("[data-p]").value;S.claims.push({id:uid(),mid:m.id,t:m.t,r:m.r,p:pl,status:"pending",ok:{}});save();toast("En attente de validation.");draw();});});
+    [].forEach.call(v.querySelectorAll("[data-ok]"),function(b){b.addEventListener("click",function(){var c=b.closest(".card"),cl=S.claims.filter(function(x){return x.id===c.dataset.c;})[0];cl.ok[c.querySelector("[data-v]").value]=1;if(Object.keys(cl.ok).length>=need){cl.status="done";addTx(cl.p,cl.r,"mission");toast(cl.p+" gagne "+cl.r+" points.");}save();draw();});});
+    [].forEach.call(v.querySelectorAll("[data-no]"),function(b){b.addEventListener("click",function(){var c=b.closest(".card"),cl=S.claims.filter(function(x){return x.id===c.dataset.c;})[0];cl.status="refused";save();draw();});});
+    return;
+  }
+  var rows=P.map(function(p){return {p:p,b:bal(p)};}).sort(function(a,b){return b.b-a.b;});
+  v.innerHTML=rows.map(function(r,i){return '<div class="card rank"><span class="n">'+(i+1)+'</span><b>'+esc(r.p)+'</b><span class="pt">'+r.b+' pts</span></div>';}).join("")+'<h2>Derniers mouvements</h2>'+(S.tx.length?S.tx.slice(-15).reverse().map(function(t){return '<div class="card" style="padding:8px 12px;display:flex;justify-content:space-between"><span>'+esc(t.p)+' · '+esc(t.why)+'</span><b>'+(t.a>=0?"+":"")+t.a+'</b></div>';}).join(""):'<p class="muted">Aucun mouvement.</p>');
+}
+function resolve(b,o){
+  var q=pools(b),s="";
+  if(o==="cancel"){b.w.forEach(function(x){addTx(x.p,x.a,"remboursement");});s="Tout le monde est remboursé.";}
+  else{
+    var win=b.w.filter(function(x){return x.s===(o==="won"?"pour":"contre");}),sum=o==="won"?q.pour:q.contre;
+    if(q.total>0&&sum===0){addTx(b.target,q.total,"personne n’avait vu juste");s="Personne n’avait vu juste : "+b.target+" récupère "+q.total+" points.";}
+    else if(sum>0){var m={};win.forEach(function(x){m[x.p]=(m[x.p]||0)+x.a;});var parts=[];Object.keys(m).forEach(function(p){var g=Math.floor(m[p]/sum*q.total);addTx(p,g,"gain");parts.push(p+" +"+g);});s=parts.join(", ")+" points.";}
+    else s="Personne n’avait misé.";
+  }
+  b.status=o;b.summary=s;toast("Pari clôturé.");
+}
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.t);});});
+$("#keep").addEventListener("change",function(){keep=this.checked;if(keep)save();else{try{localStorage.removeItem(KEY);}catch(e){}}});
+$("#reset").addEventListener("click",function(){if(!confirm("Tout effacer, y compris sur cet appareil ?"))return;S={players:[],bets:[],missions:[],claims:[],tx:[]};try{localStorage.removeItem(KEY);}catch(e){}keep=false;$("#keep").checked=false;go("joueurs");});
+load();draw();
+})();
+</script>
+</body>
+</html>

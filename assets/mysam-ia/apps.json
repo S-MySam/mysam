@@ -1,23 +1,5 @@
 [
   {
-    "nom": "Le Globe",
-    "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
-    "visuel": "assets/mysam-ia/le-globe.webp",
-    "lien": "ia/le-globe/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "En test"
-  },
-  {
-    "nom": "Cartographie des établissements",
-    "description": "Importez votre liste d’écoles ou d’établissements, choisissez ceux à suivre, visualisez-les sur une carte, filtrez, recherchez et exportez. Vos données restent dans votre navigateur.",
-    "visuel": "assets/mysam-ia/cartographie-etablissements.webp",
-    "lien": "ia/cartographie-etablissements/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "En test"
-  },
-  {
     "nom": "Scorer mon CV",
     "description": "Déposez votre CV : une note sur 100, ce qui marche déjà et les 3 corrections qui comptent. La lecture est vérifiée comme par un logiciel de recrutement.",
     "visuel": "assets/mysam-ia/scorer-mon-cv.webp",
@@ -45,13 +27,13 @@
     "statut": "Avec compte gratuit"
   },
   {
-    "nom": "The Board",
-    "description": "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
-    "visuel": "assets/mysam-ia/the-board.webp",
-    "lien": "ia/the-board/",
+    "nom": "Cartographie des établissements",
+    "description": "Importez votre liste d’écoles ou d’établissements, choisissez ceux à suivre, visualisez-les sur une carte, filtrez, recherchez et exportez. Vos données restent dans votre navigateur.",
+    "visuel": "assets/mysam-ia/cartographie-etablissements.webp",
+    "lien": "ia/cartographie-etablissements/",
     "bouton": "ouvrir",
     "version": "v1",
-    "statut": "Site"
+    "statut": "En test"
   },
   {
     "nom": "Creator Intelligence · LinkedIn",
@@ -63,6 +45,24 @@
     "statut": "En test"
   },
   {
+    "nom": "Le Globe",
+    "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
+    "visuel": "assets/mysam-ia/le-globe.webp",
+    "lien": "ia/le-globe/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
+  },
+  {
+    "nom": "Pronos entre amis",
+    "description": "Lancez des pronostics et des défis entre amis avec des points virtuels, sans argent réel. Un seul téléphone, rien n’est envoyé.",
+    "visuel": "assets/mysam-ia/pronos-entre-amis.webp",
+    "lien": "ia/pronos-entre-amis/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
+  },
+  {
     "nom": "Creator Intelligence · Instagram",
     "description": "Comparez des profils Instagram et suivez les tendances. Les chiffres de cette démo sont simulés.",
     "visuel": "assets/mysam-ia/sam-analyser.webp",
@@ -70,6 +70,15 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "Démo"
+  },
+  {
+    "nom": "The Board",
+    "description": "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
+    "visuel": "assets/mysam-ia/the-board.webp",
+    "lien": "ia/the-board/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "Site"
   },
   {
     "nom": "Concept de site My Sam",
