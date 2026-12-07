@@ -36,21 +36,21 @@
     "statut": "En test"
   },
   {
-    "nom": "Creator Intelligence · LinkedIn",
-    "description": "Repérez les sujets qui montent sur LinkedIn et analysez vos posts face à ceux de vos concurrents.",
-    "visuel": "assets/mysam-ia/creator-intelligence.webp",
-    "lien": "ia/creator-intelligence/",
-    "bouton": "ouvrir",
-    "version": "v2",
-    "statut": "En test"
-  },
-  {
     "nom": "Le Globe",
     "description": "Faites tourner le globe, cochez les pays que vous avez visités et préparez vos prochains voyages étape par étape.",
     "visuel": "assets/mysam-ia/le-globe.webp",
     "lien": "ia/le-globe/",
     "bouton": "ouvrir",
     "version": "v1",
+    "statut": "En test"
+  },
+  {
+    "nom": "Creator Intelligence · LinkedIn",
+    "description": "Repérez les sujets qui montent sur LinkedIn et analysez vos posts face à ceux de vos concurrents.",
+    "visuel": "assets/mysam-ia/creator-intelligence.webp",
+    "lien": "ia/creator-intelligence/",
+    "bouton": "ouvrir",
+    "version": "v2",
     "statut": "En test"
   },
   {
