@@ -72,15 +72,6 @@
     "statut": "En test"
   },
   {
-    "nom": "Creator Intelligence · Instagram",
-    "description": "Comparez des profils Instagram et suivez les tendances. Les chiffres de cette démo sont simulés.",
-    "visuel": "assets/mysam-ia/sam-analyser.webp",
-    "lien": "ia/sam-analyser/",
-    "bouton": "ouvrir",
-    "version": "v1",
-    "statut": "Démo"
-  },
-  {
     "nom": "The Board",
     "description": "Le site du collectif événementiel The Board à Rouen avec la billetterie et le lieu de la soirée.",
     "visuel": "assets/mysam-ia/the-board.webp",
@@ -88,5 +79,14 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "Site"
+  },
+  {
+    "nom": "Creator Intelligence · Instagram",
+    "description": "Comparez des profils Instagram et suivez les tendances. Les chiffres de cette démo sont simulés.",
+    "visuel": "assets/mysam-ia/sam-analyser.webp",
+    "lien": "ia/sam-analyser/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "Démo"
   }
 ]
