@@ -88,5 +88,14 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "Buddy",
+    "description": "Vos tâches et les retours de votre équipe sur un livrable, au même endroit : une matrice pour décider quoi faire d’abord. Vos données restent sur votre appareil.",
+    "visuel": "assets/mysam-ia/buddy.webp",
+    "lien": "ia/buddy/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
   }
 ]
