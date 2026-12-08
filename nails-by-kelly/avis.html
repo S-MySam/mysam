@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre avis · Nails by Kelly</title>
+<meta name="claude:search" content="Questionnaire de satisfaction de Nails by Kelly, prothésiste ongulaire à Rouen. La cliente note l'accueil, la propreté, la prestation, le résultat et le rapport qualité prix, puis peut laisser un avis public. Formulaire clair en vert sapin et pastel.">
+<meta name="description" content="Votre avis sur Nails by Kelly, prothésiste ongulaire à Rouen.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F4A2C">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .q { max-width: 680px; }
+  .q .form, .q .merci { margin-top: 28px; }
+  fieldset.note { border: 0; padding: 0; margin: 0; }
+  fieldset.note legend { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .etoiles { display: flex; gap: 4px; flex-direction: row-reverse; justify-content: flex-end; }
+  .etoiles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .etoiles label { font-size: 30px; line-height: 1; color: #B9D3C0; -webkit-text-stroke: 1.5px #6E8F78; cursor: pointer; padding: 4px 3px; min-width: 40px; text-align: center; transition: color .12s var(--ease); }
+  .etoiles input:checked ~ label, .etoiles label:hover, .etoiles label:hover ~ label { color: var(--sapin); -webkit-text-stroke-color: var(--sapin); }
+  .etoiles input:focus-visible + label { outline: 2.5px solid var(--sapin); outline-offset: 2px; border-radius: 6px; }
+  .publique[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="entete ombre" id="entete">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Nails by Kelly, retour à l'accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
+    <a class="btn btn-ligne" href="./">Retour au site</a>
+  </div>
+</header>
+<main class="page-texte" id="contenu">
+  <div class="wrap q">
+    <h1>Votre avis compte</h1>
+    <p>Merci d'avoir choisi Nails by Kelly. Comment s'est passé votre rendez-vous ? Deux minutes suffisent.</p>
+
+    <form class="form" id="form-avis" novalidate>
+      <div class="champ">
+        <label for="nom">Prénom et nom <span class="aide">(facultatif)</span></label>
+        <input id="nom" autocomplete="name">
+      </div>
+
+      <div id="notes"></div>
+      <p class="erreur" id="err-notes" hidden>Donnez au moins une note.</p>
+
+      <div class="champ"><label for="apprecie">Qu'avez-vous le plus apprécié ?</label><textarea id="apprecie"></textarea></div>
+      <div class="champ"><label for="ameliorer">Que pourrais-je améliorer ?</label><textarea id="ameliorer"></textarea></div>
+      <div class="champ"><label for="souhait">Une prestation que vous aimeriez voir ?</label><input id="souhait"></div>
+
+      <label class="case"><input type="checkbox" id="publier"> J'accepte que mon avis soit publié sur le site, avec mon prénom et l'initiale de mon nom.</label>
+      <div class="champ publique" id="bloc-public" hidden>
+        <label for="texte">Votre avis public</label>
+        <textarea id="texte" placeholder="Quelques mots pour les futures clientes"></textarea>
+        <p class="erreur" id="err-texte" hidden>Écrivez quelques mots pour votre avis public.</p>
+      </div>
+      <input class="piege" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="btn btn-plein" type="submit" id="envoyer">Envoyer mon avis</button>
+      <p class="statut" id="statut" role="status" aria-live="polite"></p>
+    </form>
+    <div class="merci" id="merci" hidden tabindex="-1">
+      <h3>Merci !</h3>
+      <p>Votre avis est bien arrivé. Il m'aide beaucoup à m'améliorer.</p>
+      <a class="btn btn-ligne" href="./">Retour au site</a>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const API = window.KELLY_API || "https://nails-by-kelly.samuel-mauviard.workers.dev";
+  const $ = id => document.getElementById(id);
+  const crit = [["accueil", "Accueil"], ["proprete", "Propreté et hygiène"], ["qualite", "Qualité de la prestation"], ["resultat", "Résultat final"], ["prix", "Rapport qualité / prix"]];
+  $("notes").innerHTML = crit.map(([k, l]) => `<fieldset class="note champ"><legend>${l}</legend><div class="etoiles">${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="${k}" id="${k}${n}" value="${n}"><label for="${k}${n}" title="${n} sur 5"><span aria-hidden="true">★</span><span class="piege">${n} sur 5</span></label>`).join("")}</div></fieldset>`).join("");
+  $("publier").addEventListener("change", e => { $("bloc-public").hidden = !e.target.checked; });
+  const rdv = new URLSearchParams(location.search).get("rdv") || "";
+
+  $("form-avis").addEventListener("submit", async e => {
+    e.preventDefault();
+    const notes = {};
+    for (const [k] of crit) { const c = document.querySelector(`input[name="${k}"]:checked`); if (c) notes[k] = Number(c.value); }
+    $("err-notes").hidden = Object.keys(notes).length > 0;
+    const publier = $("publier").checked, texte = $("texte").value.trim();
+    $("err-texte").hidden = !(publier && texte.length < 3);
+    if (!$("err-notes").hidden) { document.querySelector('input[name="accueil"]').focus(); return; }
+    if (!$("err-texte").hidden) { $("texte").focus(); return; }
+    const b = $("envoyer"); b.disabled = true; b.textContent = "Envoi…";
+    const data = { nom: $("nom").value.trim(), notes, apprecie: $("apprecie").value.trim(), ameliorer: $("ameliorer").value.trim(), souhait: $("souhait").value.trim(), publier, texte, rdv, site: $("site").value };
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(API + "/avis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: ctl.signal });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(j.error || "Erreur"), { status: r.status });
+      $("form-avis").hidden = true; $("merci").hidden = false; $("merci").focus();
+    } catch (err) {
+      if (err.status >= 400 && err.status < 500) $("statut").textContent = err.message;
+      else {
+        const corps = ["Mon avis sur Nails by Kelly", "", ...crit.map(([k, l]) => l + " : " + (notes[k] ? notes[k] + "/5" : "-")), "", "Le plus apprécié : " + data.apprecie, "À améliorer : " + data.ameliorer, "Prestation souhaitée : " + data.souhait, publier ? "\nAvis public (j'accepte qu'il soit publié) : " + texte : "", "", data.nom].join("\n");
+        $("statut").textContent = "Votre messagerie s'ouvre avec votre avis. Il ne reste qu'à l'envoyer à nailsbykelly04@gmail.com.";
+        location.href = "mailto:nailsbykelly04@gmail.com?subject=" + encodeURIComponent("Mon avis") + "&body=" + encodeURIComponent(corps);
+      }
+    } finally { b.disabled = false; b.textContent = "Envoyer mon avis"; }
+  });
+}
+</script>
+</body>
+</html>
