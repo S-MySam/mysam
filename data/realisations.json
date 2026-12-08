@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "titre": "Corolle, un site pour une fleuriste sur commande",
+    "univers": "commerces",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Exemple de démonstration : une fleuriste qui travaille sur commande et veut présenter ses compositions, prendre des demandes et se faire trouver.",
+    "action": "Un catalogue de bouquets, un simulateur de composition avec aperçu chiffré, les horaires du jour et les coordonnées. Toutes les données sont fictives.",
+    "image1": "assets/realisations/corolle.webp",
+    "lien": "https://my-sam.pro/exemples/corolle/",
+    "accord": true
+  }
+]
