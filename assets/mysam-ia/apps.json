@@ -97,5 +97,14 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "MySam Révise",
+    "description": "Collez votre cours : l’IA fabrique la fiche, les cartes de révision, le quiz, les exercices et les questions d’oral. Vos chapitres restent sur votre appareil.",
+    "visuel": "assets/mysam-ia/mysam-revise.webp",
+    "lien": "ia/mysam-revise/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
   }
 ]
