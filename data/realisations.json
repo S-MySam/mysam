@@ -10,5 +10,17 @@
     "image1": "assets/realisations/corolle.webp",
     "lien": "https://my-sam.pro/exemples/corolle/",
     "accord": true
+  },
+  {
+    "titre": "L'Atelier Marcel, un site de barbier avec réservation en ligne",
+    "univers": "commerces",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Exemple de démonstration : un barbier de quartier qui veut présenter ses tarifs et ses horaires, et laisser ses clients réserver sans téléphoner.",
+    "action": "Un parcours de réservation en quatre étapes (prestation, barbier, créneau, coordonnées), les horaires du jour et un rappel dans l'agenda. Salon, coordonnées et tarifs sont fictifs, rien n'est enregistré.",
+    "image1": "assets/realisations/barbier.webp",
+    "lien": "https://my-sam.pro/exemples/barbier/",
+    "accord": true
   }
 ]

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Atelier Marcel · Exemple fictif de site de barbier · MySam</title>
+<meta name="description" content="Exemple fictif réalisé par MySam : site de barbier avec réservation en ligne. Salon, coordonnées et avis imaginaires.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.demo-chip{position:fixed;left:12px;bottom:12px;z-index:60;background:#3B1F6B;color:#fff;font:600 13px/1.2 'Instrument Sans',system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(20,18,16,.25)}
+.demo-chip:hover,.demo-chip:focus-visible{background:#5A2FA3}
+@media (max-width:959px){.demo-chip{bottom:76px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#reserver">Aller à la réservation</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="L'Atelier Marcel, retour en haut">L'Atelier Marcel</a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="#equipe"><span>L'équipe</span></a>
+      <a href="#venir"><span>Venir au salon</span></a>
+      <a class="tel num" href="#reserver"><span>01 00 00 00 00</span></a>
+      <a class="btn" href="#reserver" data-book-top>Réserver</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><span></span><b class="sr">Menu</b></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#reserver">Réserver</a>
+  <a href="#equipe">L'équipe</a>
+  <a href="#venir">Venir au salon</a>
+  <a class="sheet-tel num" href="#reserver">Appeler le 01 00 00 00 00</a>
+</div>
+
+<main id="main">
+  <section class="hero" id="reserver" aria-label="Réservation" data-enter>
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div class="intro">
+          <p class="status" id="status"><i></i><span>Du lundi au samedi, 10h30 – 19h30</span></p>
+          <h1>Barbier de quartier, exemple fictif</h1>
+          <p class="lead">Coupes, barbe et soins du visage, par Marcel et Léo. Choisissez la prestation, le barbier et l'heure&nbsp;: c'est réservé en une minute.</p>
+          <p class="facts">
+            <span>Site d'exemple, aucun rendez-vous réel</span>
+            <span>Réservation en mode démonstration</span>
+          </p>
+        </div>
+        <figure class="sign">
+          <svg viewBox="0 0 800 664" role="img" aria-label="Enseigne fictive de L'Atelier Marcel" style="width:100%;height:100%;display:block">
+            <rect width="800" height="664" fill="#1b1714"/>
+            <circle cx="400" cy="300" r="170" fill="none" stroke="#C9974A" stroke-width="6"/>
+            <circle cx="400" cy="300" r="150" fill="none" stroke="#C9974A" stroke-width="1.5" opacity=".6"/>
+            <text x="400" y="352" text-anchor="middle" font-family="Gloock, serif" font-size="170" fill="#C9974A">M</text>
+            <text x="400" y="560" text-anchor="middle" font-family="Gloock, serif" font-size="58" fill="#F3F2EE">L'Atelier Marcel</text>
+            <text x="400" y="610" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="22" letter-spacing="8" fill="#C9974A">BARBIER</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="book" id="book" aria-labelledby="book-title">
+        <div class="book-head">
+          <h2 id="book-title">Réserver</h2>
+          <span class="step-no" id="step-no">Étape 1 sur 4</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="trail" id="trail"></div>
+        <div id="steps" aria-live="polite">
+          <div class="step" data-step="service">
+            <h3 class="step-title">Choisissez votre prestation</h3>
+            <div id="svc-list"><p class="group-label">La coupe</p><button type="button" class="svc" data-svc="coupe-tondeuse"><span class="n">Coupe tondeuse</span><span class="d">Nette et uniforme, à la tondeuse.</span><span class="p"><b>20&nbsp;€</b><small>20&nbsp;min</small></span></button><button type="button" class="svc" data-svc="coupe-coiffage"><span class="n">Coupe + coiffage</span><span class="d">Coupe sur mesure, dégradé précis et finitions.</span><span class="p"><b>25&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="coupe-ciseaux"><span class="n">Coupe 100 % ciseaux</span><span class="d">Entièrement réalisée aux ciseaux.</span><span class="p"><b>30&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="etudiant-ciseaux"><span class="n">Coupe étudiant 100 % ciseaux</span><span class="d">Entièrement aux ciseaux, tarif étudiant.</span><span class="p"><b>25&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="etudiant-coiffage"><span class="n">Coupe étudiant + coiffage</span><span class="d">Coupe tendance, coiffage et finitions.</span><span class="p"><b>20&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="enfant"><span class="n">Coupe enfant (moins de 12 ans)</span><span class="d">Adaptée aux enfants, avec finitions.</span><span class="p"><b>18&nbsp;€</b><small>30&nbsp;min</small></span></button>
+<p class="group-label">La barbe</p><button type="button" class="svc" data-svc="taille-barbe"><span class="n">Taille de barbe</span><span class="d">Contours nets, longueur maîtrisée.</span><span class="p"><b>15&nbsp;€</b><small>20&nbsp;min</small></span></button><button type="button" class="svc" data-svc="barbe-serviette"><span class="n">Entretien de barbe + serviette chaude</span><span class="d">Contours précis, puis serviette chaude.</span><span class="p"><b>20&nbsp;€</b><small>25&nbsp;min</small></span></button>
+<p class="group-label">Coupe et barbe</p><button type="button" class="svc" data-svc="coupe-barbe"><span class="n">Coupe-coiffage + taille de barbe</span><span class="d">La coupe et la barbe en un seul passage.</span><span class="p"><b>35&nbsp;€</b><small>40&nbsp;min</small></span></button><button type="button" class="svc" data-svc="ciseaux-barbe"><span class="n">Coupe 100 % ciseaux + taille de barbe</span><span class="d">Coupe aux ciseaux et barbe taillée.</span><span class="p"><b>40&nbsp;€</b><small>45&nbsp;min</small></span></button><button type="button" class="svc" data-svc="rituel"><span class="n">Rituel coupe, barbe et serviette chaude</span><span class="d">Coupe-coiffage, taille de barbe, serviette chaude.</span><span class="p"><b>49&nbsp;€</b><small>55&nbsp;min</small></span></button>
+<p class="group-label">Soins du visage</p><button type="button" class="svc" data-svc="soin-visage"><span class="n">Soin du visage complet</span><span class="d">Nettoyage et soin pour une peau nette.</span><span class="p"><b>30&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="epilation-visage"><span class="n">Épilation complète du visage</span><span class="d">Oreilles, nez et pommettes.</span><span class="p"><b>20&nbsp;€</b><small>30&nbsp;min</small></span></button><button type="button" class="svc" data-svc="epilation-fil"><span class="n">Épilation au fil</span><span class="p"><b>8&nbsp;€</b><small>10&nbsp;min</small></span></button></div>
+          </div>
+        </div>
+        <noscript><p class="alert info">Pour réserver, activez JavaScript ou appelez le salon au 01&nbsp;00&nbsp;00&nbsp;00&nbsp;00.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="equipe" aria-labelledby="equipe-title">
+    <div class="wrap">
+      <div class="team-head">
+        <h2 id="equipe-title">Marcel et Léo, vos barbiers</h2>
+        <p class="lead">Deux fauteuils, deux barbiers. Vous choisissez le vôtre au moment de réserver, ou vous prenez le premier qui se libère.</p>
+      </div>
+      <div class="barbers">
+        <div class="barber">
+          <h3>Marcel</h3>
+          <a class="link-arrow" href="#reserver" data-pick-barber="marcel">Réserver<span class="sr"> avec Marcel</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="barber">
+          <h3>Léo</h3>
+          <a class="link-arrow" href="#reserver" data-pick-barber="leo">Réserver<span class="sr"> avec Léo</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="venir" aria-labelledby="venir-title">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 id="venir-title">Venir au salon</h2>
+        <p class="type-moment">12 rue de l'Exemple, ville imaginaire</p>
+      </div>
+      <div class="visit-info">
+        <div>
+          <h3>Horaires</h3>
+          <table class="hours" id="hours">
+            <tbody>
+              <tr data-d="1"><th scope="row">Lundi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="2"><th scope="row">Mardi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="3"><th scope="row">Mercredi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="4"><th scope="row">Jeudi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="5"><th scope="row">Vendredi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="6"><th scope="row">Samedi</th><td>10h30 – 19h30</td></tr>
+              <tr data-d="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Téléphone</h3>
+          <a class="big-tel" href="#reserver">01 00 00 00 00</a>
+        </div>
+        <p><strong>Un empêchement&nbsp;?</strong> Annulez avec le lien reçu par SMS, jusqu'à 2&nbsp;h avant. Plus tard, appelez le salon.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top">L'Atelier Marcel</a>
+      <p class="muted" style="margin-top:6px">Salon imaginaire</p>
+    </div>
+    <div>
+      <p>12 rue de l'Exemple, ville imaginaire</p>
+      <p style="margin-top:6px"><a class="link num" href="#reserver">01 00 00 00 00</a></p>
+      <p class="muted" style="margin-top:6px">Lundi – samedi, 10h30 – 19h30</p>
+    </div>
+    <div>
+      <nav aria-label="Informations">
+        <a href="info.html">À propos de cet exemple</a>
+      </nav>
+      <p class="muted" style="margin-top:10px;font-size:14px">Exemple fictif réalisé par <a class="link" href="../../realisations.html">MySam</a>. Aucun cookie.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar" id="actionbar" aria-hidden="true">
+  <a class="btn ghost" href="#reserver" tabindex="-1">Appeler</a>
+  <a class="btn" href="#reserver" tabindex="-1">Réserver</a>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/booking.js" defer></script>
+<a class="demo-chip" href="../../realisations.html">Exemple fictif MySam · retour aux réalisations</a>
+</body>
+</html>
