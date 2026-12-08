@@ -79,5 +79,14 @@
     "bouton": "ouvrir",
     "version": "v1",
     "statut": "En test"
+  },
+  {
+    "nom": "Better Me",
+    "description": "Transformez vos habitudes en quêtes : discipline, sport, nutrition, mental. Gagnez de l’expérience, montez de niveau. Vos données restent sur votre appareil.",
+    "visuel": "assets/mysam-ia/better-me.webp",
+    "lien": "ia/better-me/",
+    "bouton": "ouvrir",
+    "version": "v1",
+    "statut": "En test"
   }
 ]
