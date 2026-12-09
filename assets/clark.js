@@ -96,15 +96,15 @@
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + SYMBOL + "</svg>" +
     '<div class="clark-wrap" id="clark-wrap">' +
       '<div class="clark-thread"></div>' +
-      '<div class="clark-icon" id="clark-btn" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-controls="clark-modal" aria-label="Ouvrir Clark, le guide MySam">' +
+      '<div class="clark-icon" id="clark-btn" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-controls="clark-modal" aria-label="Ouvrir Clark, guide du site">' +
         '<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><use href="#clark-sp"/></svg>' +
       "</div>" +
-      '<div class="clark-badge" aria-hidden="true">Clark</div>' +
+      '<div class="clark-badge" aria-hidden="true">Clark, guide du site</div>' +
     "</div>" +
-    '<div class="clark-modal" id="clark-modal" role="dialog" aria-label="Clark, le guide MySam">' +
+    '<div class="clark-modal" id="clark-modal" role="dialog" aria-label="Clark, guide du site">' +
       '<div class="clark-mhead">' +
         '<div class="clark-mhead-ico"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><use href="#clark-sp"/></svg></div>' +
-        '<div><h3>Clark</h3><p><span class="clark-online"></span>Guide MySam — en ligne</p></div>' +
+        '<div><h3>Clark, guide du site</h3><p><span class="clark-online"></span>Je vous guide — en ligne</p></div>' +
         '<button class="clark-mclose" id="clark-close" type="button" aria-label="Fermer Clark">&#10005;</button>' +
       "</div>" +
       '<div class="clark-msgs" id="clark-msgs" aria-live="polite"></div>' +
@@ -373,7 +373,7 @@
     if (!started) {
       started = true;
       if (state.log.length) { state.log.forEach(render); }
-      else say("Bonjour, je suis Clark, le guide MySam. Posez votre question avec vos mots ou choisissez ci-dessous.");
+      else say("Bonjour, je suis Clark, le guide du site. Posez votre question avec vos mots ou choisissez ci-dessous.");
       showChips();
       scroll();
     }
