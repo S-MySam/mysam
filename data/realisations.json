@@ -22,5 +22,65 @@
     "image1": "assets/realisations/barbier.webp",
     "lien": "https://my-sam.pro/exemples/barbier/",
     "accord": true
+  },
+  {
+    "titre": "Brévant Usinage, un site carrière où l'on vit la journée du métier avant de postuler",
+    "univers": "entreprises",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Exemple de démonstration : une PME industrielle qui reçoit peu de candidatures et perd des recrues dès les premières semaines, parce que le poste ne correspond pas à ce qu'elles imaginaient.",
+    "action": "Le candidat choisit un métier et vit sa journée heure par heure, avec une question à chaque étape. À la fin : horaires, salaire, ce qui est dur et ce qui est bien, puis une candidature sans CV. Entreprise et chiffres fictifs, rien n'est envoyé.",
+    "image1": "assets/realisations/vis-ma-journee.webp",
+    "lien": "https://my-sam.pro/exemples/vis-ma-journee/",
+    "accord": true
+  },
+  {
+    "titre": "Cas fictif RH : un entrepôt qui perdait la moitié de ses recrues avant 6 mois",
+    "univers": "entreprises",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Cas fictif pour montrer la méthode : 41 % de turnover et 22 ruptures de période d'essai en un an dans une plateforme logistique de 120 personnes.",
+    "action": "Équipe projet RH, analyse des départs par équipe et par canal, stay interviews, puis un plan d'action avec porteurs et indicateurs : annonce honnête, immersion avant signature, parrainage, points à J+7, J+21 et J+45.",
+    "image1": "assets/realisations/cas-turnover.webp",
+    "lien": "https://my-sam.pro/exemples/cas-rh/turnover.html",
+    "accord": true
+  },
+  {
+    "titre": "Cas fictif RH : des salariés qui ne voyaient pas d'avenir en interne",
+    "univers": "entreprises",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Cas fictif pour montrer la méthode : un réseau de 9 agences où 64 % des postes d'encadrement partaient en externe et où les 3-5 ans d'ancienneté démissionnaient.",
+    "action": "Ateliers métiers, entretiens, carte des métiers et des passerelles, bourse des postes interne, entretiens carrière et parcours certifiant du comptoir vers le commercial.",
+    "image1": "assets/realisations/cas-carriere.webp",
+    "lien": "https://my-sam.pro/exemples/cas-rh/carriere.html",
+    "accord": true
+  },
+  {
+    "titre": "Cas fictif RH : une PME industrielle qui ne recevait plus de candidatures",
+    "univers": "entreprises",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Cas fictif pour montrer la méthode : 7 postes ouverts depuis plus de 4 mois, 3 candidatures par mois pour un soudeur et 19 jours pour répondre à un candidat.",
+    "action": "Audit des annonces et candidature mystère, annonces réécrites avec salaire et vraie journée, réponse sous 48 h, ambassadeurs internes, relations avec les lycées pro et CFA.",
+    "image1": "assets/realisations/cas-candidatures.webp",
+    "lien": "https://my-sam.pro/exemples/cas-rh/candidatures.html",
+    "accord": true
+  },
+  {
+    "titre": "Cas fictif RH : un cabinet où un nouvel arrivant sur trois partait dans l'année",
+    "univers": "entreprises",
+    "client": "Exemple fictif",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Cas fictif pour montrer la méthode : 6 semaines de silence entre la signature et l'arrivée, des postes pas prêts le premier jour, des départs concentrés sur la saison fiscale.",
+    "action": "Parcours d'intégration de 90 jours co-construit avec des recrues récentes : contacts avant l'arrivée, parrain, rapport d'étonnement à J+30, points d'étape et bilan à J+90.",
+    "image1": "assets/realisations/cas-integration.webp",
+    "lien": "https://my-sam.pro/exemples/cas-rh/integration.html",
+    "accord": true
   }
 ]

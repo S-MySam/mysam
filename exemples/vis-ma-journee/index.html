@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brévant Usinage · Vis ma journée · Exemple fictif MySam</title>
+<meta name="description" content="Exemple fictif réalisé par MySam : un site carrière où l'on vit la journée d'un métier avant de postuler. Entreprise, chiffres et personnes inventés.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314161A'/%3E%3Cpath d='M9 8h8a5 5 0 0 1 0 10H9zM9 18h9a5 5 0 0 1 0 10H9z' fill='none' stroke='%23F2B705' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161A;--ink2:#2A2D33;--paper:#F4F2ED;--line:#D9D5CC;--mut:#5E6168;--amb:#F2B705;--amb2:#D99E00;--ok:#2F7D4F;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px;border-radius:6px}
+
+/* bandeau démo */
+.demo{background:#3B1F6B;color:#fff;font-size:.85rem;text-align:center;padding:8px 16px}
+.demo a{color:#fff;font-weight:700}
+
+header{position:sticky;top:0;z-index:30;background:rgba(20,22,26,.96);color:#fff;backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:28px;height:28px}
+header nav{display:flex;gap:6px;align-items:center}
+header nav a{text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:8px;color:#D8DAE0}
+header nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+header nav .cta{background:var(--amb);color:var(--ink);font-weight:700}
+header nav .cta:hover{background:#FFC929;color:var(--ink)}
+@media(max-width:700px){header nav a:not(.cta){display:none}}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);font-weight:700}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--amb);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--amb)}
+.hero p.lead{font-size:1.12rem;color:#C9CCD3;max-width:46ch}
+.hero .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font:700 1rem/1 Archivo,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-a{background:var(--amb);color:var(--ink)}.btn-a:hover{background:#FFC929}
+.btn-g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #4A4E57}.btn-g:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.clock{background:var(--ink2);border:1px solid #33373F;border-radius:20px;padding:24px;display:grid;gap:14px}
+.clock .t{font-size:3.2rem;font-weight:700;color:var(--amb);line-height:1}
+.clock ul{list-style:none;display:grid;gap:10px}
+.clock li{display:grid;grid-template-columns:58px 1fr;gap:12px;font-size:.95rem;color:#C9CCD3;padding-top:10px;border-top:1px solid #33373F}
+.clock li b{color:#fff;font-weight:500}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding:44px 0 52px}}
+
+/* chiffres */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:26px 20px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+.facts span{color:var(--mut);font-size:.92rem}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section.blk{padding:72px 0}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);letter-spacing:-.02em;line-height:1.1;font-weight:800;margin-bottom:10px}
+.sub{color:var(--mut);max-width:58ch;margin-bottom:32px;font-size:1.05rem}
+
+/* choix métier */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.job{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.job:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,22,26,.08)}
+.job:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.job .ic{width:44px;height:44px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.job .ic svg{width:24px;height:24px;stroke:var(--amb);fill:none;stroke-width:1.6}
+.job h3{font-size:1.2rem;font-weight:800}
+.job p{color:var(--mut);font-size:.95rem}
+.job .meta{display:flex;gap:8px;flex-wrap:wrap}
+.job .meta span{font-size:.78rem;font-weight:700;background:var(--paper);border-radius:999px;padding:4px 10px}
+.job .go{font-weight:700;margin-top:4px}
+@media(max-width:860px){.jobs{grid-template-columns:1fr}}
+
+/* simulateur */
+#sim{display:none;background:var(--ink);color:#fff;padding:56px 0 64px}
+#sim.on{display:block}
+.simhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.simhead h2{margin:0}
+.simhead button{all:unset;cursor:pointer;color:#C9CCD3;font-size:.92rem;text-decoration:underline;text-underline-offset:3px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:28px}
+.bar i{height:6px;border-radius:3px;background:#33373F;transition:background .3s}
+.bar i.on{background:var(--amb)}
+.scene{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+.scene .hr{font-size:3.6rem;font-weight:700;color:var(--amb);line-height:1}
+.scene .where{color:#9DA1AA;font-size:.9rem;margin-top:8px}
+.scene h3{font-size:1.6rem;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
+.scene .txt{color:#D8DAE0;font-size:1.05rem;max-width:62ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.tools span{font-size:.82rem;border:1px solid #444851;border-radius:999px;padding:4px 10px;color:#C9CCD3}
+.q{background:var(--ink2);border:1px solid #33373F;border-radius:var(--r);padding:20px}
+.q p.ask{font-weight:700;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #444851;border-radius:10px;padding:14px 16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#fff}
+.opt:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--amb);background:rgba(242,183,5,.08)}
+.fb{margin-top:14px;padding-left:14px;border-left:3px solid var(--amb);color:#E4E6EA;display:none}
+.fb.on{display:block;animation:in .3s ease}
+.fb b{color:var(--amb)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nav2{display:flex;justify-content:space-between;margin-top:24px;gap:12px}
+.nav2 .btn[disabled]{opacity:.35;cursor:default}
+.scene-wrap{animation:in .35s ease}
+@media(max-width:760px){.scene{grid-template-columns:1fr;gap:12px}.scene .hr{font-size:2.6rem}}
+
+/* bilan */
+.end{display:none}
+.end.on{display:block;animation:in .35s ease}
+.end h3{font-size:1.8rem;margin-bottom:10px}
+.truth{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 28px}
+.truth div{background:var(--ink2);border:1px solid #33373F;border-radius:12px;padding:16px}
+.truth dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#9DA1AA;margin-bottom:4px}
+.truth dd{color:#fff}
+@media(max-width:640px){.truth{grid-template-columns:1fr}}
+
+/* postuler */
+.apply{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.steps{list-style:none;counter-reset:s;display:grid;gap:16px;margin-top:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--amb);display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:.95rem}
+form{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px}
+label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+input,select{font:500 1rem Archivo,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:.85rem;color:var(--mut)}
+.ok{display:none;background:#E7F3EC;border:1.5px solid #B9DCC6;color:#1E5233;border-radius:12px;padding:16px}
+.ok.on{display:block}
+@media(max-width:860px){.apply{grid-template-columns:1fr}}
+
+/* témoignages */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.voice{background:#fff;border-radius:var(--r);padding:22px;border:1.5px solid var(--line)}
+.voice p{font-size:1.02rem}
+.voice footer{margin-top:14px;font-size:.88rem;color:var(--mut)}
+.voice footer b{color:var(--ink)}
+@media(max-width:860px){.voices{grid-template-columns:1fr}}
+
+footer.site{background:var(--ink);color:#9DA1AA;padding:36px 0;font-size:.9rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer.site a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Exemple fictif réalisé par MySam : entreprise, chiffres et personnes inventés. <a href="info.html">En savoir plus</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Brévant Usinage, haut de page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2A2D33"/><path d="M9 8h8a5 5 0 0 1 0 10H9zM9 18h9a5 5 0 0 1 0 10H9z" fill="none" stroke="#F2B705" stroke-width="3"/></svg>
+      Brévant Usinage
+    </a>
+    <nav aria-label="Menu">
+      <a href="#metiers">Les métiers</a>
+      <a href="#equipe">L'équipe</a>
+      <a class="cta" href="#postuler">Postuler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kick"><i></i>4 postes ouverts à l'atelier</span>
+        <h1>Avant de postuler, <em>vis une journée</em> chez nous.</h1>
+        <p class="lead">Choisis un métier. On te fait vivre sa journée heure par heure, avec les vrais moments, les bons et les moins drôles. Si ça te parle, tu postules en deux minutes, sans CV.</p>
+        <div class="btns">
+          <a class="btn btn-a" href="#metiers">Choisir un métier</a>
+          <a class="btn btn-g" href="#postuler">Postuler directement</a>
+        </div>
+      </div>
+      <div class="clock" aria-label="Aperçu d'une journée d'opérateur">
+        <span class="t mono" id="liveclock">06:00</span>
+        <ul>
+          <li><span class="mono">06:00</span><b>Passage de consignes avec l'équipe de nuit</b></li>
+          <li><span class="mono">08:30</span><b>Premier contrôle de pièces au micromètre</b></li>
+          <li><span class="mono">11:00</span><b>Changement de série sur la machine 4</b></li>
+          <li><span class="mono">13:45</span><b>Fin de poste, tu rentres avant 14 h 30</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts wrap" style="padding:0">
+    <div><b>72</b><span>personnes à l'atelier</span></div>
+    <div><b>2×8</b><span>horaires, pas de nuit pour les nouveaux</span></div>
+    <div><b>6 sem.</b><span>de formation avec un tuteur</span></div>
+    <div><b>9 sur 10</b><span>encore là après un an</span></div>
+  </div>
+
+  <section class="blk" id="metiers">
+    <div class="wrap">
+      <h2>Quel métier tu veux essayer&nbsp;?</h2>
+      <p class="sub">Cinq moments d'une vraie journée. À chaque étape on te demande ce que tu ferais. Pas de bonne ou mauvaise réponse, juste comment ça se passe ici.</p>
+      <div class="jobs" id="jobs"></div>
+    </div>
+  </section>
+
+  <section id="sim" aria-live="polite">
+    <div class="wrap">
+      <div class="simhead">
+        <div><span class="kick" id="simkick"></span><h2 id="simtitle"></h2></div>
+        <button type="button" id="change">Changer de métier</button>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="stage"></div>
+      <div class="end" id="end"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="equipe" style="background:#EAE7E0">
+    <div class="wrap">
+      <h2>Ce qu'en disent ceux qui y sont</h2>
+      <p class="sub">Trois personnes de l'atelier, trois parcours différents.</p>
+      <div class="voices">
+        <article class="voice"><p>«&nbsp;Je venais de la grande distribution. Les trois premières semaines j'avais toujours Karim à côté de moi. On ne m'a pas lâché seul sur une machine avant que je sois prêt.&nbsp;»</p><footer><b>Nadia, 31 ans</b> · opératrice CN depuis 2 ans</footer></article>
+        <article class="voice"><p>«&nbsp;Ce que j'aime c'est les pannes. Personne ne sait ce qui va arriver dans la journée. Et quand la machine repart c'est toi qui l'as fait repartir.&nbsp;»</p><footer><b>Théo, 24 ans</b> · technicien maintenance, ex-alternant</footer></article>
+        <article class="voice"><p>«&nbsp;Je suis entré opérateur. Aujourd'hui je contrôle les pièces qui partent chez les clients. Ça s'est fait parce que j'ai demandé, et qu'on m'a formé.&nbsp;»</p><footer><b>Jérôme, 45 ans</b> · contrôleur qualité, 12 ans de maison</footer></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="postuler">
+    <div class="wrap apply">
+      <div>
+        <h2>Postuler sans CV</h2>
+        <p class="sub" style="margin-bottom:0">On ne te demande pas de lettre. On veut juste se rencontrer.</p>
+        <ol class="steps">
+          <li><div><b>Tu laisses ton prénom et ton numéro</b><span>Deux minutes, pas plus.</span></div></li>
+          <li><div><b>On t'appelle sous 48 h</b><span>Un échange de 10 minutes avec Sophie, qui s'occupe des recrutements.</span></div></li>
+          <li><div><b>Tu viens visiter l'atelier</b><span>Un samedi matin, avec la personne qui sera ton tuteur.</span></div></li>
+          <li><div><b>Réponse sous 7 jours</b><span>Oui ou non, mais toujours une réponse.</span></div></li>
+        </ol>
+      </div>
+      <form id="form" novalidate>
+        <label>Ton prénom<input name="p" autocomplete="given-name" required></label>
+        <label>Ton téléphone<input name="t" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label>Le métier qui t'intéresse
+          <select name="m" id="msel">
+            <option value="">Je ne sais pas encore</option>
+          </select>
+        </label>
+        <p class="hint">Démonstration : rien n'est envoyé, rien n'est enregistré.</p>
+        <button class="btn btn-a" type="submit" style="justify-self:start">Je veux être rappelé</button>
+        <div class="ok" id="ok" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Brévant Usinage n'existe pas. Site d'exemple conçu par MySam.</span>
+    <span><a href="info.html">À propos de cet exemple</a> · <a href="../../realisations.html">Autres réalisations</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+var ICONS={
+  cn:'<path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M12 13v3"/><circle cx="12" cy="13" r="1.4"/>',
+  mt:'<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  qc:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-3.5"/>'
+};
+var JOBS=[
+ {id:"cn",nom:"Opérateur·rice commande numérique",court:"Opérateur CN",pitch:"Tu règles et tu surveilles les machines qui usinent des pièces pour l'aéronautique et le médical.",meta:["Débutant accepté","2×8"],
+  verite:[["Horaires","6 h – 13 h 45 ou 13 h 45 – 21 h 30, une semaine sur deux"],["Salaire (fictif)","2 050 € brut au départ + prime d'équipe"],["Ce qui est dur","Debout toute la journée, et la concentration quand une série est longue"],["Ce qui est bien","Tu vois la pièce finie sortir de ta machine"]],
+  etapes:[
+   {h:"06:00",ou:"Bureau d'atelier",t:"Le passage de consignes",x:"L'équipe de nuit te dit ce qui s'est passé : la machine 4 a eu une alarme vers 3 h, une série de 200 pièces est en cours. Tu notes, tu poses tes questions, tu enfiles tes chaussures de sécu.",o:["Tableau de consignes","Chaussures de sécurité"],q:"Le collègue de nuit est pressé de partir. Tu fais quoi ?",r:[["Je le laisse filer, je lirai le cahier","Ici on prend les 5 minutes. Le cahier ne dit pas tout, et une alarme mal comprise peut faire 200 pièces à jeter."],["Je lui demande de me montrer l'alarme","C'est ce que fait l'équipe. Il reste 5 minutes de plus et c'est prévu dans son temps de travail."]]},
+   {h:"08:30",ou:"Machine 4",t:"Le premier contrôle",x:"Toutes les 20 pièces tu en prends une et tu la mesures. Au micromètre, au centième de millimètre. Si la cote dérive, tu corriges le programme.",o:["Micromètre","Pupitre de la machine","Fiche de contrôle"],q:"La cote est à la limite mais encore bonne. Tu fais quoi ?",r:[["Je continue, c'est dans la tolérance","Elle est bonne, mais elle va continuer à dériver. Les anciens corrigent avant que ça sorte de la tolérance."],["J'appelle mon tuteur pour corriger","Les premières semaines c'est exactement ça. Après tu le feras seul, en deux minutes."]]},
+   {h:"10:00",ou:"Salle de pause",t:"La pause",x:"20 minutes. Café, discussions sur le match d'hier. Le chef d'équipe passe dire qu'une commande urgente arrive à 11 h.",o:["Café offert"],q:"On te propose de rejoindre l'équipe de foot du vendredi.",r:[["Pourquoi pas","L'équipe joue contre la boîte d'à côté une fois par mois. Pas obligatoire, mais c'est là que tu connais les gens des autres équipes."],["Pas pour moi","Aucun souci. Il y a aussi le repas d'équipe tous les deux mois, sans ballon."]]},
+   {h:"11:00",ou:"Machine 4",t:"Le changement de série",x:"La commande urgente arrive. Il faut démonter l'outillage, en monter un autre, charger le nouveau programme et valider la première pièce. Ça prend 45 minutes quand tout va bien.",o:["Clés et outillage","Programme CN","Plan de la pièce"],q:"La première pièce n'est pas bonne. Tu fais quoi ?",r:[["Je relance, ça arrive","Avant de relancer on cherche pourquoi : outil mal serré, mauvais programme, matière différente. Relancer sans comprendre c'est risquer la deuxième."],["Je cherche ce qui a bougé","C'est le réflexe qu'on t'apprend pendant la formation. Tu n'es jamais seul pour ça le premier mois."]]},
+   {h:"13:45",ou:"Bureau d'atelier",t:"La fin de poste",x:"Tu remplis le cahier pour l'équipe d'après-midi, tu passes les consignes à ton tour. 14 h 30 tu es dehors. Le reste de la journée est à toi.",o:["Cahier de consignes"],q:"Ce qui te reste de cette journée ?",r:[["Le réglage, j'aime comprendre","Bon signe. Les opérateurs qui aiment régler évoluent souvent vers régleur ou programmeur, avec une formation payée par l'entreprise."],["Finir tôt","C'est réel et beaucoup de gens viennent pour ça. Une semaine sur deux tu finis tard, il faut le savoir aussi."]]}
+  ]},
+ {id:"mt",nom:"Technicien·ne de maintenance",court:"Technicien maintenance",pitch:"Tu répares les machines quand elles tombent en panne et tu fais en sorte qu'elles tombent en panne le moins possible.",meta:["Bac pro ou BTS","Journée"],
+  verite:[["Horaires","7 h 30 – 16 h 30, une semaine d'astreinte par mois"],["Salaire (fictif)","2 350 € brut au départ + prime d'astreinte"],["Ce qui est dur","La pression quand une machine bloque une commande"],["Ce qui est bien","Aucune journée ne ressemble à la précédente"]],
+  etapes:[
+   {h:"07:30",ou:"Atelier maintenance",t:"Le tour des machines",x:"Tu fais le tour de l'atelier avec le responsable. Bruits bizarres, fuites, alarmes de la nuit. Tu listes ce qui doit être fait aujourd'hui.",o:["Tablette de suivi","Lampe"],q:"Une machine fait un petit bruit nouveau, rien de grave en apparence.",r:[["Je note pour plus tard","Ici on note et on regarde dans la journée. Un petit bruit aujourd'hui c'est souvent une grosse panne dans deux semaines."],["Je regarde tout de suite","Bon réflexe, si rien d'urgent n'attend. Sinon tu le planifies dans la journée."]]},
+   {h:"09:00",ou:"Machine 2",t:"La maintenance préventive",x:"Vidange, graissage, contrôle des courroies. C'est la partie la moins spectaculaire, et celle qui évite les arrêts.",o:["Plan de maintenance","Graisseur","Clés"],q:"L'opérateur te demande de faire vite, il a une série à lancer.",r:[["Je saute deux points du plan","Non. On décale avec le chef d'équipe plutôt que de bâcler. C'est la règle ici et tout le monde la connaît."],["Je préviens le chef d'équipe","C'est le bon chemin. Il arbitre entre la série et la maintenance, ce n'est pas à toi de porter ça seul."]]},
+   {h:"11:15",ou:"Machine 6",t:"La panne",x:"La machine 6 s'arrête en pleine série. Alarme hydraulique. Une commande client doit partir ce soir.",o:["Schémas hydrauliques","Multimètre","Manomètre"],q:"Tu ne trouves pas la cause au bout de 30 minutes.",r:[["Je continue à chercher seul","Au-delà de 30 minutes on appelle un deuxième regard. Ici personne ne te le reprochera, c'est même demandé."],["J'appelle le responsable","C'est ce qu'il faut faire. Il arrive, et à deux vous trouvez souvent en 10 minutes."]]},
+   {h:"14:00",ou:"Bureau maintenance",t:"Le compte rendu",x:"La panne venait d'un capteur de pression. Tu notes ce que tu as fait, la pièce changée, le temps passé. Ça sert à prévoir les prochaines pannes.",o:["Logiciel de GMAO"],q:"Écrire des comptes rendus, ça te parle ?",r:[["Pas trop","Personne n'adore. Ici c'est cinq minutes sur tablette, avec des cases à cocher, pas des pavés."],["Oui j'aime garder une trace","Tant mieux. Les techniciens qui documentent bien deviennent souvent les référents de l'équipe."]]},
+   {h:"16:30",ou:"Vestiaire",t:"La fin de journée",x:"Tu passes la main à l'équipe d'après-midi. Cette semaine tu n'es pas d'astreinte, ton téléphone ne sonnera pas.",o:["Téléphone d'astreinte (une semaine par mois)"],q:"L'astreinte une semaine par mois, c'est un frein ?",r:[["Oui un peu","On en parle à la visite. Elle est payée, et les nouveaux ne la font pas avant 6 mois."],["Non ça va","Elle est rarement appelée : 3 fois en moyenne par semaine d'astreinte l'an dernier."]]}
+  ]},
+ {id:"qc",nom:"Contrôleur·se qualité",court:"Contrôleur qualité",pitch:"Tu vérifies que chaque pièce qui part chez un client est conforme. Tu es le dernier rempart.",meta:["Évolution interne possible","Journée"],
+  verite:[["Horaires","8 h – 16 h 30"],["Salaire (fictif)","2 250 € brut au départ"],["Ce qui est dur","Dire non à une livraison quand tout le monde attend"],["Ce qui est bien","Tu travailles avec tous les services"]],
+  etapes:[
+   {h:"08:00",ou:"Labo de contrôle",t:"Les pièces de la nuit",x:"Les échantillons de la nuit t'attendent. Tu les mesures sur la machine 3D et tu compares au plan.",o:["Machine de mesure 3D","Plans clients"],q:"Une pièce est hors tolérance de 2 centièmes.",r:[["Je la mets de côté et je continue","D'abord tu préviens l'atelier : si une pièce est hors cote, la série en cours l'est peut-être aussi."],["Je préviens l'atelier tout de suite","C'est le réflexe attendu. L'atelier contrôle la machine pendant que tu continues les mesures."]]},
+   {h:"10:00",ou:"Atelier",t:"L'enquête",x:"Tu vas voir l'opérateur. Ensemble vous trouvez : un outil usé plus vite que prévu. Tu notes la cause, il change l'outil.",o:["Fiche de non-conformité"],q:"L'opérateur se sent mis en cause.",r:[["Je lui explique que ce n'est pas contre lui","Oui, et tu le montres : ici on cherche la cause, pas un coupable. La fiche ne porte jamais de nom."],["Je laisse le chef d'équipe gérer","Tu peux l'impliquer, mais le lien direct avec les opérateurs fait partie du métier."]]},
+   {h:"12:00",ou:"Cantine",t:"Le déjeuner",x:"La cantine du site, subventionnée. Tu manges avec quelqu'un du commercial qui te parle d'un nouveau client exigeant.",o:["Repas à 3,50 €"],q:"Un nouveau client très exigeant, ça te fait quoi ?",r:[["Du stress","Normal. Pour les nouveaux clients on prépare les contrôles en équipe, tu n'es pas seul face au cahier des charges."],["Ça m'intéresse","Tant mieux : c'est souvent la qualité qui va visiter le client au démarrage."]]},
+   {h:"14:00",ou:"Expédition",t:"Le feu vert",x:"Une commande doit partir à 16 h. Tu valides le dossier de contrôle, tu signes. Sans ta signature, rien ne part.",o:["Dossier de contrôle","Tampon qualité"],q:"Il manque une mesure dans le dossier et le camion arrive.",r:[["Je signe, c'est un détail","Non. Tu fais la mesure, même si le camion attend 20 minutes. Ici on préfère un retard à un retour client."],["Je fais la mesure avant de signer","C'est exactement le métier. Et la direction te soutiendra si le commercial râle."]]},
+   {h:"16:30",ou:"Labo",t:"La fin de journée",x:"Tu mets à jour le tableau des non-conformités de la semaine. Vendredi tu le présenteras en 10 minutes à la réunion d'atelier.",o:["Tableau de suivi"],q:"Présenter devant l'atelier, ça te va ?",r:[["Ça me stresse","Les premières fois tu le fais avec la responsable qualité. Ce sont 10 minutes, devant des gens que tu connais."],["Pas de problème","Bien. C'est souvent comme ça que les contrôleurs deviennent animateurs qualité."]]}
+  ]}
+];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+$("#jobs").innerHTML=JOBS.map(function(j){
+  return '<button class="job" type="button" data-id="'+j.id+'"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[j.id]+'</svg></span><h3>'+esc(j.nom)+'</h3><p>'+esc(j.pitch)+'</p><span class="meta">'+j.meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join("")+'</span><span class="go">Vivre sa journée →</span></button>';
+}).join("");
+$("#msel").innerHTML+=JOBS.map(function(j){return '<option value="'+j.id+'">'+esc(j.court)+'</option>'}).join("");
+
+var cur=null,step=0,answers=[];
+function start(id){
+  cur=JOBS.filter(function(j){return j.id===id})[0];step=0;answers=[];
+  $("#sim").classList.add("on");$("#end").classList.remove("on");$("#stage").style.display="";
+  $("#simkick").textContent="Vis ma journée";$("#simtitle").textContent=cur.nom;
+  render();$("#sim").scrollIntoView({behavior:"smooth"});
+}
+function render(){
+  var e=cur.etapes[step];
+  [].forEach.call(document.querySelectorAll("#bar i"),function(b,i){b.classList.toggle("on",i<=step)});
+  var a=answers[step];
+  $("#stage").innerHTML='<div class="scene-wrap"><div class="scene"><div><div class="hr mono">'+e.h+'</div><div class="where">'+esc(e.ou)+' · étape '+(step+1)+'/5</div></div><div><h3>'+esc(e.t)+'</h3><p class="txt">'+esc(e.x)+'</p><div class="tools">'+e.o.map(function(o){return '<span>'+esc(o)+'</span>'}).join("")+'</div><div class="q"><p class="ask">'+esc(e.q)+'</p><div class="opts">'+e.r.map(function(r,i){return '<button class="opt" type="button" data-i="'+i+'" aria-pressed="'+(a===i)+'">'+esc(r[0])+'</button>'}).join("")+'</div><div class="fb'+(a!=null?' on':'')+'" id="fb">'+(a!=null?'<b>Chez nous :</b> '+esc(e.r[a][1]):'')+'</div></div><div class="nav2"><button class="btn btn-g" type="button" id="prev"'+(step===0?' disabled':'')+'>← Avant</button><button class="btn btn-a" type="button" id="next"'+(a==null?' disabled':'')+'>'+(step===4?'Voir le bilan':'Heure suivante →')+'</button></div></div></div></div>';
+  [].forEach.call(document.querySelectorAll(".opt"),function(b){b.addEventListener("click",function(){answers[step]=+b.getAttribute("data-i");render();})});
+  $("#prev").onclick=function(){if(step>0){step--;render();top()}};
+  $("#next").onclick=function(){if(answers[step]==null)return;if(step<4){step++;render()}else finish();top()};
+}
+function top(){var r=$("#sim").getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-60,behavior:"smooth"})}
+function finish(){
+  $("#stage").style.display="none";
+  [].forEach.call(document.querySelectorAll("#bar i"),function(b){b.classList.add("on")});
+  $("#end").innerHTML='<h3>Voilà, c\'était une journée de '+esc(cur.court.toLowerCase())+'.</h3><p class="txt" style="color:#D8DAE0;max-width:60ch">Avant de te décider, voici ce qu\'on dit à tout le monde en entretien. Le bon comme le moins bon.</p><dl class="truth">'+cur.verite.map(function(v){return '<div><dt>'+esc(v[0])+'</dt><dd>'+esc(v[1])+'</dd></div>'}).join("")+'</dl><div class="btns" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-a" href="#postuler" id="toapply">Ça me parle, je postule</a><button class="btn btn-g" type="button" id="other">Essayer un autre métier</button></div>';
+  $("#end").classList.add("on");
+  $("#toapply").onclick=function(){$("#msel").value=cur.id};
+  $("#other").onclick=function(){$("#metiers").scrollIntoView({behavior:"smooth"})};
+}
+[].forEach.call(document.querySelectorAll(".job"),function(b){b.addEventListener("click",function(){start(b.getAttribute("data-id"))})});
+$("#change").onclick=function(){$("#metiers").scrollIntoView({behavior:"smooth"})};
+
+$("#form").addEventListener("submit",function(e){
+  e.preventDefault();var p=this.p.value.trim(),t=this.t.value.trim();
+  var ok=$("#ok");
+  if(!p||t.replace(/\D/g,"").length<10){ok.style.cssText="display:block;background:#FBEDE7;border-color:#F0C4B2;color:#7A2E12";ok.textContent="Il manque ton prénom ou un numéro à 10 chiffres.";return}
+  ok.style.cssText="";ok.textContent="Merci "+p+". Dans la vraie vie, Sophie t'appellerait sous 48 h. Ici c'est une démonstration : rien n'a été envoyé.";ok.classList.add("on");this.reset();
+});
+
+// horloge du hero : défile une journée en boucle
+var cl=$("#liveclock"),m=360;
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(function(){m+=5;if(m>825)m=360;cl.textContent=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")},120)}
+})();
+</script>
+</body>
+</html>
