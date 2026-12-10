@@ -471,3 +471,25 @@ html.menu-ouvert .flottants { display: none; }
   .lp-bas { padding-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-photo img { transition: none; } }
+
+/* Téléphone : bouton « Mon espace » au milieu de l'en-tête */
+@media (max-width: 959px) {
+  .entete .wrap { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; }
+  .entete .logo { justify-self: start; }
+  .entete .entete-droite { display: contents; }
+  .entete .compte-lien { display: inline-flex; justify-self: center; flex-direction: column; gap: 0; min-height: 44px; padding: 2px 10px; font-size: 11.5px; font-weight: 600; line-height: 1.1; border-radius: 12px; }
+  .entete .compte-lien span { display: inline; }
+  .entete .compte-lien:hover { background: var(--pastel-2); }
+}
+@media (max-width: 380px) { .entete .compte-lien span { display: none; } }
+
+/* Photos des prestations : carrées, bords arrondis, plus grandes */
+.lp-photo { aspect-ratio: 1; border-radius: 18px; }
+.liste-prestas { gap: 22px 14px; }
+.presta-photo { aspect-ratio: 1; max-width: 460px; border-radius: 18px; margin-top: 16px; }
+.presta-photo img { aspect-ratio: 1; height: 100%; }
+.presta-photo.vide { aspect-ratio: 1; }
+@media (min-width: 720px) {
+  .liste-prestas { gap: 36px 24px; }
+  .presta-photo { max-width: 380px; }
+}

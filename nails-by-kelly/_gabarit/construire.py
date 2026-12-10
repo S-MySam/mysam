@@ -171,9 +171,22 @@ def remplacer_entete(fichier, cle):
     p.write_text(s)
 
 
+def versionner():
+    """Ajoute ?v=<empreinte> aux CSS et JS : un téléphone recharge le fichier dès qu'il change."""
+    import hashlib
+    for html in SITE.glob("*.html"):
+        s = html.read_text()
+        def v(m):
+            f = SITE / m.group(1)
+            return m.group(1) + ("?v=" + hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
+        s = re.sub(r'(assets/[\w-]+\.(?:css|js))(?:\?v=\w+)?', v, s)
+        html.write_text(s)
+
+
 if __name__ == "__main__":
     for args in PAGES:
         (SITE / args[0]).write_text(page(*args))
     for f, c in [("compte.html", "compte"), ("avis.html", "avis"), ("mentions-legales.html", "mentions")]:
         remplacer_entete(f, c)
+    versionner()
     print("Pages construites :", ", ".join(a[0] for a in PAGES), "+ en-têtes de compte, avis, mentions")
