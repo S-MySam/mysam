@@ -38,7 +38,7 @@ Si le sous-domaine workers.dev n'est pas `samuel-mauviard`, changer l'adresse da
 - Mails automatiques : compte Brevo gratuit, expéditeur validé (de préférence sur son nom de domaine), puis secrets `BREVO_API_KEY` et `EXPEDITEUR`.
 
 ## Tests
-Tests faits par Claude le 10 déc. 2026 (relais simulé en local) : 92 contrôles du relais et 38 du parcours navigateur passent : demandes, refus mineur et sans accord, photos, connexion, confirmation, mails, acompte, adresse, fin de rendez-vous, fidélité 5e/10e, parrainage, crédit, avis à valider, newsletter, réglages, pause des demandes, anti-spam, repli par mail sans relais.
+Tests faits par Claude le 10 déc. 2026 (relais simulé en local) : 102 contrôles du relais et 43 du parcours navigateur passent : demandes, refus mineur et sans accord, photos, connexion, confirmation, mails, acompte, adresse, fin de rendez-vous, fidélité 5e/10e, parrainage, crédit, avis à valider, newsletter, réglages, pause des demandes, anti-spam, repli par mail sans relais.
 
 ## Sécurité (10 déc. 2026)
 - Kelly change son mot de passe dans Réglages. Il est stocké haché ; l'ancien ne marche plus et les autres sessions sont coupées.
