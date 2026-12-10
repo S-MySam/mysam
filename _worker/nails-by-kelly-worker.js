@@ -432,7 +432,7 @@ async function preparerMail(env, rdvId, type) {
       + (c && c.code && !c.mdp ? `Votre espace cliente (rendez-vous et carte de fidélité) : ${siteUrl(env)}/compte.html\nVotre code pour créer votre compte : ${c.code}` : `Votre espace cliente (rendez-vous et carte de fidélité) : ${siteUrl(env)}/compte.html`) + sig;
   } else if (type === "adresse") {
     sujet = "Votre rendez-vous de demain : l'adresse";
-    texte = `Bonjour ${p},\n\nJe vous attends ${quand} pour : ${r.presta}.\n\nAdresse : ${env.ADRESSE || "(adresse à compléter)"}\n\nAccès : TEOR 1, 2 et 3, arrêt Pasteur. TEOR 4, arrêt Belges. Places de parking gratuites à proximité.\n\nUn empêchement ? Prévenez-moi dès que possible en répondant à ce mail.` + sig;
+    texte = `Bonjour ${p},\n\nJe vous attends ${quand} pour : ${r.presta}.\n\nAdresse : ${env.ADRESSE || "(adresse à compléter avant l'envoi)"}\n\nAccès : TEOR 1, 2 et 3, arrêt Pasteur. TEOR 4, arrêt Belges. Places de parking gratuites à proximité.\n\nUn empêchement ? Prévenez-moi dès que possible en répondant à ce mail.` + sig;
   } else if (type === "refus") {
     sujet = "Votre demande de rendez-vous";
     texte = `Bonjour ${p},\n\nMerci pour votre demande. Je n'ai malheureusement pas de place sur les créneaux proposés. Vous pouvez m'en proposer d'autres en répondant à ce mail.` + sig;
@@ -476,7 +476,7 @@ async function tachePlanifiee(env, maintenant) {
   for (const r of rdvs) {
     if (!r.date || !r.heure) continue;
     const debut = parisVersUtc(r.date, r.heure);
-    if (r.statut === "confirme" && !r.adresseEnvoyee && debut > maintenant && debut - maintenant <= 24 * 3600 * 1000) {
+    if (env.ADRESSE && r.statut === "confirme" && !r.adresseEnvoyee && debut > maintenant && debut - maintenant <= 24 * 3600 * 1000) {
       const m = await preparerMail(env, r.id, "adresse");
       try { await envoyer(env, m.to, m.nom, m.sujet, m.texte); r.adresseEnvoyee = true; envoyes++; } catch (e) {}
     }

@@ -332,7 +332,7 @@ function vReglages() {
     <div class="champ"><label>Message si les demandes sont fermées</label><input name="messageFermeture" value="${esc(r.messageFermeture)}" placeholder="Ex. : Je reprends les rendez-vous le 2 janvier"></div>
     <button class="btn btn-plein">Enregistrer</button></form>
   <div class="carte"><h3>Mails automatiques</h3><p class="ligne">${D.config.mailsAuto ? "Activés : l'adresse part toute seule 24 h avant et le questionnaire le lendemain." : "Pas encore activés. Les mails sont préparés ici : vous les envoyez depuis votre messagerie en un clic."}</p>
-  <p class="ligne">Adresse pour les clientes : ${D.config.adresse ? "réglée" : "<b>pas encore réglée (demandez à Sam)</b>"} · IBAN pour l'acompte : ${D.config.iban ? "réglé" : "<b>pas encore réglé (demandez à Sam)</b>"}</p></div>`;
+  <p class="ligne">Adresse : ${D.config.adresse ? "ajoutée automatiquement au mail" : "vous l'ajoutez vous-même dans le mail avant de l'envoyer"} · IBAN pour l'acompte : ${D.config.iban ? "réglé" : "<b>pas encore réglé (demandez à Sam)</b>"}</p></div>`;
 }
 
 /* ---------- photos (avec le jeton) ---------- */
