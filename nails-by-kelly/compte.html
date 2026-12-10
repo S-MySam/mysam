@@ -36,11 +36,35 @@
   .resume-carte { margin-top: 10px; color: var(--encre-2); }
 </style>
 </head>
-<body>
-<header class="entete ombre" id="entete">
+<body data-page="compte">
+<header class="entete" id="entete">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="Nails by Kelly, retour à l'accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
-    <a class="btn btn-plein" href="./#rendez-vous">Prendre rendez-vous</a>
+    <a class="logo" href="./" aria-label="Nails by Kelly, accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="prestations.html">Prestations</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="offres.html">Offres</a>
+      <a href="infos.html">Infos pratiques</a>
+    </nav>
+    <div class="entete-droite">
+      <a class="compte-lien" href="compte.html" aria-current="page" aria-label="Mon espace cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mon espace</span></a>
+      <a class="btn btn-plein btn-rdv" href="reserver.html">Réserver</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul class="menu-liens">
+      <li><a href="./">Accueil<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="prestations.html">Prestations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="realisations.html">Réalisations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="offres.html">Offres<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="infos.html">Infos pratiques<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="compte.html" aria-current="page">Mon espace cliente<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="menu-bas">
+      <a class="btn btn-plein" href="reserver.html">Prendre rendez-vous</a>
+      <a class="menu-insta" href="https://www.instagram.com/nails_by_kelly04/" target="_blank" rel="noopener">@nails_by_kelly04</a>
+    </div>
   </div>
 </header>
 <main class="page-texte" id="contenu">
@@ -62,7 +86,7 @@
           <p class="note">Mot de passe oublié ? Demandez un nouveau code à Kelly, puis utilisez « Créer mon compte » pour choisir un nouveau mot de passe.</p>
         </form>
         <form class="form" id="form-creer" novalidate hidden>
-          <p class="note">Pour créer votre compte, faites d'abord une <a href="./#rendez-vous">demande de rendez-vous</a>. Kelly vous envoie votre code personnel dans le mail qui confirme votre rendez-vous.</p>
+          <p class="note">Pour créer votre compte, faites d'abord une <a href="reserver.html">demande de rendez-vous</a>. Kelly vous envoie votre code personnel dans le mail qui confirme votre rendez-vous.</p>
           <div class="champ"><label for="n-email">E-mail utilisé pour votre rendez-vous</label><input id="n-email" type="email" autocomplete="email" inputmode="email" required></div>
           <div class="champ"><label for="n-code">Code personnel <span class="aide">(reçu dans le mail de confirmation de votre rendez-vous)</span></label><input id="n-code" autocomplete="one-time-code" autocapitalize="characters" maxlength="8" required></div>
           <div class="champ"><label for="n-mdp">Choisissez un mot de passe <span class="aide">(8 caractères au moins)</span></label><input id="n-mdp" type="password" autocomplete="new-password" minlength="8" required></div>
@@ -78,7 +102,7 @@
       <div class="section-moi" id="bloc-avantages" hidden><h2>Sur votre prochain rendez-vous</h2><div class="avantages-moi"><ul id="avantages"></ul></div></div>
       <div class="section-moi"><h2>Rendez-vous à venir</h2><div id="a-venir"></div></div>
       <div class="section-moi"><h2>Rendez-vous passés</h2><div id="passes"></div></div>
-      <div class="section-moi"><a class="btn btn-plein" href="./#rendez-vous">Prendre un nouveau rendez-vous</a></div>
+      <div class="section-moi"><a class="btn btn-plein" href="reserver.html">Prendre un nouveau rendez-vous</a></div>
     </section>
 
     <p id="chargement" class="vide">Chargement…</p>
@@ -86,5 +110,9 @@
 </main>
 <script src="assets/carte.js"></script>
 <script src="assets/compte.js"></script>
+<script src="assets/commun.js"></script>
+<div class="flottants">
+  <button class="flottant" id="vers-haut" type="button" aria-label="Revenir en haut de la page" title="Revenir en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
 </body>
 </html>

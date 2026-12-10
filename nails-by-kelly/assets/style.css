@@ -342,3 +342,124 @@ p { margin: 0; }
   .etapes-nav #suivant, .etapes-nav #envoyer { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .etape.entre, .etape.entre-retour { animation: none; } .presta-photo img { transition: none; } }
+
+/* ===== Site en plusieurs pages (déc. 2026) ===== */
+.fl { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; transition: transform .2s var(--ease); }
+a:hover > .fl { transform: translateX(3px); }
+
+/* En-tête : téléphone = logo + Réserver + menu ; ordinateur = liens */
+.entete .wrap { height: 64px; gap: 12px; }
+.entete .logo img { height: 42px; }
+.entete .compte-lien { display: none; }
+.nav a { position: relative; padding: 6px 0; }
+.nav a[aria-current="page"] { color: var(--sapin); font-weight: 600; }
+.nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sapin); border-radius: 2px; }
+.btn-rdv { min-height: 40px !important; padding: 0 16px !important; }
+.burger { position: relative; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 12px; cursor: pointer; display: grid; place-items: center; color: var(--sapin); }
+.burger:hover { background: var(--pastel-2); }
+.burger i { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s var(--ease), top .25s var(--ease); }
+.burger i:first-of-type { top: 17px; }
+.burger i:last-of-type { top: 25px; }
+.burger[aria-expanded="true"] i:first-of-type { top: 21px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] i:last-of-type { top: 21px; transform: rotate(-45deg); }
+.menu { position: fixed; inset: 64px 0 0; z-index: 19; background: var(--fond); padding: 8px 22px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; opacity: 0; transform: translateY(-8px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.menu.visible { opacity: 1; transform: none; }
+.menu-liens { list-style: none; margin: 0; padding: 0; }
+.menu-liens a { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--ligne); font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 600; color: var(--sapin); text-decoration: none; }
+.menu-liens a[aria-current="page"] { color: var(--encre-2); }
+.menu-liens .fl { width: 22px; height: 22px; }
+.menu-bas { display: grid; gap: 16px; padding-top: 24px; text-align: center; }
+.menu-insta { font-weight: 600; }
+html.menu-ouvert, html.menu-ouvert body { overflow: hidden; }
+
+
+/* Titres de page */
+.page-tete { padding-top: 36px; }
+.titre-page { font-size: clamp(36px, 9vw, 56px); line-height: 1.05; }
+.tete-bloc { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.lien-fleche { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; min-height: 44px; }
+.lien-fleche:hover { text-decoration: underline; }
+
+/* Accueil : liste courte des prestations, chaque ligne mène à la réservation */
+.liste-prestas { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ligne); }
+.ligne-presta { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; min-height: 64px; padding: 14px 4px; border-bottom: 1px solid var(--ligne); color: var(--encre); text-decoration: none; transition: background-color .15s var(--ease), padding .2s var(--ease); }
+.ligne-presta:hover { background: rgba(255, 255, 255, .7); padding-left: 10px; padding-right: 10px; }
+.lp-nom { font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 600; color: var(--sapin); display: grid; gap: 2px; line-height: 1.25; }
+.lp-nom small { font-family: "Inter", sans-serif; font-size: 14px; font-weight: 400; color: var(--encre-2); }
+.lp-prix { font-size: 15px; font-weight: 600; color: var(--encre); text-align: right; max-width: 9em; line-height: 1.3; }
+.ligne-presta .fl { color: var(--sapin); }
+
+/* Prestations : bouton par prestation */
+.btn-petit { min-height: 44px; padding: 0 18px; font-size: 15px; margin-top: 12px; }
+.presta > div:last-child { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+/* Bandeau d'appel en bas des pages */
+.appel { background: var(--sapin); color: #fff; padding: 40px 0; }
+.appel .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.appel p { font-family: "Fraunces", Georgia, serif; font-size: clamp(24px, 5vw, 32px); font-weight: 600; color: #fff; line-height: 1.15; }
+.btn-clair { background: #fff; color: var(--sapin); }
+.btn-clair:hover { background: var(--pastel); }
+.appel + .pied { border-top: 1px solid rgba(255, 255, 255, .16); }
+
+/* Réserver : le formulaire d'abord */
+.reserver .wrap { display: grid; gap: 28px; }
+.rdv-tete .chapo { margin-top: 10px; }
+.choisie { background: var(--pastel-2); color: var(--sapin); font-weight: 600; font-size: 15px; border-radius: 12px; padding: 10px 14px; }
+.deroule h2 { font-size: 22px; }
+.deroule .etapes { margin-top: 8px; }
+.deroule-lien { font-size: 15px; }
+
+/* Boutons flottants : haut de page et rendez-vous */
+.flottants { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); z-index: 15; display: grid; gap: 10px; }
+.flottant { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--sapin); background: rgba(250, 253, 250, .72); border: 1.5px solid rgba(31, 74, 44, .35); box-shadow: 0 4px 14px rgba(21, 38, 27, .10); text-decoration: none; transition: opacity .25s var(--ease), transform .25s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.flottant:hover { background: #fff; border-color: var(--sapin); }
+.flottant svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#vers-rdv:hover svg { transform: translateY(2px); transition: transform .2s var(--ease); }
+.flottant.efface { opacity: 0; transform: translateY(8px); pointer-events: none; }
+html.menu-ouvert .flottants { display: none; }
+
+/* Pied plus compact sur téléphone */
+.pied { padding: 40px 0 calc(28px + env(safe-area-inset-bottom)); }
+.pied .wrap { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+.pied-marque, .pied .nl, .pied .bas { grid-column: 1 / -1; }
+.pied-marque p { margin-top: 10px; }
+.pied ul { font-size: 15px; gap: 2px; }
+.pied ul a { display: inline-block; padding: 6px 0; }
+
+@media (max-width: 380px) {
+  .wrap { padding: 0 16px; }
+  .entete .logo img { height: 36px; }
+  .btn-rdv { padding: 0 12px !important; font-size: 14px !important; }
+  .lp-nom { font-size: 17px; }
+  .ligne-presta { gap: 10px; }
+  .choix { padding: 12px; }
+  .form { padding: 20px 16px; }
+}
+@media (min-width: 720px) {
+  .presta > div:last-child { align-items: flex-end; }
+  .pied .wrap { grid-template-columns: 1.2fr 1fr 1fr; }
+  .pied-marque { grid-column: auto; }
+  .flottants { right: 24px; bottom: 24px; }
+}
+@media (min-width: 960px) {
+  .entete .wrap { height: 76px; }
+  .entete .logo img { height: 48px; }
+  .entete .compte-lien { display: inline-flex; }
+  .burger, .menu { display: none !important; }
+  .btn-rdv { min-height: 42px !important; padding: 0 20px !important; }
+  .page-tete { padding-top: 64px; }
+  .reserver .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); column-gap: 56px; align-items: start; }
+  .rdv-tete { grid-column: 1 / -1; }
+  .deroule { position: sticky; top: 100px; }
+  .liste-prestas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 0; }
+  .liste-prestas li { border-top: 1px solid var(--ligne); }
+  .liste-prestas .ligne-presta { border-bottom: 0; }
+  .liste-prestas li:nth-last-child(-n+2) { border-bottom: 1px solid var(--ligne); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu, .burger i, .flottant, .fl, .ligne-presta { transition: none; }
+}
+@media (min-width: 720px) and (max-width: 959px) {
+  .accroche .wrap { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 32px; }
+  .accroche h1 { font-size: 44px; }
+}

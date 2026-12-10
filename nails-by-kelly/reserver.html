@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nails-by-kelly.samuel-mauviard.workers.dev; connect-src 'self' https://nails-by-kelly.samuel-mauviard.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prendre rendez-vous · Nails by Kelly</title>
+<meta name="claude:search" content="Site vitrine d'une prothésiste ongulaire à Rouen, Nails by Kelly. Plusieurs pages courtes : accueil, prestations, réalisations, offres, infos pratiques et prise de rendez-vous en étapes. Design clair et épuré en vert sapin et vert pastel. Site de salon d'ongles, onglerie, nail art.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Demandez un rendez-vous chez Nails by Kelly, prothésiste ongulaire à Rouen, en quatre étapes.">
+<meta name="theme-color" content="#1F4A2C">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="reserver">
+<!-- Page construite par _gabarit/construire.py : modifier le morceau dans _gabarit/pages/reserver.html -->
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Nails by Kelly, accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="prestations.html">Prestations</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="offres.html">Offres</a>
+      <a href="infos.html">Infos pratiques</a>
+    </nav>
+    <div class="entete-droite">
+      <a class="compte-lien" href="compte.html" aria-label="Mon espace cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mon espace</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul class="menu-liens">
+      <li><a href="./">Accueil<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="prestations.html">Prestations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="realisations.html">Réalisations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="offres.html">Offres<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="infos.html">Infos pratiques<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="compte.html">Mon espace cliente<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="menu-bas">
+      <a class="btn btn-plein" href="reserver.html">Prendre rendez-vous</a>
+      <a class="menu-insta" href="https://www.instagram.com/nails_by_kelly04/" target="_blank" rel="noopener">@nails_by_kelly04</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<p class="annonce" id="annonce" hidden></p>
+
+<section class="bloc page-tete reserver" id="rendez-vous" aria-labelledby="t-rdv">
+  <div class="wrap">
+    <div class="rdv-tete">
+      <h1 class="titre-page" id="t-rdv">Prendre rendez-vous</h1>
+      <p class="chapo">Envoyez-moi votre demande en quatre étapes. Je vous réponds par e-mail pour confirmer le créneau.</p>
+    </div>
+
+    <div id="zone-form">
+    <p class="ferme" id="ferme" hidden></p>
+    <form class="form etapes-form" id="form-rdv" novalidate>
+      <div class="progres" aria-hidden="true">
+        <ol class="progres-points">
+          <li class="actif"><span></span>Prestation</li><li><span></span>Style</li><li><span></span>Créneaux</li><li><span></span>Vous</li>
+        </ol>
+        <div class="progres-barre"><div id="progres-plein"></div></div>
+      </div>
+      <p class="sr" id="etape-annonce" aria-live="polite">Étape 1 sur 4 : prestation</p>
+      <p class="choisie" id="choisie" hidden></p>
+
+      <fieldset class="etape" data-etape="0">
+        <legend><h3 tabindex="-1">Quelle prestation ?</h3></legend>
+        <div class="choix-liste">
+            <label class="choix"><input type="radio" name="presta" value="Mise en beauté des mains" required><span class="choix-corps"><b>Mise en beauté des mains</b><small>30 min à 1 h</small></span><span class="choix-prix" data-presta="Mise en beauté des mains">15 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Gainage sur ongles naturels"><span class="choix-corps"><b>Gainage sur ongles naturels</b><small>1 h à 2 h</small></span><span class="choix-prix" data-presta="Gainage sur ongles naturels">25 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Pose américaine"><span class="choix-corps"><b>Pose américaine</b><small>1 h 30 à 3 h</small></span><span class="choix-prix" data-presta="Pose américaine">30 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Pose au chablon"><span class="choix-corps"><b>Pose au chablon</b><small>2 h à 4 h</small></span><span class="choix-prix" data-presta="Pose au chablon">40 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Semi-permanent"><span class="choix-corps"><b>Semi-permanent</b></span><span class="choix-prix" data-presta="Semi-permanent">20 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Je ne sais pas encore"><span class="choix-corps"><b>Je ne sais pas encore</b><small>On en parle ensemble</small></span></label>
+        </div>
+        <p class="erreur" id="err-presta" hidden>Choisissez une prestation.</p>
+        <label class="case choix-option"><input type="checkbox" id="nailart"> <span>J'aimerais aussi du nail art <span class="aide">(supplément sur devis)</span></span></label>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="1" hidden>
+        <legend><h3 tabindex="-1">Votre style</h3></legend>
+        <p class="aide-champ">Forme souhaitée (facultatif)</p>
+        <div class="choix-formes">
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Amande"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V42C10 20 19 5 25 2c6 3 15 18 15 40v42"/></svg><span>Amande</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Carré"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V9c0-2 1-3 3-3h24c2 0 3 1 3 3v75"/></svg><span>Carré</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Carré arrondi"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V20C10 9 15 5 25 5s15 4 15 15v64"/></svg><span>Carré arrondi</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Stiletto"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V52C10 32 21 12 25 1c4 11 15 31 15 51v32"/></svg><span>Stiletto</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Coffin"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V42L18 5h14l8 37v42"/></svg><span>Coffin</span></label>
+          <label class="choix choix-forme sans"><input type="radio" name="forme" value="" checked><span>Pas de préférence</span></label>
+        </div>
+        <div class="champ">
+          <label for="photos">Photos d'inspiration <span class="aide">(3 au plus, facultatif)</span></label>
+          <label class="depot" for="photos" id="depot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+            <span><b>Ajouter des photos</b><br><small>ou les glisser ici</small></span>
+          </label>
+          <input id="photos" name="photos" type="file" accept="image/*" multiple class="sr">
+          <div class="vignettes" id="vignettes"></div>
+          <p class="erreur" id="err-photos" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="2" hidden>
+        <legend><h3 tabindex="-1">Vos créneaux</h3></legend>
+        <div class="champ">
+          <label for="creneaux">Quand êtes-vous disponible ?</label>
+          <textarea id="creneaux" name="creneaux" placeholder="Exemple : jeudi 17 entre 8 h et 11 h, ou samedi 19 l'après-midi" required></textarea>
+          <p class="aide-champ" id="aide-dispos">En général : lundi, jeudi et vendredi de 8 h à 11 h 30, samedi et dimanche de 10 h à 20 h.</p>
+          <p class="erreur" id="err-creneaux" hidden>Indiquez au moins un créneau.</p>
+        </div>
+        <div class="champ">
+          <label for="parrain">Qui vous a recommandé Nails by Kelly ? <span class="aide">(facultatif, pour le parrainage)</span></label>
+          <input id="parrain" name="parrain" placeholder="Prénom et nom, ou e-mail de la personne">
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="3" hidden>
+        <legend><h3 tabindex="-1">Vos coordonnées</h3></legend>
+        <p class="recap" id="recap"></p>
+        <p class="connecte" id="connecte" hidden></p>
+        <div class="champ">
+          <label for="nom">Prénom et nom</label>
+          <input id="nom" name="nom" autocomplete="name" required>
+          <p class="erreur" id="err-nom" hidden>Indiquez votre prénom et votre nom.</p>
+        </div>
+        <div class="deux">
+          <div class="champ">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="erreur" id="err-email" hidden>Indiquez une adresse e-mail valide.</p>
+          </div>
+          <div class="champ">
+            <label for="tel">Téléphone <span class="aide">(facultatif)</span></label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="message">Allergies ou précisions <span class="aide">(facultatif)</span></label>
+          <textarea id="message" name="message" placeholder="Allergie au latex, idée de nail art…"></textarea>
+        </div>
+        <input class="piege" type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="case"><input type="checkbox" id="majeur" required> J'ai 18 ans ou plus.</label>
+        <p class="erreur" id="err-majeur" hidden>Les rendez-vous sont réservés aux personnes majeures.</p>
+        <label class="case"><input type="checkbox" id="accord" required> J'accepte que Kelly garde ces informations, dont mes allergies, pour organiser mes rendez-vous. <a href="mentions-legales.html#donnees">En savoir plus</a></label>
+        <p class="erreur" id="err-accord" hidden>Cochez cette case pour envoyer votre demande.</p>
+      </fieldset>
+
+      <div class="etapes-nav">
+        <button class="btn btn-ligne" type="button" id="precedent" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Retour</button>
+        <button class="btn btn-plein" type="button" id="suivant">Continuer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-plein" type="submit" id="envoyer" hidden>Envoyer ma demande</button>
+      </div>
+      <p class="statut" id="statut" role="status" aria-live="polite"></p>
+    </form>
+    <div class="merci" id="merci" hidden tabindex="-1">
+      <h3>Demande envoyée</h3>
+      <p>Merci ! Je vous réponds par e-mail pour confirmer le créneau. Pensez à regarder vos courriers indésirables.</p>
+      <button class="btn btn-ligne" type="button" id="nouvelle">Faire une autre demande</button>
+    </div>
+    </div>
+    <aside class="deroule" aria-labelledby="t-deroule">
+      <h2 id="t-deroule">Comment ça se passe</h2>
+      <ol class="etapes">
+        <li><b>Vous m'envoyez votre demande</b>Vos créneaux possibles, la prestation souhaitée et une ou plusieurs photos d'inspiration.</li>
+        <li><b>Je confirme le rendez-vous</b>Vous réglez l'acompte de 10 € par virement pour réserver votre place.</li>
+        <li><b>Vous recevez l'adresse</b>24 h avant votre rendez-vous.</li>
+      </ol>
+      <p class="deroule-lien"><a href="infos.html">Les règles avant et pendant le rendez-vous</a></p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-marque"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"><p>Prothésiste ongulaire à Rouen</p></div>
+    <ul>
+      <li><a href="prestations.html">Prestations</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="offres.html">Offres</a></li>
+      <li><a href="infos.html">Infos pratiques</a></li>
+      <li><a href="reserver.html">Prendre rendez-vous</a></li>
+    </ul>
+    <ul>
+      <li><a href="compte.html">Mon espace cliente</a></li>
+      <li><a href="mailto:nailsbykelly04@gmail.com">nailsbykelly04@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/nails_by_kelly04/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="avis.html">Donner mon avis</a></li>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+    </ul>
+    <form class="nl" id="form-nl" novalidate>
+      <label for="nl-email">Les nouveautés et les offres, une fois de temps en temps</label>
+      <div class="nl-ligne"><input id="nl-email" type="email" autocomplete="email" placeholder="Votre e-mail" required><button class="btn" type="submit">S'inscrire</button></div>
+      <label class="case"><input type="checkbox" id="nl-accord"> J'accepte de recevoir les e-mails de Nails by Kelly. Désinscription à tout moment.</label>
+      <input class="piege" type="text" id="nl-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="nl-statut" id="nl-statut" role="status" aria-live="polite"></p>
+    </form>
+    <div class="bas"><span>© 2026 Nails by Kelly</span><span>Site réalisé par <a href="https://my-sam.pro" target="_blank" rel="noopener">MySam</a></span></div>
+  </div>
+</footer>
+
+<div class="flottants">
+  <button class="flottant" id="vers-haut" type="button" aria-label="Revenir en haut de la page" title="Revenir en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+
+<script src="assets/commun.js"></script>
+<script src="assets/reserver.js"></script>
+</body>
+</html>

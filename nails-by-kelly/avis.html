@@ -26,11 +26,35 @@
   .publique[hidden] { display: none; }
 </style>
 </head>
-<body>
-<header class="entete ombre" id="entete">
+<body data-page="avis">
+<header class="entete" id="entete">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="Nails by Kelly, retour à l'accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
-    <a class="btn btn-ligne" href="./">Retour au site</a>
+    <a class="logo" href="./" aria-label="Nails by Kelly, accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="prestations.html">Prestations</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="offres.html">Offres</a>
+      <a href="infos.html">Infos pratiques</a>
+    </nav>
+    <div class="entete-droite">
+      <a class="compte-lien" href="compte.html" aria-label="Mon espace cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mon espace</span></a>
+      <a class="btn btn-plein btn-rdv" href="reserver.html">Réserver</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul class="menu-liens">
+      <li><a href="./">Accueil<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="prestations.html">Prestations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="realisations.html">Réalisations<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="offres.html">Offres<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="infos.html">Infos pratiques<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="compte.html">Mon espace cliente<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="menu-bas">
+      <a class="btn btn-plein" href="reserver.html">Prendre rendez-vous</a>
+      <a class="menu-insta" href="https://www.instagram.com/nails_by_kelly04/" target="_blank" rel="noopener">@nails_by_kelly04</a>
+    </div>
   </div>
 </header>
 <main class="page-texte" id="contenu">
@@ -70,5 +94,10 @@
   </div>
 </main>
 <script src="assets/avis.js"></script>
+<script src="assets/commun.js"></script>
+<div class="flottants">
+  <button class="flottant" id="vers-haut" type="button" aria-label="Revenir en haut de la page" title="Revenir en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <a class="flottant" id="vers-rdv" href="reserver.html" aria-label="Aller à la prise de rendez-vous" title="Prendre rendez-vous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div>
 </body>
 </html>

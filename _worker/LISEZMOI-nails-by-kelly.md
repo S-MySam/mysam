@@ -38,10 +38,15 @@ Si le sous-domaine workers.dev n'est pas `samuel-mauviard`, changer l'adresse da
 - Mails automatiques : compte Brevo gratuit, expéditeur validé (de préférence sur son nom de domaine), puis secrets `BREVO_API_KEY` et `EXPEDITEUR`.
 
 ## Tests
-Tests faits par Claude le 10 déc. 2026 (relais simulé en local) : 102 contrôles du relais et 43 du parcours navigateur passent : demandes, refus mineur et sans accord, photos, connexion, confirmation, mails, acompte, adresse, fin de rendez-vous, fidélité 5e/10e, parrainage, crédit, avis à valider, newsletter, réglages, pause des demandes, anti-spam, repli par mail sans relais.
+Tests faits par Claude le 10 déc. 2026 (relais simulé en local) : 102 contrôles du relais et 50 du parcours navigateur passent : demandes, refus mineur et sans accord, photos, connexion, confirmation, mails, acompte, adresse, fin de rendez-vous, fidélité 5e/10e, parrainage, crédit, avis à valider, newsletter, réglages, pause des demandes, anti-spam, repli par mail sans relais.
 
 ## Sécurité (10 déc. 2026)
 - Kelly change son mot de passe dans Réglages. Il est stocké haché ; l'ancien ne marche plus et les autres sessions sont coupées.
 - Le secret ADMIN_PASSWORD reste le mot de passe de départ tant qu'elle n'en a pas choisi un autre. Il sert aussi de clé aux sessions des clientes : ne pas le modifier sans raison (les clientes seraient déconnectées, leurs comptes restent).
 - Réponses du relais : nosniff, X-Frame-Options DENY, no-referrer, CSP fermée.
 - Pages : CSP en balise meta (scripts du site uniquement, relais autorisé), aucun script inline, aucun script tiers.
+
+## Pages du site (10 déc. 2026, soir)
+Le site public est en plusieurs pages : accueil, prestations, reserver, realisations, offres, infos (+ compte, avis, mentions).
+Elles sont construites par `nails-by-kelly/_gabarit/construire.py` : on modifie le morceau dans `_gabarit/pages/`, puis on relance le script. En-tête, menu, pied et flèches sont communs.
+Les anciens liens `…/nails-by-kelly/#rendez-vous` (et #prestations, #offres…) redirigent vers la bonne page.

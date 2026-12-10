@@ -1,75 +1,19 @@
-/* Nails by Kelly : site public. Relais : _worker/nails-by-kelly-worker.js à la racine du dépôt. */
+/* Nails by Kelly : page Réserver (formulaire en étapes). Utilise window.Kelly (assets/commun.js). */
 (() => {
-  const API = window.KELLY_API || "https://nails-by-kelly.samuel-mauviard.workers.dev";
+  const { appel, pret, emailOk, reduit } = window.Kelly || {};
+  if (!appel) return;
   const EMAIL = "nailsbykelly04@gmail.com";
   const $ = id => document.getElementById(id);
-  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let relais = false;
   let jetonCliente = ""; try { jetonCliente = localStorage.getItem("kelly-cliente") || ""; } catch {}
 
-  // En-tête : liseré au défilement
-  const entete = $("entete");
-  const majOmbre = () => entete.classList.toggle("ombre", window.scrollY > 8);
-  majOmbre(); window.addEventListener("scroll", majOmbre, { passive: true });
-
-  const appel = (chemin, opts = {}, ms = 8000) => {
-    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
-    return fetch(API + chemin, { ...opts, signal: ctl.signal, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } })
-      .then(async r => { clearTimeout(tm); const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || "Erreur"); e.status = r.status; throw e; } return j; });
-  };
-
-  // Carte de fidélité d'exemple (section Offres)
-  if (window.CarteFidelite && $("carte-demo")) CarteFidelite.monter($("carte-demo"), { nom: "Votre prénom", tampons: 4, exemple: true });
-
-  // Photos choisies par Kelly pour chaque emplacement
-  const SITE = ["cerise", "automne", "bordeaux", "fleurs", "lignes"];
-  const ALT = { lignes: "Ongles courts naturels avec traits et points noirs minimalistes", fleurs: "Ongles courts rose pâle et cuivré avec petites fleurs marron", bordeaux: "Ongles amande bordeaux ornés de perles argentées", automne: "Ongles amande aux tons marron et écaille, fil doré", cerise: "Nail art cerises rouges et vert pastel" };
-  function appliquerPhotos(photos) {
-    document.querySelectorAll("[data-slot]").forEach(fig => {
-      const v = photos[fig.dataset.slot]; if (v === undefined) return;
-      const img = fig.querySelector("img");
-      if (!v) { fig.hidden = true; return; }
-      let src = "", alt = "Réalisation Nails by Kelly";
-      if (v.startsWith("site:") && SITE.includes(v.slice(5))) {
-        const n = v.slice(5); alt = ALT[n];
-        src = "assets/img/" + n + (fig.hasAttribute("data-grand") && n !== "bordeaux" && n !== "fleurs" && n !== "lignes" ? "-1400" : "-700") + ".webp";
-      } else if (v.startsWith("media:")) src = API + "/media?id=" + encodeURIComponent(v.slice(6));
-      if (!src) return;
-      fig.hidden = false;
-      if (img.getAttribute("src") !== src) { img.removeAttribute("srcset"); img.alt = alt; requestAnimationFrame(() => { img.src = src; }); }
-    });
-  }
-
-  // Réglages modifiés par Kelly (tarifs, disponibilités, annonce, pause, photos)
-  const pret = appel("/reglages", {}, 6000).then(reg => {
-    relais = true;
-    document.querySelectorAll("[data-presta]").forEach(el => { const v = reg.tarifs && reg.tarifs[el.dataset.presta]; if (v) el.textContent = v; });
-    if (reg.dispos) { $("dispos").textContent = reg.dispos; $("aide-dispos").textContent = reg.dispos; }
-    if (reg.annonce) { $("annonce").textContent = reg.annonce; $("annonce").hidden = false; }
-    if (reg.photos) appliquerPhotos(reg.photos);
-    if (reg.reservationsOuvertes === false) {
+  // Demandes en pause (réglage de Kelly)
+  pret.then(reg => {
+    if (reg && reg.reservationsOuvertes === false) {
       $("form-rdv").hidden = true;
       $("ferme").textContent = reg.messageFermeture || "Les demandes de rendez-vous sont en pause pour le moment. Écrivez-moi sur Instagram ou par e-mail.";
       $("ferme").hidden = false;
     }
-  }).catch(() => { relais = false; });
-
-  // Avis publiés
-  appel("/avis", {}, 6000).then(({ avis }) => {
-    if (!avis || !avis.length) return;
-    const liste = $("avis-liste");
-    for (const a of avis.slice(0, 9)) {
-      const fig = document.createElement("figure"); fig.className = "avis-item";
-      const note = document.createElement("p"); note.className = "avis-note";
-      const n = Math.round(a.note || 0);
-      note.setAttribute("aria-label", "Note " + String(a.note).replace(".", ",") + " sur 5");
-      note.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
-      const q = document.createElement("blockquote"); q.textContent = a.texte;
-      const c = document.createElement("figcaption"); c.textContent = a.nom;
-      fig.append(note, q, c); liste.append(fig);
-    }
-    $("avis").hidden = false;
-  }).catch(() => {});
+  });
 
   // Cliente connectée : on préremplit
   if (jetonCliente) appel("/compte/moi", { headers: { Authorization: "Bearer " + jetonCliente } }, 6000).then(moi => {
@@ -87,7 +31,6 @@
   const val = id => $(id).value.trim();
   const presta = () => (form.querySelector('input[name="presta"]:checked') || {}).value || "";
   const forme = () => (form.querySelector('input[name="forme"]:checked') || {}).value || "";
-  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const montrer = (id, bon) => { const e = $("err-" + id); if (e) e.hidden = bon; const el = $(id); if (el && el.setAttribute) el.setAttribute("aria-invalid", bon ? "false" : "true"); return bon; };
 
   function valider(n) {
@@ -174,7 +117,7 @@
     if (!valider(3)) return;
     const btn = $("envoyer"), statut = $("statut");
     btn.disabled = true; btn.textContent = "Envoi…"; statut.textContent = "";
-    await pret;
+    const relais = !!(await pret);
     const donnees = { nom: val("nom"), email: val("email"), tel: val("tel"), presta: presta(), nailart: $("nailart").checked, forme: forme(), creneaux: val("creneaux"), message: val("message"), parrain: val("parrain"), photos, majeur: true, consentement: true, site: $("site").value };
     try {
       if (!relais) throw Object.assign(new Error("hors ligne"), { status: 0 });
@@ -195,15 +138,20 @@
   ["majeur", "accord"].forEach(id => $(id).addEventListener("change", e => { if (e.target.checked) $("err-" + id).hidden = true; }));
   $("nouvelle").addEventListener("click", () => { $("merci").hidden = true; form.hidden = false; aller(0, -1); });
 
-  // Newsletter
-  $("form-nl").addEventListener("submit", async e => {
-    e.preventDefault();
-    const st = $("nl-statut"), email = $("nl-email").value.trim();
-    if (!emailOk(email)) { st.textContent = "Indiquez une adresse e-mail valide."; return; }
-    if (!$("nl-accord").checked) { st.textContent = "Cochez la case d'accord pour vous inscrire."; return; }
-    await pret;
-    if (!relais) { st.textContent = "L'inscription n'est pas disponible pour le moment. Réessayez plus tard."; return; }
-    try { await appel("/newsletter", { method: "POST", body: JSON.stringify({ email, consentement: true, site: $("nl-site").value }) }); st.textContent = "C'est noté, merci !"; e.target.reset(); }
-    catch (err) { st.textContent = err.message || "L'inscription n'a pas fonctionné. Réessayez plus tard."; }
-  });
+
+  // Arrivée depuis une prestation : elle est déjà cochée, on passe directement au style
+  const q = new URLSearchParams(location.search);
+  if (q.get("nailart") === "1") $("nailart").checked = true;
+  const choisie = q.get("presta") && [...form.querySelectorAll('input[name="presta"]')].find(r => r.value === q.get("presta"));
+  if (choisie) {
+    choisie.checked = true;
+    etapes[0].hidden = true; etape = 1; etapes[1].hidden = false;
+    form.querySelectorAll(".progres-points li").forEach((li, i) => { li.classList.toggle("actif", i === 1); li.classList.toggle("fait", i < 1); });
+    $("progres-plein").style.width = (1 / (etapes.length - 1) * 100) + "%";
+    $("precedent").hidden = false;
+    $("etape-annonce").textContent = "Étape 2 sur 4 : style. Prestation choisie : " + choisie.value;
+    $("choisie").textContent = "Prestation choisie : " + choisie.value + (q.get("nailart") === "1" ? " + nail art" : "");
+    $("choisie").hidden = false;
+  }
+  form.querySelectorAll('input[name="presta"]').forEach(r => r.addEventListener("change", () => { $("choisie").hidden = true; }));
 })();
