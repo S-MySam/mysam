@@ -31,7 +31,9 @@ export default {
     const cors = okOrigin
       ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Max-Age": "86400" }
       : { "Vary": "Origin" };
-    const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...cors } });
+    const SECU = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'" };
+    Object.assign(cors, { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" });
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SECU, ...cors } });
 
     if (req.method === "OPTIONS") return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
     const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -87,6 +89,7 @@ export default {
         if (path === "/admin/media" && req.method === "POST") return ajouterMedia(b, env, json);
         if (path === "/admin/media/supprimer" && req.method === "POST") return supprimerMedia(b, env, json);
         if (path === "/admin/cliente/code" && req.method === "POST") return nouveauCode(b, env, json);
+        if (path === "/admin/mdp" && req.method === "POST") return changerMdpAdmin(req, b, env, json);
       }
       return json({ error: "Introuvable" }, 404);
     } catch (e) {
@@ -624,24 +627,45 @@ async function nouveauCode(b, env, json) {
 }
 
 /* ---------- connexion ---------- */
-async function hmac(env, data) {
-  const key = await crypto.subtle.importKey("raw", enc.encode("kelly-admin:" + env.ADMIN_PASSWORD), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+async function hmacCle(cle, data) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(cle), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, enc.encode(data));
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+// Clé fixe (secret Cloudflare) : jetons des clientes, empreintes de comparaison
+const hmac = (env, data) => hmacCle("kelly-admin:" + env.ADMIN_PASSWORD, data);
+// Mot de passe de Kelly : celui qu'elle a choisi (haché dans le stockage) sinon celui de Cloudflare
+async function mdpStocke(env) { return env.KELLY_KV ? lire(env, "admin:mdp", null) : null; }
+// Clé des sessions de Kelly : change quand elle change de mot de passe, ce qui déconnecte les anciennes sessions
+async function cleSession(env) { const m = await mdpStocke(env); return "kelly-session:" + env.ADMIN_PASSWORD + ":" + (m ? m.hash : ""); }
+async function mdpValide(env, essai) {
+  const m = await mdpStocke(env);
+  if (m) return (await hashMdp(String(essai || ""), m.sel)) === m.hash;
+  return (await hmac(env, "pw:" + String(essai || ""))) === (await hmac(env, "pw:" + env.ADMIN_PASSWORD));
 }
 async function login(req, env, json) {
   if (!env.ADMIN_PASSWORD) return json({ error: "Mot de passe non configuré sur le relais" }, 503);
   if (!(await limit(env, "login:" + ip(req), 8, 900))) return json({ error: "Trop d'essais. Réessayez dans 15 minutes." }, 429);
   const b = await req.json().catch(() => ({}));
-  const a = await hmac(env, "pw:" + String(b.password || "")), c = await hmac(env, "pw:" + env.ADMIN_PASSWORD);
-  if (a !== c) return json({ error: "Mot de passe incorrect" }, 401);
+  if (!(await mdpValide(env, b.password))) return json({ error: "Mot de passe incorrect" }, 401);
   const exp = Date.now() + 1000 * 60 * 60 * 24 * 30;
-  return json({ token: exp + "." + (await hmac(env, "tk:" + exp)), exp });
+  return json({ token: exp + "." + (await hmacCle(await cleSession(env), "tk:" + exp)), exp });
 }
 async function checkToken(req, env) {
   if (!env.ADMIN_PASSWORD) return false;
   const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const [exp, sig] = t.split(".");
   if (!exp || !sig || Number(exp) < Date.now()) return false;
-  return sig === (await hmac(env, "tk:" + exp));
+  return sig === (await hmacCle(await cleSession(env), "tk:" + exp));
+}
+async function changerMdpAdmin(req, b, env, json) {
+  if (!(await limit(env, "mdp:" + ip(req), 6, 900))) return json({ error: "Trop d'essais. Réessayez dans 15 minutes." }, 429);
+  if (!(await mdpValide(env, b.ancien))) return json({ error: "Mot de passe actuel incorrect" }, 401);
+  const n = String(b.nouveau || "");
+  if (n.length < 10) return json({ error: "Le nouveau mot de passe doit faire 10 caractères au moins." }, 400);
+  if (n === String(b.ancien || "")) return json({ error: "Choisissez un mot de passe différent de l'actuel." }, 400);
+  const sel = id() + id();
+  await ecrire(env, "admin:mdp", { sel, hash: await hashMdp(n, sel), maj: new Date().toISOString() });
+  const exp = Date.now() + 1000 * 60 * 60 * 24 * 30;
+  return json({ ok: true, token: exp + "." + (await hmacCle(await cleSession(env), "tk:" + exp)) });
 }

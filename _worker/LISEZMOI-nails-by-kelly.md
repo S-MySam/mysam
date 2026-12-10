@@ -39,3 +39,9 @@ Si le sous-domaine workers.dev n'est pas `samuel-mauviard`, changer l'adresse da
 
 ## Tests
 Tests faits par Claude le 10 déc. 2026 (relais simulé en local) : 92 contrôles du relais et 38 du parcours navigateur passent : demandes, refus mineur et sans accord, photos, connexion, confirmation, mails, acompte, adresse, fin de rendez-vous, fidélité 5e/10e, parrainage, crédit, avis à valider, newsletter, réglages, pause des demandes, anti-spam, repli par mail sans relais.
+
+## Sécurité (10 déc. 2026)
+- Kelly change son mot de passe dans Réglages. Il est stocké haché ; l'ancien ne marche plus et les autres sessions sont coupées.
+- Le secret ADMIN_PASSWORD reste le mot de passe de départ tant qu'elle n'en a pas choisi un autre. Il sert aussi de clé aux sessions des clientes : ne pas le modifier sans raison (les clientes seraient déconnectées, leurs comptes restent).
+- Réponses du relais : nosniff, X-Frame-Options DENY, no-referrer, CSP fermée.
+- Pages : CSP en balise meta (scripts du site uniquement, relais autorisé), aucun script inline, aucun script tiers.
