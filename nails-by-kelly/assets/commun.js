@@ -63,14 +63,18 @@
     document.querySelectorAll("[data-slot]").forEach(fig => {
       const v = photos[fig.dataset.slot]; if (v === undefined) return;
       const img = fig.querySelector("img");
-      if (!v) { fig.hidden = true; return; }
+      if (!v) {
+        if (fig.hasAttribute("data-garder")) { fig.hidden = false; fig.classList.add("vide"); img.hidden = true; img.removeAttribute("src"); img.removeAttribute("srcset"); img.alt = ""; }
+        else fig.hidden = true;
+        return;
+      }
       let src = "", alt = "Réalisation Nails by Kelly";
       if (v.startsWith("site:") && SITE.includes(v.slice(5))) {
         const n = v.slice(5); alt = ALT[n];
         src = "assets/img/" + n + (fig.hasAttribute("data-grand") && n !== "bordeaux" && n !== "fleurs" && n !== "lignes" ? "-1400" : "-700") + ".webp";
       } else if (v.startsWith("media:")) src = API + "/media?id=" + encodeURIComponent(v.slice(6));
       if (!src) return;
-      fig.hidden = false;
+      fig.hidden = false; fig.classList.remove("vide"); img.hidden = false;
       if (img.getAttribute("src") !== src) { img.removeAttribute("srcset"); img.alt = alt; requestAnimationFrame(() => { img.src = src; }); }
     });
   }
