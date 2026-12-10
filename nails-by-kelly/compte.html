@@ -60,9 +60,9 @@
           <p class="note">Mot de passe oublié ? Demandez un nouveau code à Kelly, puis utilisez « Créer mon compte » pour choisir un nouveau mot de passe.</p>
         </form>
         <form class="form" id="form-creer" novalidate hidden>
-          <p class="note">Votre code personnel est dans le mail de confirmation de votre rendez-vous.</p>
+          <p class="note">Pour créer votre compte, faites d'abord une <a href="./#rendez-vous">demande de rendez-vous</a>. Kelly vous envoie votre code personnel dans le mail qui confirme votre rendez-vous.</p>
           <div class="champ"><label for="n-email">E-mail utilisé pour votre rendez-vous</label><input id="n-email" type="email" autocomplete="email" inputmode="email" required></div>
-          <div class="champ"><label for="n-code">Code personnel</label><input id="n-code" autocomplete="one-time-code" autocapitalize="characters" maxlength="8" required></div>
+          <div class="champ"><label for="n-code">Code personnel <span class="aide">(reçu dans le mail de confirmation de votre rendez-vous)</span></label><input id="n-code" autocomplete="one-time-code" autocapitalize="characters" maxlength="8" required></div>
           <div class="champ"><label for="n-mdp">Choisissez un mot de passe <span class="aide">(8 caractères au moins)</span></label><input id="n-mdp" type="password" autocomplete="new-password" minlength="8" required></div>
           <button class="btn btn-plein" type="submit">Créer mon compte</button>
           <p class="erreur" id="err-creer" role="alert"></p>
