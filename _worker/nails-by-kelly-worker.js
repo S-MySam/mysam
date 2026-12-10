@@ -488,7 +488,6 @@ async function tachePlanifiee(env, maintenant) {
   if (envoyes) await ecrire(env, "rdvs", rdvs);
   return { envoyes };
 }
-export { tachePlanifiee, parisVersUtc, avantages };
 
 /* ---------- photos du site ---------- */
 const SITE_PHOTOS = ["cerise", "automne", "bordeaux", "fleurs", "lignes"];
