@@ -41,6 +41,8 @@ export default {
         return json({ ok: true, kv: !!env.KELLY_KV, admin: !!env.ADMIN_PASSWORD, mails_auto: !!env.BREVO_API_KEY, adresse: !!env.ADRESSE, iban: !!env.IBAN, origine_autorisee: okOrigin });
       }
       if (!env.KELLY_KV) return json({ error: "Stockage non configuré" }, 503);
+      // photos publiques du site : chargées par <img>, sans en-tête Origin
+      if (path === "/media" && req.method === "GET") return media(url, env, cors);
       if (!okOrigin) return json({ error: "Origine non autorisée" }, 403);
 
       // ---------- public ----------
@@ -52,6 +54,15 @@ export default {
       if (path === "/rdv" && req.method === "POST") return demandeRdv(req, env, json);
       if (path === "/avis" && req.method === "POST") return deposerAvis(req, env, json);
       if (path === "/newsletter" && req.method === "POST") return inscrireNewsletter(req, env, json);
+
+      // ---------- comptes clientes ----------
+      if (path === "/compte/creer" && req.method === "POST") return creerCompte(req, env, json);
+      if (path === "/compte/connexion" && req.method === "POST") return connexionCompte(req, env, json);
+      if (path === "/compte/moi" && req.method === "GET") {
+        const cid = await checkClient(req, env);
+        if (!cid) return json({ error: "Session expirée, reconnectez-vous" }, 401);
+        return monCompte(cid, env, json);
+      }
 
       // ---------- espace Kelly ----------
       if (path === "/admin/connexion" && req.method === "POST") return login(req, env, json);
@@ -72,6 +83,10 @@ export default {
         if (path === "/admin/avis" && req.method === "POST") return actionAvis(b, env, json);
         if (path === "/admin/newsletter/supprimer" && req.method === "POST") return supprimerAbonne(b, env, json);
         if (path === "/admin/reglages" && req.method === "POST") return majReglages(b, env, json);
+        if (path === "/admin/photos" && req.method === "POST") return majPhotos(b, env, json);
+        if (path === "/admin/media" && req.method === "POST") return ajouterMedia(b, env, json);
+        if (path === "/admin/media/supprimer" && req.method === "POST") return supprimerMedia(b, env, json);
+        if (path === "/admin/cliente/code" && req.method === "POST") return nouveauCode(b, env, json);
       }
       return json({ error: "Introuvable" }, 404);
     } catch (e) {
@@ -125,7 +140,8 @@ function publicReglages(r) {
     dispos: r.dispos || "",
     annonce: r.annonce || "",
     reservationsOuvertes: r.reservationsOuvertes !== false,
-    messageFermeture: r.messageFermeture || ""
+    messageFermeture: r.messageFermeture || "",
+    photos: Object.assign({}, PHOTOS_DEFAUT, r.photos || {})
   };
 }
 async function majReglages(b, env, json) {
@@ -172,7 +188,7 @@ async function demandeRdv(req, env, json) {
   const clientes = await lire(env, "clientes", {});
   let c = Object.values(clientes).find(x => x.email === r.email);
   if (!c) {
-    c = { id: id(), cree: r.cree, nom: r.nom, email: r.email, tel: r.tel, instagram: r.instagram, allergies: "", etatOngle: "", notes: "", parrain: r.parrain, parrainId: "", credit: 0, parrainageCredite: false, visites: [], consentement: r.cree };
+    c = { id: id(), cree: r.cree, nom: r.nom, email: r.email, tel: r.tel, instagram: r.instagram, allergies: "", etatOngle: "", notes: "", parrain: r.parrain, parrainId: "", credit: 0, parrainageCredite: false, visites: [], consentement: r.cree, code: codeClient() };
     if (r.parrain) {
       const p = trouverParrain(clientes, r.parrain);
       if (p) c.parrainId = p.id;
@@ -261,7 +277,9 @@ async function actionRdv(b, env, json) {
   }
   await ecrire(env, "rdvs", rdvs);
   await ecrire(env, "clientes", clientes);
-  return json({ ok: true, rdv: r, cliente: c || null });
+  let cv = null;
+  if (c) { const { mdp, ...vue } = c; cv = { ...vue, compte: !!mdp }; }
+  return json({ ok: true, rdv: r, cliente: cv });
 }
 
 /* ---------- carnet clientes ---------- */
@@ -273,7 +291,7 @@ async function majCliente(b, env, json) {
     const email = txt(v.email, 120).toLowerCase();
     if (email && !emailOk(email)) return json({ error: "Adresse e-mail invalide" }, 400);
     if (email && Object.values(clientes).some(x => x.email === email)) return json({ error: "Une fiche existe déjà avec cet e-mail" }, 409);
-    c = { id: id(), cree: new Date().toISOString(), email, credit: 0, visites: [], parrainageCredite: false, consentement: "" };
+    c = { id: id(), cree: new Date().toISOString(), email, credit: 0, visites: [], parrainageCredite: false, consentement: "", code: codeClient() };
     clientes[c.id] = c;
   }
   for (const [k, n] of [["nom", 80], ["tel", 30], ["instagram", 60], ["allergies", 400], ["etatOngle", 400], ["notes", 1500], ["parrain", 120]]) if (v[k] != null) c[k] = txt(v[k], n);
@@ -282,7 +300,8 @@ async function majCliente(b, env, json) {
   if (v.consentement === true && !c.consentement) c.consentement = new Date().toISOString();
   if (Array.isArray(v.visites)) c.visites = v.visites.slice(0, 500).map(x => ({ date: txt(x.date, 10), presta: txt(x.presta, 80), prix: Number(x.prix) || 0, rdv: txt(x.rdv, 20) }));
   await ecrire(env, "clientes", clientes);
-  return json({ ok: true, cliente: c });
+  const { mdp, ...vue } = c;
+  return json({ ok: true, cliente: { ...vue, compte: !!mdp } });
 }
 async function supprimerCliente(b, env, json) {
   const clientes = await lire(env, "clientes", {});
@@ -307,7 +326,8 @@ async function creditCliente(b, env, json) {
   if (!c) return json({ error: "Fiche introuvable" }, 404);
   c.credit = Math.max(0, (c.credit || 0) + (Number(b.delta) || 0));
   await ecrire(env, "clientes", clientes);
-  return json({ ok: true, cliente: c });
+  const { mdp, ...vue } = c;
+  return json({ ok: true, cliente: { ...vue, compte: !!mdp } });
 }
 
 /* ---------- avis et questionnaire ---------- */
@@ -370,8 +390,13 @@ async function supprimerAbonne(b, env, json) {
 async function toutAdmin(env, json) {
   const [rdvs, clientes, avis, newsletter, reglages] = await Promise.all([lire(env, "rdvs", []), lire(env, "clientes", {}), lire(env, "avis", []), lire(env, "newsletter", []), lire(env, "reglages", {})]);
   const fid = {};
-  for (const c of Object.values(clientes)) fid[c.id] = avantages(c, clientes);
-  return json({ rdvs, clientes, fidelite: fid, avis, newsletter, reglages: publicReglages(reglages), config: { mailsAuto: !!env.BREVO_API_KEY, adresse: !!env.ADRESSE, iban: !!env.IBAN, siteUrl: siteUrl(env) } });
+  let manque = false;
+  for (const c of Object.values(clientes)) { if (!c.code) { c.code = codeClient(); manque = true; } fid[c.id] = avantages(c, clientes); }
+  if (manque) await ecrire(env, "clientes", clientes);
+  const vue = {};
+  for (const [k, c] of Object.entries(clientes)) { const { mdp, ...reste } = c; vue[k] = { ...reste, compte: !!mdp }; }
+  const medias = await lire(env, "medias", []);
+  return json({ rdvs, clientes: vue, fidelite: fid, avis, newsletter, reglages: publicReglages(reglages), medias, sitePhotos: SITE_PHOTOS, emplacements: EMPLACEMENTS, config: { mailsAuto: !!env.BREVO_API_KEY, adresse: !!env.ADRESSE, iban: !!env.IBAN, siteUrl: siteUrl(env) } });
 }
 async function photo(url, env, cors) {
   const v = await env.KELLY_KV.get("photo:" + url.searchParams.get("rdv") + ":" + Number(url.searchParams.get("n") || 0));
@@ -403,7 +428,8 @@ async function preparerMail(env, rdvId, type) {
       + `Référence à indiquer : RDV ${r.date} ${r.nom}\n\n`
       + `L'acompte vous est remboursé si vous annulez au moins 48 h avant le rendez-vous.\n\n`
       + (av.length ? "Bonne nouvelle, sur ce rendez-vous :\n" + av.map(a => "- " + a.texte).join("\n") + "\n\n" : "")
-      + `Je vous envoie l'adresse exacte 24 h avant. Pensez à me signaler toute allergie, surtout au latex ou aux chats. Je reçois sans accompagnateur.` + sig;
+      + `Je vous envoie l'adresse exacte 24 h avant. Pensez à me signaler toute allergie, surtout au latex ou aux chats. Je reçois sans accompagnateur.\n\n`
+      + (c && c.code && !c.mdp ? `Votre espace cliente (rendez-vous et carte de fidélité) : ${siteUrl(env)}/compte.html\nVotre code pour créer votre compte : ${c.code}` : `Votre espace cliente (rendez-vous et carte de fidélité) : ${siteUrl(env)}/compte.html`) + sig;
   } else if (type === "adresse") {
     sujet = "Votre rendez-vous de demain : l'adresse";
     texte = `Bonjour ${p},\n\nJe vous attends ${quand} pour : ${r.presta}.\n\nAdresse : ${env.ADRESSE || "(adresse à compléter)"}\n\nAccès : TEOR 1, 2 et 3, arrêt Pasteur. TEOR 4, arrêt Belges. Places de parking gratuites à proximité.\n\nUn empêchement ? Prévenez-moi dès que possible en répondant à ce mail.` + sig;
@@ -463,6 +489,140 @@ async function tachePlanifiee(env, maintenant) {
   return { envoyes };
 }
 export { tachePlanifiee, parisVersUtc, avantages };
+
+/* ---------- photos du site ---------- */
+const SITE_PHOTOS = ["cerise", "automne", "bordeaux", "fleurs", "lignes"];
+const EMPLACEMENTS = [
+  { cle: "presta:Mise en beauté des mains", nom: "Sous « Mise en beauté des mains »" },
+  { cle: "presta:Gainage sur ongles naturels", nom: "Sous « Gainage »" },
+  { cle: "presta:Pose américaine", nom: "Sous « Pose américaine »" },
+  { cle: "presta:Pose au chablon", nom: "Sous « Pose au chablon »" },
+  { cle: "presta:Semi-permanent", nom: "Sous « Semi-permanent »" },
+  { cle: "presta:Nail art", nom: "Sous « Nail art »" },
+  { cle: "accroche", nom: "Grande photo en haut du site" },
+  { cle: "galerie:1", nom: "Galerie, grande photo" },
+  { cle: "galerie:2", nom: "Galerie, photo 2" },
+  { cle: "galerie:3", nom: "Galerie, photo 3" },
+  { cle: "galerie:4", nom: "Galerie, photo 4" },
+  { cle: "galerie:5", nom: "Galerie, photo 5" }
+];
+const PHOTOS_DEFAUT = {
+  "presta:Mise en beauté des mains": "site:lignes", "presta:Gainage sur ongles naturels": "site:fleurs", "presta:Pose américaine": "site:bordeaux",
+  "presta:Pose au chablon": "site:automne", "presta:Semi-permanent": "", "presta:Nail art": "site:cerise", "accroche": "site:cerise",
+  "galerie:1": "site:automne", "galerie:2": "site:bordeaux", "galerie:3": "site:fleurs", "galerie:4": "site:lignes", "galerie:5": "site:cerise"
+};
+async function majPhotos(b, env, json) {
+  const r = await lire(env, "reglages", {});
+  const medias = (await lire(env, "medias", [])).map(m => m.id);
+  const photos = Object.assign({}, r.photos || {});
+  for (const { cle } of EMPLACEMENTS) {
+    if (!b.photos || !(cle in b.photos)) continue;
+    const v = String(b.photos[cle] || "");
+    if (v === "" || (v.startsWith("site:") && SITE_PHOTOS.includes(v.slice(5))) || (v.startsWith("media:") && medias.includes(v.slice(6)))) photos[cle] = v;
+    else return json({ error: "Photo inconnue pour " + cle }, 400);
+  }
+  r.photos = photos;
+  await ecrire(env, "reglages", r);
+  return json({ ok: true, photos: publicReglages(r).photos });
+}
+async function ajouterMedia(b, env, json) {
+  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ""));
+  if (!m) return json({ error: "Image illisible" }, 400);
+  if (m[2].length > 2_000_000) return json({ error: "Image trop lourde" }, 413);
+  const medias = await lire(env, "medias", []);
+  if (medias.length >= 80) return json({ error: "80 photos au plus : supprimez-en avant d'en ajouter" }, 409);
+  const mid = id();
+  await env.KELLY_KV.put("media:" + mid, b.data);
+  medias.unshift({ id: mid, cree: new Date().toISOString(), w: Number(b.w) || 0, h: Number(b.h) || 0 });
+  await ecrire(env, "medias", medias);
+  return json({ ok: true, id: mid });
+}
+async function supprimerMedia(b, env, json) {
+  const medias = await lire(env, "medias", []);
+  if (!medias.some(m => m.id === b.id)) return json({ error: "Photo introuvable" }, 404);
+  await ecrire(env, "medias", medias.filter(m => m.id !== b.id));
+  await env.KELLY_KV.delete("media:" + b.id);
+  const r = await lire(env, "reglages", {});
+  if (r.photos) { for (const k of Object.keys(r.photos)) if (r.photos[k] === "media:" + b.id) r.photos[k] = ""; await ecrire(env, "reglages", r); }
+  return json({ ok: true });
+}
+async function media(url, env, cors) {
+  const v = await env.KELLY_KV.get("media:" + String(url.searchParams.get("id") || "").replace(/[^a-z0-9]/g, ""));
+  if (!v) return new Response("Photo introuvable", { status: 404, headers: cors });
+  const m = /^data:(image\/[a-z]+);base64,(.+)$/.exec(v);
+  const bin = atob(m[2]), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "Content-Type": m[1], "Cache-Control": "public, max-age=86400", ...cors } });
+}
+
+/* ---------- comptes clientes ---------- */
+const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function codeClient() { const a = crypto.getRandomValues(new Uint8Array(6)); return Array.from(a, x => ALPHA[x % ALPHA.length]).join(""); }
+async function hashMdp(mdp, sel) {
+  const cle = await crypto.subtle.importKey("raw", enc.encode(mdp), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(sel), iterations: 100000, hash: "SHA-256" }, cle, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function jetonClient(env, cid) {
+  const exp = Date.now() + 1000 * 60 * 60 * 24 * 60;
+  return "cl." + cid + "." + exp + "." + (await hmac(env, "cl:" + cid + ":" + exp));
+}
+async function checkClient(req, env) {
+  if (!env.ADMIN_PASSWORD) return null;
+  const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const [pre, cid, exp, sig] = t.split(".");
+  if (pre !== "cl" || !cid || !exp || !sig || Number(exp) < Date.now()) return null;
+  return sig === (await hmac(env, "cl:" + cid + ":" + exp)) ? cid : null;
+}
+async function creerCompte(req, env, json) {
+  if (!env.ADMIN_PASSWORD) return json({ error: "Comptes indisponibles pour le moment" }, 503);
+  if (!(await limit(env, "compte:" + ip(req), 8, 900))) return json({ error: "Trop d'essais. Réessayez dans 15 minutes." }, 429);
+  const b = await req.json().catch(() => ({}));
+  const email = txt(b.email, 120).toLowerCase(), code = txt(b.code, 12).toUpperCase().replace(/\s/g, ""), mdp = String(b.password || "");
+  if (mdp.length < 8) return json({ error: "Choisissez un mot de passe d'au moins 8 caractères." }, 400);
+  const clientes = await lire(env, "clientes", {});
+  const c = Object.values(clientes).find(x => x.email === email);
+  if (!c || !c.code || c.code !== code) return json({ error: "E-mail ou code incorrect. Le code est dans le mail de confirmation de votre rendez-vous." }, 401);
+  const sel = id() + id();
+  c.mdp = { sel, hash: await hashMdp(mdp, sel) };
+  c.code = codeClient(); // le code ne sert qu'une fois
+  c.compteCree = c.compteCree || new Date().toISOString();
+  await ecrire(env, "clientes", clientes);
+  return json({ ok: true, token: await jetonClient(env, c.id) });
+}
+async function connexionCompte(req, env, json) {
+  if (!env.ADMIN_PASSWORD) return json({ error: "Comptes indisponibles pour le moment" }, 503);
+  if (!(await limit(env, "cl-login:" + ip(req), 10, 900))) return json({ error: "Trop d'essais. Réessayez dans 15 minutes." }, 429);
+  const b = await req.json().catch(() => ({}));
+  const email = txt(b.email, 120).toLowerCase();
+  const clientes = await lire(env, "clientes", {});
+  const c = Object.values(clientes).find(x => x.email === email);
+  const ok = c && c.mdp && (await hashMdp(String(b.password || ""), c.mdp.sel)) === c.mdp.hash;
+  if (!ok) return json({ error: "E-mail ou mot de passe incorrect." }, 401);
+  return json({ ok: true, token: await jetonClient(env, c.id) });
+}
+async function monCompte(cid, env, json) {
+  const clientes = await lire(env, "clientes", {});
+  const c = clientes[cid];
+  if (!c) return json({ error: "Compte introuvable" }, 404);
+  const rdvs = (await lire(env, "rdvs", [])).filter(r => r.clienteId === cid)
+    .map(r => ({ id: r.id, statut: r.statut, date: r.date, heure: r.heure, presta: r.presta, nailart: r.nailart, creneaux: r.creneaux, cree: r.cree, acompteRecu: r.acompteRecu }));
+  const n = (c.visites || []).length;
+  return json({
+    nom: c.nom, email: c.email, credit: c.credit || 0,
+    visites: (c.visites || []).map(v => ({ date: v.date, presta: v.presta })),
+    carte: { visites: n, tampons: n > 0 && n % 10 === 0 ? 10 : n % 10, cartesCompletes: Math.floor(n / 10) },
+    avantages: avantages(c, clientes).avantages, rdvs
+  });
+}
+async function nouveauCode(b, env, json) {
+  const clientes = await lire(env, "clientes", {});
+  const c = clientes[b.id];
+  if (!c) return json({ error: "Fiche introuvable" }, 404);
+  c.code = codeClient();
+  await ecrire(env, "clientes", clientes);
+  return json({ ok: true, code: c.code });
+}
 
 /* ---------- connexion ---------- */
 async function hmac(env, data) {

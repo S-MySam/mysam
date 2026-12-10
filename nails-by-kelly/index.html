@@ -24,7 +24,10 @@
       <a href="#offres">Offres</a>
       <a href="#infos">Infos pratiques</a>
     </nav>
-    <a class="btn btn-plein" href="#rendez-vous">Prendre rendez-vous</a>
+    <div class="entete-droite">
+      <a class="compte-lien" href="compte.html" aria-label="Mon espace cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mon espace</span></a>
+      <a class="btn btn-plein" href="#rendez-vous">Prendre rendez-vous</a>
+    </div>
   </div>
 </header>
 
@@ -42,7 +45,7 @@
       </div>
       <p class="offre">Première visite : <b>5 € de réduction</b> · À partir de 15 €</p>
     </div>
-    <figure class="entree-2">
+    <figure class="entree-2" data-slot="accroche" data-grand>
       <img src="assets/img/cerise-1400.webp" srcset="assets/img/cerise-700.webp 700w, assets/img/cerise-1400.webp 1400w" sizes="(min-width: 960px) 520px, 100vw" alt="Ongles en amande, nail art cerises rouges et vert pastel avec perles argentées" width="1400" height="1050" fetchpriority="high">
     </figure>
   </div>
@@ -58,6 +61,7 @@
         <div>
           <h3>Mise en beauté des mains</h3>
           <p>Un soin de vos ongles naturels et de vos mains. Nettoyage et mise en forme des ongles, travail des cuticules et soin pour hydrater et nourrir la peau. Avec ou sans vernis, selon vos envies. Idéal pour entretenir vos ongles naturels.</p>
+          <figure class="presta-photo" data-slot="presta:Mise en beauté des mains"><img src="assets/img/lignes-700.webp" alt="Ongles courts naturels avec traits et points noirs minimalistes" loading="lazy" width="700" height="300"></figure>
         </div>
         <div>
           <div class="infos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min à 1 h</span></div>
@@ -69,6 +73,7 @@
         <div>
           <h3>Gainage sur ongles naturels</h3>
           <p>Vos ongles naturels sont renforcés avec un gel, sans ajouter de longueur ni de capsule. Ils sont plus solides, protégés, et poussent en gardant leur longueur naturelle.</p>
+          <figure class="presta-photo" data-slot="presta:Gainage sur ongles naturels"><img src="assets/img/fleurs-700.webp" alt="Ongles courts rose pâle et cuivré avec petites fleurs marron" loading="lazy" width="700" height="300"></figure>
         </div>
         <div>
           <div class="infos">
@@ -83,6 +88,7 @@
         <div>
           <h3>Pose américaine</h3>
           <p>Une extension avec des capsules entières, collées sur l'ongle naturel avec une base spécifique. La couleur ou le nail art est ensuite réalisé au semi-permanent.</p>
+          <figure class="presta-photo" data-slot="presta:Pose américaine"><img src="assets/img/bordeaux-700.webp" alt="Ongles amande bordeaux ornés de perles argentées" loading="lazy" width="700" height="300"></figure>
         </div>
         <div>
           <div class="infos">
@@ -97,6 +103,7 @@
         <div>
           <h3>Pose au chablon</h3>
           <p>Une extension sur mesure. Un support adhésif, le chablon, est placé sous le bord de l'ongle pour construire l'extension au gel. Il est ensuite retiré, puis l'ongle est mis en forme avant la couleur ou le nail art. Un remplissage est possible après 3 à 4 semaines.</p>
+          <figure class="presta-photo" data-slot="presta:Pose au chablon"><img src="assets/img/automne-700.webp" alt="Ongles amande aux tons marron et écaille, fil doré" loading="lazy" width="700" height="300"></figure>
         </div>
         <div>
           <div class="infos">
@@ -111,6 +118,7 @@
         <div>
           <h3>Semi-permanent</h3>
           <p>Un vernis spécifique appliqué sur vos ongles naturels, puis durci sous une lampe UV/LED. La couleur est brillante, uniforme et tient plus longtemps qu'un vernis classique.</p>
+          <figure class="presta-photo" data-slot="presta:Semi-permanent" hidden><img alt="" loading="lazy" width="700" height="300"></figure>
         </div>
         <div><p class="prix" data-presta="Semi-permanent">20 €</p></div>
       </article>
@@ -119,6 +127,7 @@
         <div>
           <h3>Nail art</h3>
           <p>La décoration qui personnalise vos ongles selon vos envies et votre style : dessins à main levée, french, baby-boomer, effets chromés, paillettes, strass, motifs, 3D et bien d'autres. Du plus simple au plus élaboré, chaque pose devient unique.</p>
+          <figure class="presta-photo" data-slot="presta:Nail art"><img src="assets/img/cerise-700.webp" alt="Nail art cerises rouges et vert pastel" loading="lazy" width="700" height="300"></figure>
         </div>
         <div><p class="prix" data-presta="Nail art">Supplément sur devis</p></div>
       </article>
@@ -143,11 +152,11 @@
     <h2 class="titre-bloc" id="t-realisations">Réalisations</h2>
     <p class="chapo">Quelques poses récentes. Retrouvez toutes mes créations sur Instagram.</p>
     <div class="galerie">
-      <figure class="large"><img src="assets/img/automne-1400.webp" srcset="assets/img/automne-700.webp 688w, assets/img/automne-1400.webp 1376w" sizes="(min-width: 720px) 66vw, 100vw" alt="Ongles amande aux tons marron et écaille, fil doré, posés sur des feuilles d'automne" loading="lazy" width="1376" height="1400"></figure>
-      <figure><img src="assets/img/bordeaux-700.webp" alt="Ongles amande bordeaux ornés de perles argentées" loading="lazy" width="525" height="700"></figure>
-      <figure><img src="assets/img/fleurs-700.webp" alt="Ongles courts rose pâle et cuivré avec petites fleurs marron" loading="lazy" width="700" height="677"></figure>
-      <figure><img src="assets/img/lignes-700.webp" alt="Ongles courts naturels avec traits et points noirs minimalistes" loading="lazy" width="526" height="700"></figure>
-      <figure><img src="assets/img/cerise-700.webp" alt="Nail art cerises rouges et vert pastel" loading="lazy" width="700" height="525"></figure>
+      <figure class="large" data-slot="galerie:1" data-grand><img src="assets/img/automne-1400.webp" srcset="assets/img/automne-700.webp 688w, assets/img/automne-1400.webp 1376w" sizes="(min-width: 720px) 66vw, 100vw" alt="Ongles amande aux tons marron et écaille, fil doré, posés sur des feuilles d'automne" loading="lazy" width="1376" height="1400"></figure>
+      <figure data-slot="galerie:2"><img src="assets/img/bordeaux-700.webp" alt="Ongles amande bordeaux ornés de perles argentées" loading="lazy" width="525" height="700"></figure>
+      <figure data-slot="galerie:3"><img src="assets/img/fleurs-700.webp" alt="Ongles courts rose pâle et cuivré avec petites fleurs marron" loading="lazy" width="700" height="677"></figure>
+      <figure data-slot="galerie:4"><img src="assets/img/lignes-700.webp" alt="Ongles courts naturels avec traits et points noirs minimalistes" loading="lazy" width="526" height="700"></figure>
+      <figure data-slot="galerie:5"><img src="assets/img/cerise-700.webp" alt="Nail art cerises rouges et vert pastel" loading="lazy" width="700" height="525"></figure>
     </div>
     <a class="insta" href="https://www.instagram.com/nails_by_kelly04/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@nails_by_kelly04</a>
   </div>
@@ -167,10 +176,14 @@
         <h3>Parrainage</h3>
         <p>Vous me présentez une amie ou un ami. Vous avez chacun 5 € de réduction sur votre prochaine prestation. Cumulable avec l'offre de première visite.</p>
       </div>
-      <div class="offre-item">
-        <p class="montant">5e · 10e</p>
+    </div>
+    <div class="offre-carte">
+      <div id="carte-demo"></div>
+      <div>
         <h3>Fidélité</h3>
-        <p>5 € offerts à votre 5e prestation. Votre 10e prestation est offerte.</p>
+        <p>Un tampon s'ajoute à chaque visite. À la 5e, 5 € vous sont offerts. Votre 10e prestation est offerte.</p>
+        <p>Retrouvez votre carte et vos rendez-vous dans votre espace cliente.</p>
+        <a class="btn btn-ligne" href="compte.html">Mon espace cliente</a>
       </div>
     </div>
   </div>
@@ -240,70 +253,102 @@
 
     <div id="zone-form">
     <p class="ferme" id="ferme" hidden></p>
-    <form class="form" id="form-rdv" novalidate>
-      <div class="champ">
-        <label for="nom">Prénom et nom</label>
-        <input id="nom" name="nom" autocomplete="name" required>
-        <p class="erreur" id="err-nom" hidden>Indiquez votre prénom et votre nom.</p>
+    <form class="form etapes-form" id="form-rdv" novalidate>
+      <div class="progres" aria-hidden="true">
+        <ol class="progres-points">
+          <li class="actif"><span></span>Prestation</li><li><span></span>Style</li><li><span></span>Créneaux</li><li><span></span>Vous</li>
+        </ol>
+        <div class="progres-barre"><div id="progres-plein"></div></div>
       </div>
-      <div class="deux">
-        <div class="champ">
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-          <p class="erreur" id="err-email" hidden>Indiquez une adresse e-mail valide.</p>
+      <p class="sr" id="etape-annonce" aria-live="polite">Étape 1 sur 4 : prestation</p>
+
+      <fieldset class="etape" data-etape="0">
+        <legend><h3 tabindex="-1">Quelle prestation ?</h3></legend>
+        <div class="choix-liste">
+            <label class="choix"><input type="radio" name="presta" value="Mise en beauté des mains" required><span class="choix-corps"><b>Mise en beauté des mains</b><small>30 min à 1 h</small></span><span class="choix-prix" data-presta="Mise en beauté des mains">15 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Gainage sur ongles naturels"><span class="choix-corps"><b>Gainage sur ongles naturels</b><small>1 h à 2 h</small></span><span class="choix-prix" data-presta="Gainage sur ongles naturels">25 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Pose américaine"><span class="choix-corps"><b>Pose américaine</b><small>1 h 30 à 3 h</small></span><span class="choix-prix" data-presta="Pose américaine">30 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Pose au chablon"><span class="choix-corps"><b>Pose au chablon</b><small>2 h à 4 h</small></span><span class="choix-prix" data-presta="Pose au chablon">40 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Semi-permanent"><span class="choix-corps"><b>Semi-permanent</b></span><span class="choix-prix" data-presta="Semi-permanent">20 €</span></label>
+            <label class="choix"><input type="radio" name="presta" value="Je ne sais pas encore"><span class="choix-corps"><b>Je ne sais pas encore</b><small>On en parle ensemble</small></span></label>
         </div>
-        <div class="champ">
-          <label for="tel">Téléphone <span class="aide">(facultatif)</span></label>
-          <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel">
-        </div>
-      </div>
-      <div class="champ">
-        <label for="presta">Prestation souhaitée</label>
-        <select id="presta" name="presta" required>
-          <option value="">Choisir une prestation</option>
-          <option>Mise en beauté des mains</option>
-          <option>Gainage sur ongles naturels</option>
-          <option>Pose américaine</option>
-          <option>Pose au chablon</option>
-          <option>Semi-permanent</option>
-          <option>Je ne sais pas encore</option>
-        </select>
         <p class="erreur" id="err-presta" hidden>Choisissez une prestation.</p>
+        <label class="case choix-option"><input type="checkbox" id="nailart"> <span>J'aimerais aussi du nail art <span class="aide">(supplément sur devis)</span></span></label>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="1" hidden>
+        <legend><h3 tabindex="-1">Votre style</h3></legend>
+        <p class="aide-champ">Forme souhaitée (facultatif)</p>
+        <div class="choix-formes">
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Amande"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V42C10 20 19 5 25 2c6 3 15 18 15 40v42"/></svg><span>Amande</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Carré"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V9c0-2 1-3 3-3h24c2 0 3 1 3 3v75"/></svg><span>Carré</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Carré arrondi"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V20C10 9 15 5 25 5s15 4 15 15v64"/></svg><span>Carré arrondi</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Stiletto"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V52C10 32 21 12 25 1c4 11 15 31 15 51v32"/></svg><span>Stiletto</span></label>
+            <label class="choix choix-forme"><input type="radio" name="forme" value="Coffin"><svg viewBox="0 0 50 84" aria-hidden="true"><path d="M10 84V42L18 5h14l8 37v42"/></svg><span>Coffin</span></label>
+          <label class="choix choix-forme sans"><input type="radio" name="forme" value="" checked><span>Pas de préférence</span></label>
+        </div>
+        <div class="champ">
+          <label for="photos">Photos d'inspiration <span class="aide">(3 au plus, facultatif)</span></label>
+          <label class="depot" for="photos" id="depot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+            <span><b>Ajouter des photos</b><br><small>ou les glisser ici</small></span>
+          </label>
+          <input id="photos" name="photos" type="file" accept="image/*" multiple class="sr">
+          <div class="vignettes" id="vignettes"></div>
+          <p class="erreur" id="err-photos" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="2" hidden>
+        <legend><h3 tabindex="-1">Vos créneaux</h3></legend>
+        <div class="champ">
+          <label for="creneaux">Quand êtes-vous disponible ?</label>
+          <textarea id="creneaux" name="creneaux" placeholder="Exemple : jeudi 17 entre 8 h et 11 h, ou samedi 19 l'après-midi" required></textarea>
+          <p class="aide-champ" id="aide-dispos">En général : lundi, jeudi et vendredi de 8 h à 11 h 30, samedi et dimanche de 10 h à 20 h.</p>
+          <p class="erreur" id="err-creneaux" hidden>Indiquez au moins un créneau.</p>
+        </div>
+        <div class="champ">
+          <label for="parrain">Qui vous a recommandé Nails by Kelly ? <span class="aide">(facultatif, pour le parrainage)</span></label>
+          <input id="parrain" name="parrain" placeholder="Prénom et nom, ou e-mail de la personne">
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="3" hidden>
+        <legend><h3 tabindex="-1">Vos coordonnées</h3></legend>
+        <p class="recap" id="recap"></p>
+        <p class="connecte" id="connecte" hidden></p>
+        <div class="champ">
+          <label for="nom">Prénom et nom</label>
+          <input id="nom" name="nom" autocomplete="name" required>
+          <p class="erreur" id="err-nom" hidden>Indiquez votre prénom et votre nom.</p>
+        </div>
+        <div class="deux">
+          <div class="champ">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="erreur" id="err-email" hidden>Indiquez une adresse e-mail valide.</p>
+          </div>
+          <div class="champ">
+            <label for="tel">Téléphone <span class="aide">(facultatif)</span></label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="message">Allergies ou précisions <span class="aide">(facultatif)</span></label>
+          <textarea id="message" name="message" placeholder="Allergie au latex, idée de nail art…"></textarea>
+        </div>
+        <input class="piege" type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="case"><input type="checkbox" id="majeur" required> J'ai 18 ans ou plus.</label>
+        <p class="erreur" id="err-majeur" hidden>Les rendez-vous sont réservés aux personnes majeures.</p>
+        <label class="case"><input type="checkbox" id="accord" required> J'accepte que Kelly garde ces informations, dont mes allergies, pour organiser mes rendez-vous. <a href="mentions-legales.html#donnees">En savoir plus</a></label>
+        <p class="erreur" id="err-accord" hidden>Cochez cette case pour envoyer votre demande.</p>
+      </fieldset>
+
+      <div class="etapes-nav">
+        <button class="btn btn-ligne" type="button" id="precedent" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Retour</button>
+        <button class="btn btn-plein" type="button" id="suivant">Continuer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-plein" type="submit" id="envoyer" hidden>Envoyer ma demande</button>
       </div>
-      <label class="case"><input type="checkbox" id="nailart"> J'aimerais aussi du nail art <span class="aide">(supplément sur devis)</span></label>
-      <div class="champ">
-        <label for="forme">Forme souhaitée <span class="aide">(facultatif)</span></label>
-        <select id="forme" name="forme">
-          <option value="">Pas de préférence</option>
-          <option>Amande</option><option>Carré</option><option>Carré arrondi</option><option>Stiletto</option><option>Coffin</option>
-        </select>
-      </div>
-      <div class="champ">
-        <label for="creneaux">Vos créneaux possibles</label>
-        <textarea id="creneaux" name="creneaux" placeholder="Exemple : jeudi 17 entre 8 h et 11 h, ou samedi 19 l'après-midi" required></textarea>
-        <p class="aide-champ" id="aide-dispos">En général : lundi, jeudi et vendredi de 8 h à 11 h 30, samedi et dimanche de 10 h à 20 h.</p>
-        <p class="erreur" id="err-creneaux" hidden>Indiquez au moins un créneau.</p>
-      </div>
-      <div class="champ">
-        <label for="photos">Photos d'inspiration <span class="aide">(3 au plus)</span></label>
-        <input id="photos" name="photos" type="file" accept="image/*" multiple>
-        <div class="vignettes" id="vignettes"></div>
-        <p class="erreur" id="err-photos" hidden></p>
-      </div>
-      <div class="champ">
-        <label for="message">Allergies ou précisions <span class="aide">(facultatif)</span></label>
-        <textarea id="message" name="message" placeholder="Allergie au latex, idée de nail art…"></textarea>
-      </div>
-      <div class="champ">
-        <label for="parrain">Qui vous a recommandé Nails by Kelly ? <span class="aide">(facultatif, pour le parrainage)</span></label>
-        <input id="parrain" name="parrain" placeholder="Prénom et nom, ou e-mail de la personne">
-      </div>
-      <input class="piege" type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="case"><input type="checkbox" id="majeur" required> J'ai 18 ans ou plus.</label>
-      <p class="erreur" id="err-majeur" hidden>Les rendez-vous sont réservés aux personnes majeures.</p>
-      <label class="case"><input type="checkbox" id="accord" required> J'accepte que Kelly garde ces informations, dont mes allergies, pour organiser mes rendez-vous. <a href="mentions-legales.html#donnees">En savoir plus</a></label>
-      <p class="erreur" id="err-accord" hidden>Cochez cette case pour envoyer votre demande.</p>
-      <button class="btn btn-plein" type="submit" id="envoyer">Envoyer ma demande</button>
       <p class="statut" id="statut" role="status" aria-live="polite"></p>
     </form>
     <div class="merci" id="merci" hidden tabindex="-1">
@@ -343,6 +388,7 @@
   </div>
 </footer>
 
+<script src="assets/carte.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

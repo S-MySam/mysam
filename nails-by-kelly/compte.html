@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace · Nails by Kelly</title>
+<meta name="claude:search" content="Espace cliente de Nails by Kelly, prothésiste ongulaire à Rouen. La cliente se connecte pour voir sa carte de fidélité à tampons, ses rendez-vous à venir et passés, ses réductions. Page claire en vert sapin et pastel.">
+<meta name="description" content="Votre espace cliente Nails by Kelly : carte de fidélité et rendez-vous.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F4A2C">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .moi { max-width: 760px; }
+  .moi h1 { font-size: clamp(32px, 7vw, 44px); }
+  .bloc-connexion { max-width: 460px; margin-top: 24px; }
+  .onglets-connexion { display: flex; gap: 6px; margin-bottom: 18px; }
+  .onglets-connexion button { flex: 1; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--ligne); background: #fff; font: 600 15px "Inter", sans-serif; color: var(--encre); cursor: pointer; }
+  .onglets-connexion button[aria-selected="true"] { background: var(--sapin); color: #fff; border-color: var(--sapin); }
+  .section-moi { margin-top: 36px; }
+  .section-moi h2 { font-size: 24px; margin-bottom: 12px; }
+  .rdv-ligne { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--ligne); }
+  .rdv-ligne b { font-weight: 600; }
+  .rdv-ligne span { color: var(--encre-2); font-size: 15px; }
+  .rdv-ligne .etat { justify-self: start; margin-top: 4px; font: 600 12px "Inter", sans-serif; padding: 3px 9px; border-radius: 999px; background: var(--pastel); color: var(--sapin); }
+  .rdv-ligne .etat.attente { background: #FFE6C7; color: #6B3A00; }
+  .vide { color: var(--encre-2); font-style: italic; }
+  .avantages-moi { background: var(--pastel-2); border-radius: 14px; padding: 16px 18px; }
+  .avantages-moi li { margin: 4px 0 4px 18px; }
+  .entete-moi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .lien-btn { background: none; border: 0; color: var(--sapin); text-decoration: underline; font: 500 15px "Inter", sans-serif; cursor: pointer; padding: 8px 0; min-height: 40px; }
+  .carte-zone { margin-top: 22px; }
+  .resume-carte { margin-top: 10px; color: var(--encre-2); }
+</style>
+</head>
+<body>
+<header class="entete ombre" id="entete">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Nails by Kelly, retour à l'accueil"><img src="assets/img/logo.png" alt="Nails by Kelly" width="900" height="584"></a>
+    <a class="btn btn-plein" href="./#rendez-vous">Prendre rendez-vous</a>
+  </div>
+</header>
+<main class="page-texte" id="contenu">
+  <div class="wrap moi">
+
+    <section id="ecran-connexion" hidden>
+      <h1>Mon espace</h1>
+      <p>Votre carte de fidélité et vos rendez-vous, au même endroit.</p>
+      <div class="bloc-connexion">
+        <div class="onglets-connexion" role="tablist">
+          <button role="tab" aria-selected="true" id="tab-connexion" aria-controls="form-connexion">Se connecter</button>
+          <button role="tab" aria-selected="false" id="tab-creer" aria-controls="form-creer">Créer mon compte</button>
+        </div>
+        <form class="form" id="form-connexion" novalidate>
+          <div class="champ"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="champ"><label for="c-mdp">Mot de passe</label><input id="c-mdp" type="password" autocomplete="current-password" required></div>
+          <button class="btn btn-plein" type="submit">Se connecter</button>
+          <p class="erreur" id="err-connexion" role="alert"></p>
+          <p class="note">Mot de passe oublié ? Demandez un nouveau code à Kelly, puis utilisez « Créer mon compte » pour choisir un nouveau mot de passe.</p>
+        </form>
+        <form class="form" id="form-creer" novalidate hidden>
+          <p class="note">Votre code personnel est dans le mail de confirmation de votre rendez-vous.</p>
+          <div class="champ"><label for="n-email">E-mail utilisé pour votre rendez-vous</label><input id="n-email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="champ"><label for="n-code">Code personnel</label><input id="n-code" autocomplete="one-time-code" autocapitalize="characters" maxlength="8" required></div>
+          <div class="champ"><label for="n-mdp">Choisissez un mot de passe <span class="aide">(8 caractères au moins)</span></label><input id="n-mdp" type="password" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn btn-plein" type="submit">Créer mon compte</button>
+          <p class="erreur" id="err-creer" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="ecran-moi" hidden>
+      <div class="entete-moi"><h1 id="bonjour">Bonjour</h1><button class="lien-btn" id="deco">Se déconnecter</button></div>
+      <div class="carte-zone"><div id="carte"></div><p class="resume-carte" id="resume-carte"></p></div>
+      <div class="section-moi" id="bloc-avantages" hidden><h2>Sur votre prochain rendez-vous</h2><div class="avantages-moi"><ul id="avantages"></ul></div></div>
+      <div class="section-moi"><h2>Rendez-vous à venir</h2><div id="a-venir"></div></div>
+      <div class="section-moi"><h2>Rendez-vous passés</h2><div id="passes"></div></div>
+      <div class="section-moi"><a class="btn btn-plein" href="./#rendez-vous">Prendre un nouveau rendez-vous</a></div>
+    </section>
+
+    <p id="chargement" class="vide">Chargement…</p>
+  </div>
+</main>
+<script src="assets/carte.js"></script>
+<script>
+{
+  const API = window.KELLY_API || "https://nails-by-kelly.samuel-mauviard.workers.dev";
+  const $ = id => document.getElementById(id);
+  let jeton = ""; try { jeton = localStorage.getItem("kelly-cliente") || ""; } catch {}
+  const garder = t => { jeton = t; try { t ? localStorage.setItem("kelly-cliente", t) : localStorage.removeItem("kelly-cliente"); } catch {} };
+  const appel = async (chemin, opts = {}) => {
+    const r = await fetch(API + chemin, { ...opts, headers: { "Content-Type": "application/json", ...(jeton ? { Authorization: "Bearer " + jeton } : {}), ...(opts.headers || {}) } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(j.error || "Erreur " + r.status), { status: r.status });
+    return j;
+  };
+  const horsLigne = m => m === "Failed to fetch" || /NetworkError|Load failed/.test(m) ? "L'espace cliente n'est pas disponible pour le moment. Réessayez plus tard." : m;
+  const dateFr = d => d ? new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "";
+  const heureFr = h => String(h || "").replace(":", " h ").replace(/ h 00$/, " h");
+
+  function connexion() { $("chargement").hidden = true; $("ecran-moi").hidden = true; $("ecran-connexion").hidden = false; }
+  function onglet(creer) {
+    $("tab-connexion").setAttribute("aria-selected", String(!creer)); $("tab-creer").setAttribute("aria-selected", String(creer));
+    $("form-connexion").hidden = creer; $("form-creer").hidden = !creer;
+  }
+  $("tab-connexion").onclick = () => onglet(false);
+  $("tab-creer").onclick = () => onglet(true);
+  if (new URLSearchParams(location.search).has("creer")) onglet(true);
+
+  $("form-connexion").addEventListener("submit", async e => {
+    e.preventDefault(); $("err-connexion").textContent = "";
+    try { const r = await appel("/compte/connexion", { method: "POST", body: JSON.stringify({ email: $("c-email").value, password: $("c-mdp").value }) }); garder(r.token); $("c-mdp").value = ""; charger(); }
+    catch (err) { $("err-connexion").textContent = horsLigne(err.message); }
+  });
+  $("form-creer").addEventListener("submit", async e => {
+    e.preventDefault(); $("err-creer").textContent = "";
+    if ($("n-mdp").value.length < 8) { $("err-creer").textContent = "Choisissez un mot de passe d'au moins 8 caractères."; return; }
+    try { const r = await appel("/compte/creer", { method: "POST", body: JSON.stringify({ email: $("n-email").value, code: $("n-code").value, password: $("n-mdp").value }) }); garder(r.token); $("n-mdp").value = ""; charger(true); }
+    catch (err) { $("err-creer").textContent = horsLigne(err.message); }
+  });
+  $("deco").onclick = () => { garder(""); connexion(); };
+
+  const ligne = (r, passe) => {
+    const d = document.createElement("div"); d.className = "rdv-ligne";
+    const b = document.createElement("b"); b.textContent = r.presta + (r.nailart ? " + nail art" : "");
+    const s = document.createElement("span");
+    s.textContent = r.date ? dateFr(r.date) + (r.heure ? " à " + heureFr(r.heure) : "") : "Créneaux proposés : " + (r.creneaux || "");
+    d.append(b, s);
+    if (!passe) { const e = document.createElement("span"); e.className = "etat" + (r.statut === "demande" ? " attente" : ""); e.textContent = r.statut === "demande" ? "Demande envoyée, en attente de confirmation" : "Confirmé" + (r.acompteRecu ? " · acompte reçu" : ""); d.append(e); }
+    return d;
+  };
+  async function charger(nouveau) {
+    if (!jeton) return connexion();
+    try {
+      const moi = await appel("/compte/moi");
+      $("chargement").hidden = true; $("ecran-connexion").hidden = true; $("ecran-moi").hidden = false;
+      $("bonjour").textContent = "Bonjour " + (moi.nom.split(/\s+/)[0] || "");
+      let vu = -1; try { vu = Number(localStorage.getItem("kelly-tampons-vus") ?? -1); } catch {}
+      CarteFidelite.monter($("carte"), { nom: moi.nom, tampons: moi.carte.tampons, animerDernier: vu >= 0 && moi.carte.tampons > vu });
+      try { localStorage.setItem("kelly-tampons-vus", String(moi.carte.tampons)); } catch {}
+      const reste = moi.carte.tampons >= 10 ? 0 : (moi.carte.tampons < 5 ? 5 - moi.carte.tampons : 10 - moi.carte.tampons);
+      $("resume-carte").textContent = moi.carte.tampons >= 10 ? "Carte complète : votre 10e prestation était offerte. Une nouvelle carte commence au prochain rendez-vous."
+        : moi.carte.tampons < 5 ? `Encore ${reste} visite${reste > 1 ? "s" : ""} avant vos 5 € offerts.` : `Encore ${reste} visite${reste > 1 ? "s" : ""} avant votre prestation offerte.`;
+      const av = moi.avantages || [];
+      $("bloc-avantages").hidden = !av.length;
+      $("avantages").replaceChildren(...av.map(a => Object.assign(document.createElement("li"), { textContent: a.texte })));
+      const auj = new Date().toISOString().slice(0, 10);
+      const venir = moi.rdvs.filter(r => r.statut === "demande" || (r.statut === "confirme" && (!r.date || r.date >= auj))).sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
+      $("a-venir").replaceChildren(...(venir.length ? venir.map(r => ligne(r, false)) : [Object.assign(document.createElement("p"), { className: "vide", textContent: "Aucun rendez-vous à venir." })]));
+      const passes = moi.visites.slice().reverse();
+      $("passes").replaceChildren(...(passes.length ? passes.map(v => ligne({ presta: v.presta, date: v.date }, true)) : [Object.assign(document.createElement("p"), { className: "vide", textContent: "Pas encore de rendez-vous passé." })]));
+      if (nouveau) $("bonjour").focus?.();
+    } catch (err) {
+      if (err.status === 401) { garder(""); connexion(); }
+      else { $("chargement").textContent = horsLigne(err.message); }
+    }
+  }
+  charger();
+}
+</script>
+</body>
+</html>
