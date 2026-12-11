@@ -34,7 +34,7 @@
     { url: "ia.html", titre: "MySam IA", resume: "Les applis et projets d’étude sur l’IA construits avec la communauté.", mots: "ia intelligence artificielle applis appli application outils projets communaute test globe" },
     { url: "realisations.html", titre: "Réalisations", resume: "Des exemples concrets de projets menés.", mots: "exemples exemple realisations realisation references projets concrets clients portfolio travaux" },
     { url: "actualites.html", titre: "Actualités", resume: "Les articles MySam : lancement bêta, Zodiac.", mots: "actualites actualite articles article blog nouveautes beta lancement news" },
-    { url: "index.html#pricing", titre: "Tarifs", resume: "Les prix pour les particuliers et les entreprises.", mots: "prix tarif tarifs cout combien payer paiement gratuit abonnement devis budget cher" },
+    { url: "particuliers.html", titre: "Tarifs", resume: "Les prix pour les particuliers et les entreprises.", mots: "prix tarif tarifs cout combien payer paiement gratuit abonnement devis budget cher" },
     { url: "rendezvous.html", titre: "Prendre rendez-vous", resume: "Choisir un créneau avec MySam.", mots: "rendez vous rdv creneau rencontrer appeler appel disponibilite reserver visio" },
     { url: "contact.html", titre: "Nous contacter", resume: "Envoyer un message à MySam.", mots: "contact contacter ecrire message email mail telephone question" }
   ];
@@ -223,9 +223,9 @@
   var L = function (url) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].url === url) return { titre: PAGES[i].titre, url: url }; return { titre: url, url: url }; };
   var QUICK = {
     emploi: { q: "Je cherche un emploi", a: function () { return ["Commencez par les outils gratuits. Scorez votre CV puis entraînez-vous à l’entretien.", [L("particuliers.html#score"), L("particuliers.html#cv"), L("particuliers.html#entretien")]]; } },
-    entreprise: { q: "Je suis une entreprise", a: function () { return ["On intervient en RH, en communication et sur les sites web. On commence par un diagnostic pour poser vos priorités.", [L("entreprises.html#domaines"), L("index.html#pricing"), L("contact.html")]]; } },
+    entreprise: { q: "Je suis une entreprise", a: function () { return ["On intervient en RH, en communication et sur les sites web. On commence par un diagnostic pour poser vos priorités.", [L("entreprises.html#domaines"), L("particuliers.html"), L("contact.html")]]; } },
     commerce: { q: "J’ai un commerce", a: function () { return ["Aurora aide les commerces à faire entrer plus de clients. Le diagnostic à distance est gratuit.", [L("aurora-en-detail.html"), L("commerces.html"), L("contact.html")]]; } },
-    tarifs: { q: "Les tarifs", a: function () { return [tarifsCourt(), [L("index.html#pricing"), RDV]]; } },
+    tarifs: { q: "Les tarifs", a: function () { return [tarifsCourt(), [L("particuliers.html"), RDV]]; } },
     humain: { q: "Parler à quelqu’un", a: function () { return ["Appelez le " + TEL + " du lundi au samedi de 9 h à 18 h ou prenez rendez-vous.", [RDV, L("contact.html"), { titre: "Appeler le " + TEL, url: "tel:+33669255304" }]]; } },
     domaines: { q: "Vos domaines", a: function () { return ["Trois domaines : RH et conseil, communication et digital, création de sites web.", [L("rh-conseil.html"), L("communication.html"), L("sites-web.html")]]; } },
     expert: { q: "Parler à un expert", a: function () { return ["Un expert MySam relit votre CV, vous fait passer un entretien blanc ou fait le point sur votre parcours. " + tarifsCourt().split(". ")[0] + ".", [L("particuliers.html#humain"), L("particuliers.html#bilan"), RDV]]; } },
@@ -303,7 +303,7 @@
       "Le visiteur est sur la page : " + PAGE + ".",
       "Pages du site (url | titre | contenu) :",
       PAGES.map(function (p) { return p.url + " | " + p.titre + " | " + p.resume; }).join("\n"),
-      "Tarifs actuels :\n" + (tarifsTexte() || "voir index.html#pricing"),
+      "Tarifs actuels :\n" + (tarifsTexte() || "voir particuliers.html"),
       "Contact : téléphone " + (c.telephone || TEL) + ", e-mail " + (c.email || "mysam.officiel@gmail.com") + ", " + (c.horaires || "du lundi au samedi de 9 h à 18 h") + ".",
       "Règles :",
       "- Comprends le sens de la demande même si les mots exacts ne sont pas sur le site. Exemple : « stratégie marque employeur » concerne rh-conseil.html et communication.html.",
