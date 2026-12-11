@@ -365,7 +365,7 @@ function buildPrompt(url,f){
     'Rends-moi le code complet corrigé, puis un court résumé des changements.\n\n';
   if(f.length===0){p+='Aucun problème majeur détecté — propose quand même les bonnes pratiques de durcissement (CSP, SRI, en-têtes).';}
   else{p+='Problèmes détectés :\n';f.forEach((x,i)=>{p+=(i+1)+'. ['+x.sev.toUpperCase()+'] '+(x.lbl||x.label)+' — '+x.detail+'\n   Correction attendue : '+x.reco+'\n';});}
-  p+='\nVoici mon code :\n[COLLE TON CODE ICI]';
+  p+='\n\nColle ci-dessous le code HTML de ton site, puis envoie :\n[COLLE ICI LE CODE DE TA PAGE]';
   return p;
 }
 function buildReport(url,f,score){
