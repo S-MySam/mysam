@@ -90,7 +90,37 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
   background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(255,255,255,.22) 34%,rgba(255,255,255,.18) 70%,rgba(255,255,255,.42)),rgba(255,255,255,.26);
   box-shadow:inset 1px 1px 1px rgba(255,255,255,.95),inset -1px -1px 1px rgba(59,31,107,.14),inset 0 -2px 6px rgba(255,255,255,.45),0 2px 6px rgba(26,16,48,.10),0 24px 60px -12px rgba(26,16,48,.28);
   -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.pc{filter:brightness(var(--dim,1))}
 .pc:focus-visible{outline:3px solid var(--dp);outline-offset:4px}
+@media (hover:hover){
+ .pc[aria-current="false"]{cursor:pointer;transition:translate .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+ .pc[aria-current="false"]:hover{translate:0 -34px;z-index:99!important;filter:brightness(1.05)!important;
+  box-shadow:inset 1px 1px 1px rgba(255,255,255,.95),inset -1px -1px 1px rgba(59,31,107,.14),inset 0 -2px 6px rgba(255,255,255,.45),0 2px 6px rgba(26,16,48,.10),0 34px 70px -10px rgba(26,16,48,.36)}
+ .pc-stage.drag .pc{translate:none!important}
+}
+@media (prefers-reduced-motion:reduce){.pc[aria-current="false"]:hover{translate:0 -12px}}
+.h-d{display:none}
+@media (hover:hover){.h-d{display:inline}.h-t{display:none}}
+/* bulles de verre */
+.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bub{position:absolute;border-radius:50%;
+  border:1px solid rgba(255,255,255,.65);
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,.10) 38%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.16) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 6px 8px 18px rgba(255,255,255,.28),inset -8px -10px 20px rgba(59,31,107,.10),0 10px 30px rgba(26,16,48,.10);
+  -webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);
+  animation:bub 14s ease-in-out infinite alternate}
+.b1{width:150px;height:150px;left:6%;top:16%}
+.b2{width:70px;height:70px;left:19%;top:62%;animation-duration:11s;animation-delay:-3s}
+.b3{width:110px;height:110px;right:8%;top:14%;animation-duration:16s;animation-delay:-6s}
+.b4{width:54px;height:54px;right:20%;top:56%;animation-duration:12s;animation-delay:-2s}
+.b5{width:190px;height:190px;right:3%;bottom:6%;animation-duration:18s;animation-delay:-8s}
+.b6{width:84px;height:84px;left:42%;top:9%;animation-duration:13s;animation-delay:-5s}
+.b7{width:38px;height:38px;left:30%;top:20%;animation-duration:10s}
+@keyframes bub{to{transform:translate3d(14px,-26px,0)}}
+@media(max-width:768px){.b1{width:96px;height:96px}.b3{width:74px;height:74px}.b5{width:120px;height:120px;right:-20px}.b2,.b4,.b7{display:none}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+.pc-stage,.pc-hint,.hero-home h1{position:relative;z-index:1}
+.hero-home h1{position:absolute}
 .pc-eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mp)}
 .pc-title{font-size:1.38rem;line-height:1.18;font-weight:700;letter-spacing:-.02em;color:var(--td)}
 .pc-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -150,6 +180,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
 
 <main>
 <section class="hero-home" aria-label="Choisir votre profil">
+  <div class="bubbles" aria-hidden="true"><span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="bub b4"></span><span class="bub b5"></span><span class="bub b6"></span><span class="bub b7"></span></div>
   <h1>MySam, conseil et service : choisissez votre profil</h1>
   <div class="pc-stage" id="pcs" role="group" aria-label="Les cinq profils. Flèches gauche et droite pour changer de profil.">
       <a class="pc" href="particuliers.html">
@@ -183,7 +214,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
         <span class="pc-cta">Accéder <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
   </div>
-  <p class="pc-hint">Faites glisser, puis touchez le profil qui vous correspond.</p>
+  <p class="pc-hint"><span class="h-d">Passez la souris sur un profil pour le faire monter, cliquez pour le mettre devant.</span><span class="h-t">Faites glisser, puis touchez le profil qui vous correspond.</span></p>
 </section>
 
 <section class="about" id="mysam">
@@ -293,7 +324,7 @@ footer{background:var(--td);color:rgba(255,255,255,.75);padding:80px 0 32px}
       el.style.zIndex=Math.round(100-a*10);
       el.style.opacity=a>N/2-.5?Math.max(0,(N/2-a)/.5):1;
       var center=a<.5;
-      el.style.filter=a<.5?'none':'brightness('+(1-Math.min(a,2)*.04).toFixed(2)+')';
+      el.style.setProperty('--dim',a<.5?'1':(1-Math.min(a,2)*.04).toFixed(2));
       el.setAttribute('aria-current',center?'true':'false');
       el.tabIndex=0;
     });
