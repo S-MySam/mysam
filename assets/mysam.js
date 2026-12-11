@@ -140,7 +140,11 @@
 
 
   var EX_NOMS = { entreprises: "Entreprises", particuliers: "Particuliers", commerces: "Commerces" };
+  var EX_DOM = { rh: "RH & Conseil", communication: "Communication", sites: "Création de sites web" };
   var EX_SUB = {
+    rh: "Des cas concrets en RH : le problème de départ, ce qui a été mis en place et le résultat.",
+    communication: "Des exemples de communication : le besoin de départ, ce qui a été fait et le résultat.",
+    sites: "Des sites réalisés par MySam : le besoin de départ, ce qui a été mis en place et le résultat.",
     tous: "Des sites, des accompagnements et des documents réalisés pour des clients, avec le besoin de départ et le résultat.",
     entreprises: "Des missions menées pour des organisations : le besoin de départ, ce qui a été mis en place et le résultat.",
     particuliers: "Des parcours de personnes accompagnées, avec leur accord : le besoin de départ et le résultat.",
@@ -152,18 +156,19 @@
     [].forEach.call(document.querySelectorAll("[data-exemples]"), function (el) {
       var u = el.getAttribute("data-exemples");
       if (!EX_SUB[u]) u = "tous";
-      var items = list.filter(function (r) { return u === "tous" || r.univers === u; }).slice(0, 3);
-      var href = "realisations.html" + (u === "tous" ? "" : "?univers=" + u);
+      var isDom = !!EX_DOM[u];
+      var items = list.filter(function (r) { return u === "tous" || (isDom ? r.domaine === u : r.univers === u); }).slice(0, 3);
+      var href = "realisations.html" + (u === "tous" ? "" : (isDom ? "#" + u : "?univers=" + u));
       var body = items.length ? '<div class="msb-ex-grid">' + items.map(function (r) {
         var im = safeImg(r.image1), client = r.anonyme ? "" : r.client;
         var res = String(r.resultat || r.action || r.besoin || "");
         if (res.length > 130) res = res.slice(0, 127).replace(/\s+\S*$/, "") + "…";
         return '<article class="msb-ex-card">' + (im ? '<img class="msb-ex-img" src="' + esc(im) + '" alt="" loading="lazy">' : '<div class="msb-ex-ph" aria-hidden="true">' + esc(r.titre) + '</div>') +
-          '<div class="msb-ex-body"><span class="msb-ex-tag">' + esc([EX_NOMS[r.univers] || "", client].filter(Boolean).join(" · ")) + '</span><h3>' + esc(r.titre) + '</h3>' + (res ? '<p>' + esc(res) + '</p>' : "") + '</div></article>';
+          '<div class="msb-ex-body"><span class="msb-ex-tag">' + esc([EX_DOM[r.domaine] || EX_NOMS[r.univers] || "", client].filter(Boolean).join(" · ")) + '</span><h3>' + esc(r.titre) + '</h3>' + (res ? '<p>' + esc(res) + '</p>' : "") + '</div></article>';
       }).join("") + '</div>' : '<div class="msb-ex-empty">Les premières réalisations seront publiées ici très prochainement.</div>';
       el.className = "msb-ex";
-      el.innerHTML = '<div class="msb-ex-in"><h2>Ce que MySam a déjà réalisé</h2><p class="msb-ex-sub">' + esc(EX_SUB[u]) + '</p>' + body +
-        '<a class="msb-ex-all" href="' + href + '">Voir toutes les réalisations <span aria-hidden="true">→</span></a></div>';
+      el.innerHTML = '<div class="msb-ex-in"><h2>Exemples concrets</h2><p class="msb-ex-sub">' + esc(EX_SUB[u]) + '</p>' + body +
+        '<a class="msb-ex-all" href="' + href + '">Voir tous les exemples <span aria-hidden="true">→</span></a></div>';
     });
   }
 

@@ -1,7 +1,7 @@
 [
   {
     "titre": "Corolle, un site pour une fleuriste sur commande",
-    "univers": "commerces",
+    "univers": "entreprises",
     "client": "Exemple fictif",
     "anonyme": false,
     "date": "2026-12",
@@ -9,11 +9,12 @@
     "action": "Un catalogue de bouquets, un simulateur de composition avec aperçu chiffré, les horaires du jour et les coordonnées. Toutes les données sont fictives.",
     "image1": "assets/realisations/corolle.webp",
     "lien": "https://my-sam.pro/exemples/corolle/",
-    "accord": true
+    "accord": true,
+    "domaine": "sites"
   },
   {
     "titre": "L'Atelier Marcel, un site de barbier avec réservation en ligne",
-    "univers": "commerces",
+    "univers": "entreprises",
     "client": "Exemple fictif",
     "anonyme": false,
     "date": "2026-12",
@@ -21,7 +22,8 @@
     "action": "Un parcours de réservation en quatre étapes (prestation, barbier, créneau, coordonnées), les horaires du jour et un rappel dans l'agenda. Salon, coordonnées et tarifs sont fictifs, rien n'est enregistré.",
     "image1": "assets/realisations/barbier.webp",
     "lien": "https://my-sam.pro/exemples/barbier/",
-    "accord": true
+    "accord": true,
+    "domaine": "sites"
   },
   {
     "titre": "Recrues qui repartent pendant la période d'essai : un site carrière où le candidat vit le métier avant de postuler",
@@ -33,7 +35,8 @@
     "action": "L'innovation : le candidat choisit un métier et vit sa journée heure par heure, avant de postuler. Il découvre les avantages comme les contraintes, puis candidate sans CV. Démonstration, rien n'est envoyé.",
     "image1": "assets/realisations/vis-ma-journee.webp",
     "lien": "https://my-sam.pro/exemples/vis-ma-journee/",
-    "accord": true
+    "accord": true,
+    "domaine": "rh"
   },
   {
     "titre": "Turnover : « la moitié de nos recrues repart avant 6 mois »",
@@ -45,7 +48,8 @@
     "action": "Analyse des départs, équipe projet RH, stay interviews, puis un plan d'action chiffré : annonces fidèles au poste, immersion avant signature, parrainage, points d'étape à J+7, J+21 et J+45.",
     "image1": "assets/realisations/cas-turnover.webp",
     "lien": "https://my-sam.pro/exemples/cas-rh/turnover.html",
-    "accord": true
+    "accord": true,
+    "domaine": "rh"
   },
   {
     "titre": "Carrière : « nos meilleurs éléments partent faute de perspectives »",
@@ -57,7 +61,8 @@
     "action": "Carte des métiers et des passerelles, bourse des postes interne, entretiens carrière et parcours certifiant du comptoir vers le commercial.",
     "image1": "assets/realisations/cas-carriere.webp",
     "lien": "https://my-sam.pro/exemples/cas-rh/carriere.html",
-    "accord": true
+    "accord": true,
+    "domaine": "rh"
   },
   {
     "titre": "Recrutement : « nos annonces restent en ligne des mois, personne ne postule »",
@@ -69,7 +74,8 @@
     "action": "Audit des annonces, annonces réécrites avec salaire et réalité du poste, réponse sous 48 h, ambassadeurs internes et partenariats avec les lycées professionnels.",
     "image1": "assets/realisations/cas-candidatures.webp",
     "lien": "https://my-sam.pro/exemples/cas-rh/candidatures.html",
-    "accord": true
+    "accord": true,
+    "domaine": "rh"
   },
   {
     "titre": "Intégration : « un nouvel arrivant sur trois ne reste pas un an »",
@@ -81,6 +87,7 @@
     "action": "Parcours d'intégration de 90 jours co-construit : contacts avant l'arrivée, parrain, rapport d'étonnement à J+30, points d'étape et bilan à J+90.",
     "image1": "assets/realisations/cas-integration.webp",
     "lien": "https://my-sam.pro/exemples/cas-rh/integration.html",
-    "accord": true
+    "accord": true,
+    "domaine": "rh"
   }
 ]

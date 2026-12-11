@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Réalisations — MySam</title>
-<meta name="description" content="Des exemples concrets de ce que MySam a fait pour des entreprises, des particuliers et des commerces.">
+<title>Exemples concrets — MySam</title>
+<meta name="description" content="Des exemples concrets de ce que MySam a fait : RH et conseil, communication, création de sites web.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
 html{overflow-x:clip}
@@ -33,7 +33,12 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 .rz-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--dp);margin:24px 0 8px;line-height:1.2}
 .rz-lead{color:var(--tm);margin-bottom:20px;max-width:60ch}
 .rz-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.rz-f{border:1.5px solid var(--bd);background:#fff;color:var(--dp);border-radius:999px;padding:8px 16px;font:600 .9rem/1.2 Inter,sans-serif;cursor:pointer}
+.rz-f{display:inline-block;text-decoration:none;border:1.5px solid var(--bd);background:#fff;color:var(--dp);border-radius:999px;padding:8px 16px;font:600 .9rem/1.2 Inter,sans-serif;cursor:pointer}
+.rz-f:hover{background:var(--ll)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.rz-sec{margin-top:40px}
+.rz-sec h2.rz-sh{font-size:1.5rem;color:var(--dp);margin-bottom:6px}
+.rz-sec .rz-sd{color:var(--tm);margin-bottom:18px;max-width:60ch}
 .rz-f[aria-pressed=true]{background:var(--dp);border-color:var(--dp);color:#fff}
 .rz-f:focus-visible{outline:3px solid var(--mp);outline-offset:2px}
 .rz-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-bottom:24px}
@@ -90,14 +95,13 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
   </div>
 </nav>
 <main class="container">
-  <h1 class="rz-h1">Réalisations</h1>
-  <p class="rz-lead">Des exemples concrets de ce qu’on a fait. Le besoin de départ, ce qu’on a mis en place et le résultat.</p>
-  <div class="rz-filters" role="group" aria-label="Filtrer les réalisations">
-    <button class="rz-f" type="button" data-u="tous" aria-pressed="true">Toutes</button>
-    <button class="rz-f" type="button" data-u="entreprises" aria-pressed="false">Entreprises</button>
-    <button class="rz-f" type="button" data-u="particuliers" aria-pressed="false">Particuliers</button>
-    <button class="rz-f" type="button" data-u="commerces" aria-pressed="false">Commerces</button>
-  </div>
+  <h1 class="rz-h1">Exemples concrets</h1>
+  <p class="rz-lead">Ce qu&rsquo;on a fait, domaine par domaine : le besoin de d&eacute;part, ce qu&rsquo;on a mis en place et le r&eacute;sultat.</p>
+  <nav class="rz-filters" aria-label="Aller &agrave; un domaine">
+    <a class="rz-f" href="#rh">RH &amp; Conseil</a>
+    <a class="rz-f" href="#communication">Communication</a>
+    <a class="rz-f" href="#sites">Cr&eacute;ation de sites web</a>
+  </nav>
   <div id="rz" aria-live="polite"><noscript><p class="rz-lead">Activez JavaScript pour voir les réalisations.</p></noscript></div>
   <aside class="rz-commu">
     <p>Envie de voir ce que la communauté MySam construit&nbsp;? Des applis testées à plusieurs et améliorées avec vos retours.</p>
@@ -128,33 +132,41 @@ footer{background:var(--td);color:rgba(255,255,255,.8);padding:40px 24px;margin-
 <script src="assets/mysam.js"></script>
 <script>
 (function(){
-  var box=document.getElementById("rz"),btns=document.querySelectorAll(".rz-f");
+  var box=document.getElementById("rz");
   var NOMS={entreprises:"Entreprises",particuliers:"Particuliers",commerces:"Commerces"};
   var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function img(p){return window.MySam?MySam.safeImg(p):"";}
   function url(u){return window.MySam?MySam.safeUrl(u):"";}
   function mois(d){var m=String(d||"").match(/^(\d{4})-(\d{2})/);return m?MOIS[+m[2]-1]+" "+m[1]:"";}
-  var all=[],u=new URLSearchParams(location.search).get("univers");
-  if(!NOMS[u])u="tous";
+  var all=[];
   function card(r){
     var ims=[r.image1,r.image2,r.image3].map(img).filter(Boolean),logo=img(r.logo),lien=url(r.lien);
     var client=r.anonyme?"":r.client;
     var rows=[["Le besoin",r.besoin],["Ce qu’on a fait",r.action],["Le résultat",r.resultat]].filter(function(x){return x[1];});
     return '<article class="rz-card">'+(ims[0]?'<img class="rz-img" src="'+esc(ims[0])+'" alt="" loading="lazy">':'<div class="rz-ph" aria-hidden="true">'+esc(r.titre)+'</div>')+
       '<div class="rz-body"><div class="rz-top">'+(logo&&!r.anonyme?'<img class="rz-logo" src="'+esc(logo)+'" alt="'+esc(client||"Logo")+'">':'')+
-      '<div><span class="rz-tag">'+esc(NOMS[r.univers]||"")+'</span>'+(client||r.date?'<div class="rz-client">'+esc([client,mois(r.date)].filter(Boolean).join(" · "))+'</div>':'')+'</div></div>'+
+      '<div><span class="rz-tag">'+esc(({rh:"RH & Conseil",communication:"Communication",sites:"Création de sites web"})[r.domaine]||NOMS[r.univers]||"")+'</span>'+(client||r.date?'<div class="rz-client">'+esc([client,mois(r.date)].filter(Boolean).join(" · "))+'</div>':'')+'</div></div>'+
       '<h2>'+esc(r.titre)+'</h2>'+(rows.length?'<dl>'+rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>';}).join("")+'</dl>':'')+
       (ims.length>1?'<div class="rz-more">'+ims.slice(1).map(function(i){return '<img src="'+esc(i)+'" alt="" loading="lazy">';}).join("")+'</div>':'')+
       (lien?'<a class="rz-link" href="'+esc(lien)+'" target="_blank" rel="noopener">Voir le projet →</a>':'')+'</div></article>';
   }
+  var DOM=[
+    {k:"rh",t:"RH & Conseil",d:"Des cas concrets en RH : le problème de départ, ce qu’on a mis en place et le résultat."},
+    {k:"communication",t:"Communication",d:"Des exemples de communication : le besoin de départ, ce qui a été fait et le résultat."},
+    {k:"sites",t:"Création de sites web",d:"Des sites réalisés par MySam, avec le besoin de départ et ce qui a été mis en place."}
+  ];
   function draw(){
-    [].forEach.call(btns,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-u")===u));});
-    var list=all.filter(function(r){return u==="tous"||r.univers===u;});
-    box.innerHTML=list.length?'<div class="rz-grid">'+list.map(card).join("")+'</div>'
-      :'<div class="rz-empty">'+(all.length?"Pas encore de réalisation dans cette catégorie.":"Les premières réalisations arrivent bientôt.")+'</div>';
+    var html=DOM.map(function(g){
+      var list=all.filter(function(r){return r.domaine===g.k;});
+      return '<section class="rz-sec" id="'+g.k+'"><h2 class="rz-sh">'+g.t+'</h2><p class="rz-sd">'+g.d+'</p>'+
+        (list.length?'<div class="rz-grid">'+list.map(card).join("")+'</div>':'<div class="rz-empty">Les premiers exemples arrivent bientôt.</div>')+'</section>';
+    }).join("");
+    var autres=all.filter(function(r){return !DOM.some(function(g){return g.k===r.domaine;});});
+    if(autres.length)html+='<section class="rz-sec" id="autres"><h2 class="rz-sh">Autres</h2><div class="rz-grid">'+autres.map(card).join("")+'</div></section>';
+    box.innerHTML=html;
+    if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
   }
-  [].forEach.call(btns,function(b){b.addEventListener("click",function(){u=b.getAttribute("data-u");history.replaceState(null,"",u==="tous"?"realisations.html":"realisations.html?univers="+u);draw();});});
   fetch("data/realisations.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];}).catch(function(){return[];}).then(function(d){
     all=(Array.isArray(d)?d:[]).filter(function(r){return r&&r.titre&&r.accord!==false;});draw();
   });

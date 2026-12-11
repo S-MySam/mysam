@@ -115,6 +115,20 @@
     .ft-links a:hover{color:rgba(255,255,255,.7)}
     @media(max-width:1024px){.hero-grid{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr 1fr;gap:28px}}
     @media(max-width:768px){.ft-grid{grid-template-columns:1fr;gap:24px}.hero-stats{flex-direction:column;gap:14px}}
+/* Habillage des côtés de l'écran : lignes ondulées, comme MySam Secure */
+.waves-side{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 11%,transparent 24%,transparent 76%,#000 89%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 11%,transparent 24%,transparent 76%,#000 89%,#000 100%)}
+.waves-side svg{position:absolute;top:-30%;left:-30%;width:160%;height:160%;transform:rotate(-12deg)}
+.waves-side path{fill:none}
+.ws1{animation:wsd1 19s ease-in-out infinite alternate}.ws2{animation:wsd2 23s ease-in-out infinite alternate}
+.ws3{animation:wsd3 17s ease-in-out infinite alternate}.ws4{animation:wsd4 27s ease-in-out infinite alternate}
+.ws5{animation:wsd5 21s ease-in-out infinite alternate}.ws6{animation:wsd2 25s ease-in-out infinite alternate}
+@keyframes wsd1{to{transform:translate(42px,-12px)}}@keyframes wsd2{to{transform:translate(-38px,16px)}}
+@keyframes wsd3{to{transform:translate(50px,10px)}}@keyframes wsd4{to{transform:translate(-30px,-18px)}}
+@keyframes wsd5{to{transform:translate(36px,14px)}}
+@media (max-width:1000px){.waves-side{display:none}}
+@media (prefers-reduced-motion:reduce){.waves-side path{animation:none}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -122,6 +136,15 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 <body>
+<div class="waves-side" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <path class="ws1" d="M-120,140 C180,102 360,178 620,140 S1120,102 1620,140" stroke="#7B4FCF" stroke-width="1.4" opacity=".30"/>
+  <path class="ws2" d="M-120,260 C180,300 380,210 640,260 S1160,310 1620,260" stroke="#3B1F6B" stroke-width="1.6" opacity=".22"/>
+  <path class="ws3" d="M-120,400 C200,358 400,445 660,400 S1180,355 1620,400" stroke="#FF6B35" stroke-width="1.3" opacity=".28"/>
+  <path class="ws4" d="M-120,540 C200,580 420,480 680,540 S1180,585 1620,540" stroke="#5A2FA3" stroke-width="1.6" opacity=".24"/>
+  <path class="ws5" d="M-120,680 C220,640 440,720 700,680 S1200,638 1620,680" stroke="#7B4FCF" stroke-width="1.3" opacity=".28"/>
+  <path class="ws6" d="M-120,810 C200,850 420,770 700,810 S1180,850 1620,810" stroke="#3B1F6B" stroke-width="1.4" opacity=".2"/>
+</svg></div>
+
     <nav class="nav" id="navbar">
       <div class="container">
         <div class="nav-in">
@@ -185,7 +208,7 @@
                     <a href="sites-web.html">D&eacute;couvrir &rarr;</a>
                 </div>
             </div>
-            <p class="real-cta" data-realisations="entreprises" hidden><a href="realisations.html?univers=entreprises" class="btn btn-or">Voir des exemples concrets &rarr;</a></p>
+            <p class="real-cta" data-realisations="entreprises" hidden><a href="realisations.html" class="btn btn-or">Voir des exemples concrets &rarr;</a></p>
         </section>
 
         <section class="model">
