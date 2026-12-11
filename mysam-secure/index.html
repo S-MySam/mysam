@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySam Secure</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --bg:#241043; --bg2:#3B1F6B; --panel:#3a2470; --line:#55389a; --txt:#f6f2ff; --muted:#c9bdf0;
+    --violet:#7B4FCF; --violetc:#a07fe0; --mysam:#5A2FA3; --lilas:#EDE7FF; --orange:#FF6B35;
+    --crit:#ff5a6a; --eleve:#ff9f45; --moyen:#ffd24d; --info:#9b8ad6; --ok:#FF6B35;
+    --stone:#6f5fab; --stone2:#564787;
+    --font:'Inter',system-ui,-apple-system,sans-serif; --title:'Playfair Display',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(900px 520px at 50% -5%,#5A2FA3 0%,var(--bg2) 42%,var(--bg) 100%);
+    color:var(--txt);font-family:var(--font);overflow-x:hidden;min-height:100vh}
+  .chip{display:inline-flex;align-items:center;gap:9px;background:rgba(123,79,207,.22);
+    border:1px solid var(--line);padding:8px 15px;border-radius:999px;
+    font-family:var(--title);font-weight:600;font-size:16px}
+  .chip .pt{width:9px;height:9px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 12px var(--orange);animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .btn{padding:14px 26px;border-radius:999px;border:none;cursor:pointer;background:var(--orange);
+    color:#2a1203;font-weight:700;font-size:15px;font-family:var(--font)}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+
+  /* ---- écran d'accueil ---- */
+  #intro{min-height:100vh;display:grid;place-items:center;padding:30px 20px}
+  .introcard{width:min(560px,94vw);text-align:center}
+  .introcard h1{font-family:var(--title);font-weight:600;font-size:36px;margin:22px 0 12px;line-height:1.12}
+  .introcard p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px;margin:0 auto 22px}
+  .field{text-align:left;margin:0 auto 14px;max-width:500px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px 4px}
+  #url,#code{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);
+    color:var(--txt);font-size:14px;font-family:var(--font);padding:13px 16px;outline:none}
+  #url{border-radius:999px}
+  #code{min-height:120px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
+  #url:focus,#code:focus{border-color:var(--violetc)}
+  .note{margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .how{margin-top:8px;font-size:12px;color:var(--violetc);cursor:pointer;text-decoration:underline}
+
+  /* ---- scène ---- */
+  #run{display:none;min-height:100vh;flex-direction:column}
+  #run.on{display:flex}
+  .head{display:flex;align-items:center;gap:12px;padding:18px 24px;flex-wrap:wrap}
+  .head .sub{color:var(--muted);font-size:13px}
+  #target{color:var(--violetc)}
+  .feed{position:absolute;top:66px;right:20px;width:258px;background:rgba(36,16,67,.72);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;backdrop-filter:blur(4px)}
+  .feed h4{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+  .feed li{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:var(--muted)}
+  .feed li.cur{color:var(--txt)} .feed li.ok{color:var(--orange)}
+  .scene{flex:1;position:relative;display:grid;place-items:end center;padding-bottom:70px}
+  .ground{position:absolute;left:0;right:0;bottom:56px;height:2px;background:var(--line)}
+  .build{position:relative;width:270px;display:flex;flex-direction:column;align-items:center}
+  .castle{position:relative;width:258px;height:232px}
+  .block{position:absolute;width:46px;height:40px;border-radius:6px;
+    background:linear-gradient(180deg,var(--stone),var(--stone2));border:1px solid #6a56a6;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 3px 6px rgba(0,0,0,.3);opacity:0}
+  .block.set{animation:drop .45s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes drop{0%{opacity:0;transform:translateY(-230px)}60%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+  .flag{position:absolute;left:50%;transform:translateX(-50%) scaleY(0);transform-origin:bottom;
+    bottom:232px;width:2px;height:46px;background:var(--lilas);transition:transform .5s .2s}
+  .flag.up{transform:translateX(-50%) scaleY(1)}
+  .flag::after{content:"";position:absolute;top:0;left:2px;border:9px solid transparent;
+    border-left-color:var(--orange);border-top-color:var(--orange)}
+  .crew{position:relative;width:270px;height:112px;display:flex;justify-content:space-around;align-items:flex-end}
+  .mas{height:92px;width:74px;position:relative;animation:bob .6s ease-in-out infinite alternate}
+  .mas img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;
+    filter:drop-shadow(0 5px 7px rgba(0,0,0,.4));opacity:0;transition:opacity .12s}
+  .mas img.on{opacity:1}
+  @keyframes bob{to{transform:translateY(-6px)}}
+  .mas.place{animation:hop .4s ease}
+  @keyframes hop{30%{transform:translateY(-26px)}100%{transform:translateY(0)}}
+  .bar{position:absolute;left:0;right:0;bottom:0;padding:12px 24px;background:linear-gradient(0deg,rgba(36,16,67,.92),transparent)}
+  .barlbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .barlbl b{color:var(--txt)}
+  .track{height:7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violetc));transition:width .3s}
+
+  /* ---- résultats ---- */
+  #results{display:none;max-width:760px;margin:0 auto;padding:24px 20px 60px}
+  #results.on{display:block}
+  .scoreline{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+  .scoreline .big{font-family:var(--title);font-weight:600;font-size:46px}
+  .verdict{font-size:15px;color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+  .find{background:var(--panel);border:1px solid var(--line);border-left-width:4px;border-radius:12px;
+    padding:14px 16px;margin-bottom:10px}
+  .find.crit{border-left-color:var(--crit)} .find.eleve{border-left-color:var(--eleve)}
+  .find.moyen{border-left-color:var(--moyen)} .find.info{border-left-color:var(--info)}
+  .find .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .find .lbl{font-weight:600}
+  .find .sev{font-size:11px;text-transform:uppercase;color:var(--muted)}
+  .find .detail{font-size:13.5px;color:#e4dbff;margin-top:5px}
+  .find .reco{font-size:13px;color:var(--orange);margin-top:6px}
+  .server{background:rgba(123,79,207,.12);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;
+    font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6}
+  .server b{color:var(--txt)}
+  .promptbox{position:relative;margin-top:8px}
+  textarea.out{width:100%;min-height:150px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(0,0,0,.25);color:#e4dbff;font-family:ui-monospace,monospace;font-size:12px;padding:14px;resize:vertical}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--orange);color:#2a1203;
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+
+  /* ---- fond : vagues animées + logo ---- */
+  .waves{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .waves svg{position:absolute;top:-30%;left:-30%;width:160%;height:160%;transform:rotate(-12deg)}
+  .w1{animation:dr1 19s ease-in-out infinite alternate}
+  .w2{animation:dr2 23s ease-in-out infinite alternate}
+  .w3{animation:dr3 17s ease-in-out infinite alternate}
+  .w4{animation:dr4 27s ease-in-out infinite alternate}
+  .w5{animation:dr5 21s ease-in-out infinite alternate}
+  @keyframes dr1{to{transform:translate(42px,-12px)}}
+  @keyframes dr2{to{transform:translate(-38px,16px)}}
+  @keyframes dr3{to{transform:translate(50px,10px)}}
+  @keyframes dr4{to{transform:translate(-30px,-18px)}}
+  @keyframes dr5{to{transform:translate(36px,14px)}}
+  #intro,#run,#results{position:relative;z-index:1}
+  .logo{position:fixed;top:16px;right:22px;z-index:4;font-family:var(--title);font-weight:600;
+    font-size:20px;color:var(--lilas);display:flex;align-items:center;gap:7px}
+  .logo .d{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="waves"><svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <path class="w1" d="M-120,140 C180,102 360,178 620,140 S1120,102 1620,140" stroke="#a07fe0" stroke-width="1.4" opacity=".14"/>
+  <path class="w2" d="M-120,300 C180,340 380,250 640,300 S1160,350 1620,300" stroke="#2f1d5e" stroke-width="1.6" opacity=".3"/>
+  <path class="w3" d="M-120,460 C200,418 400,505 660,460 S1180,415 1620,460" stroke="#a07fe0" stroke-width="1.3" opacity=".12"/>
+  <path class="w4" d="M-120,620 C200,660 420,560 680,620 S1180,665 1620,620" stroke="#34206a" stroke-width="1.6" opacity=".3"/>
+  <path class="w5" d="M-120,780 C220,740 440,820 700,780 S1200,738 1620,780" stroke="#a07fe0" stroke-width="1.2" opacity=".1"/>
+</svg></div>
+<div class="logo">MySam<span class="d"></span></div>
+
+<!-- ======= ACCUEIL ======= -->
+<section id="intro">
+  <div class="introcard">
+    <div class="chip"><span class="pt"></span>MySam&nbsp;Secure</div>
+    <h1>Analysez la sécurité de votre site</h1>
+    <p>Scan complet par URL (en-têtes, HTTPS, certificat, fichiers exposés, secrets, scripts…), ou analyse immédiate en collant le code de votre page. Vous obtenez un score, les corrections concrètes, un rapport et un prompt prêt à coller à une IA pour tout réparer.</p>
+    <form id="introform">
+      <div class="field"><label>Adresse de votre site</label>
+        <input id="url" type="text" placeholder="https://votre-site.fr" autocomplete="off"></div>
+      <button class="btn" type="submit" style="width:100%;max-width:500px">Analyser mon site</button>
+      <div class="how" id="how" style="margin-top:16px">Analyser en collant le code (avancé)</div>
+      <div class="field" id="codewrap" style="display:none;margin-top:12px">
+        <label>Code de la page (HTML)</label>
+        <textarea id="code" placeholder="Collez le code source de la page…"></textarea>
+      </div>
+    </form>
+    <div class="note">Scan non intrusif · lecture seule · le moteur ne modifie rien sur le site</div>
+  </div>
+</section>
+
+<!-- ======= ANALYSE ======= -->
+<section id="run">
+  <div class="head">
+    <div class="chip"><span class="pt"></span>MySam&nbsp;Secure</div>
+    <div class="sub"><span id="target"></span><span id="sub">Analyse en cours…</span></div>
+  </div>
+  <div class="feed"><h4>Analyse de sécurité</h4><ul id="feedlist"></ul></div>
+  <div class="scene">
+    <div class="ground"></div>
+    <div class="build">
+      <div class="castle" id="castle"><div class="flag" id="flag"></div></div>
+      <div class="crew" id="crew"></div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="barlbl"><span id="barstatus">Analyse…</span><b><span id="barpct">0</span>% sécurisé</b></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+</section>
+
+<!-- ======= RÉSULTATS ======= -->
+<section id="results">
+  <div class="chip"><span class="pt"></span>MySam&nbsp;Secure</div>
+  <div class="scoreline" style="margin-top:18px">
+    <div class="big"><span id="rscore">0</span><span style="font-size:22px;color:var(--muted)">/100</span></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="copyprompt">📋 Copier le prompt IA</button>
+    <button class="btn ghost" id="dlreport">📄 Copier le rapport</button>
+    <button class="btn ghost" id="again">↻ Analyser une autre page</button>
+  </div>
+  <div id="findings"></div>
+  <div class="server" id="serverbox"></div>
+  <h4 style="margin:22px 0 8px;font-family:var(--title);font-weight:600;font-size:18px">Prompt à donner à une IA pour corriger</h4>
+  <div class="promptbox"><textarea class="out" id="promptout" readonly></textarea></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ MOTEUR D'ANALYSE (dans le navigateur, sur le code collé) ============ */
+function analyze(html, url){
+  const f=[]; const add=(label,sev,detail,reco)=>f.push({label,sev,detail,reco});
+  let host=''; try{host=new URL(url).host;}catch(e){}
+
+  // 1) scripts tiers sans SRI
+  const scripts=(html.match(/<script\b[^>]*>/gi)||[]);
+  let nosri=0;
+  scripts.forEach(s=>{
+    const m=s.match(/src\s*=\s*["']([^"']+)["']/i);
+    if(m && /^https?:\/\//i.test(m[1])){
+      try{ if(new URL(m[1]).host!==host && !/integrity\s*=/i.test(s)) nosri++; }catch(e){}
+    }
+  });
+  if(nosri) add('Scripts tiers sans SRI','moyen',
+    nosri+' script(s) de CDN chargé(s) sans vérification d\'intégrité.',
+    'Ajoute integrity="sha384-…" et crossorigin="anonymous" sur chaque script externe.');
+
+  // 2) contenu non sécurisé (http://)
+  const mixed=(html.match(/(?:src|href|action)\s*=\s*["']http:\/\/[^"']+["']/gi)||[]);
+  if(mixed.length) add('Ressources chargées en http://','moyen',
+    mixed.length+' ressource(s) non chiffrée(s) sur la page.',
+    'Passe toutes les URLs en https:// (sinon le navigateur les bloque ou alerte).');
+
+  // 3) secrets / clés en dur (critique)
+  const pats=[[/AKIA[0-9A-Z]{16}/,'clé AWS'],[/AIza[0-9A-Za-z_\-]{35}/,'clé Google API'],
+    [/sk_live_[0-9a-zA-Z]{20,}/,'clé Stripe live'],[/ghp_[0-9A-Za-z]{30,}/,'token GitHub'],
+    [/(?:api[_-]?key|secret|token|password|passwd)\s*[:=]\s*["'][^"']{8,}["']/i,'secret en dur']];
+  const found=pats.filter(p=>p[0].test(html)).map(p=>p[1]);
+  if(found.length) add('Clé/secret exposé dans le code','critique',
+    'Détecté : '+found.join(', ')+'. Tout code public est lisible par n\'importe qui.',
+    'Retire la clé du code, révoque-la immédiatement, et passe par un backend ou une variable d\'environnement.');
+
+  // 4) pas de CSP
+  if(!/http-equiv\s*=\s*["']content-security-policy["']/i.test(html))
+    add('Pas de Content-Security-Policy','moyen',
+      'Aucune CSP détectée : première barrière anti-XSS absente.',
+      'Ajoute une balise <meta http-equiv="Content-Security-Policy" content="…"> ou l\'en-tête côté serveur.');
+
+  // 5) liens _blank sans noopener
+  const links=(html.match(/<a\b[^>]*>/gi)||[]);
+  const tb=links.filter(a=>/target\s*=\s*["']_blank["']/i.test(a) && !/rel\s*=\s*["'][^"']*noopener/i.test(a));
+  if(tb.length) add('Liens _blank sans rel="noopener"','moyen',
+    tb.length+' lien(s) ouvrant un onglet sans protection (faille d\'onglet).',
+    'Ajoute rel="noopener noreferrer" sur ces liens.');
+
+  // 6) eval / document.write
+  if(/\beval\s*\(/.test(html)||/document\.write\s*\(/.test(html))
+    add('eval() ou document.write() détecté','moyen',
+      'Fonctions à risque, vecteurs d\'injection courants.',
+      'Remplace par textContent / createElement et une logique sûre.');
+
+  // 7) formulaire en http
+  if(/<form\b[^>]*action\s*=\s*["']http:\/\//i.test(html))
+    add('Formulaire envoyé en http','eleve',
+      'Les données du formulaire transitent en clair.',
+      'Change l\'action du formulaire pour une URL https.');
+
+  // 8) handlers inline
+  if(/\son(click|load|error|mouseover|submit)\s*=\s*["']/i.test(html))
+    add('JavaScript inline (onclick=…)','info',
+      'Le JS inline empêche une CSP stricte.',
+      'Déplace le JS dans un fichier et attache les événements via addEventListener.');
+
+  return f;
+}
+const POIDS={critique:32,eleve:18,moyen:9,info:3};
+function scoreOf(f){ return Math.max(0,100-f.reduce((s,x)=>s+(POIDS[x.sev]||0),0)); }
+
+const CHECKS=['En-têtes & CSP','Scripts tiers (SRI)','Secrets exposés','Contenu http://',
+  'Liens & onglets','eval / injection','Formulaires'];
+
+/* ============ MASCOTTES ============ */
+const colors=['violet','bleu','orange','jaune','rouge'];
+const crew=document.getElementById('crew');
+const seq=['front','q','side','q'];
+const masEls=colors.map((c,i)=>{
+  const d=document.createElement('div'); d.className='mas'; d.style.animationDelay=(-i*0.12)+'s';
+  d.innerHTML=['front','q','side'].map(pz=>`<img data-p="${pz}" class="${pz==='front'?'on':''}" src="${c}-${pz}.png">`).join('');
+  crew.appendChild(d); let k=0;
+  setInterval(()=>{k=(k+1)%seq.length;const w=seq[k];d.querySelectorAll('img').forEach(im=>im.classList.toggle('on',im.dataset.p===w));},300+i*45);
+  return d;
+});
+function faceSide(d){d.querySelectorAll('img').forEach(im=>im.classList.toggle('on',im.dataset.p==='side'));}
+
+/* ============ CHÂTEAU ============ */
+const castle=document.getElementById('castle');
+const BW=46,BH=40,GX=6,GY=4,CW=258; const slots=[];
+for(let r=0;r<5;r++){const n=5-r;const rw=n*BW+(n-1)*GX;const x0=(CW-rw)/2;
+  for(let c=0;c<n;c++) slots.push({x:x0+c*(BW+GX),y:r*(BH+GY)});}
+const blocks=slots.map(s=>{const b=document.createElement('div');b.className='block';
+  b.style.left=s.x+'px';b.style.bottom=s.y+'px';castle.appendChild(b);return b;});
+
+/* ============ DÉROULÉ ============ */
+const feed=document.getElementById('feedlist'); let shown=[];
+function render(){feed.innerHTML=shown.map((t,i)=>{const last=i===shown.length-1;
+  return `<li class="${last?'cur':'ok'}"><span>${last?'▸':'✓'}</span><span>${t}</span></li>`;}).join('');}
+
+let STATE={f:[],score:0,url:''};
+function runAnalysis(url,f){
+  const score=scoreOf(f);
+  STATE={f,score,url};
+  document.getElementById('intro').style.display='none';
+  document.getElementById('run').classList.add('on');
+  document.getElementById('target').textContent=url?url+' · ':'';
+  const targetBlocks=Math.round(score/100*blocks.length);
+  const fill=document.getElementById('fill'),barpct=document.getElementById('barpct');
+  const sub=document.getElementById('sub'),barstatus=document.getElementById('barstatus');
+  const flag=document.getElementById('flag');
+  let p=0,placed=0,ci=0,lastC=0;
+  const timer=setInterval(()=>{
+    p=Math.min(score,p+2); barpct.textContent=p; fill.style.width=p+'%';
+    const tb=Math.round(p/100*blocks.length);
+    while(placed<tb && placed<targetBlocks){blocks[placed].classList.add('set');
+      const m=masEls[placed%masEls.length];m.classList.add('place');faceSide(m);
+      setTimeout(()=>m.classList.remove('place'),400);placed++;}
+    if(p-lastC>=Math.max(6,score/CHECKS.length) && ci<CHECKS.length){
+      shown.push(CHECKS[ci]); if(shown.length>5)shown.shift(); render();
+      sub.textContent='Vérification : '+CHECKS[ci]; barstatus.textContent=sub.textContent; ci++; lastC=p;}
+    if(p>=score){
+      clearInterval(timer);
+      while(placed<targetBlocks){blocks[placed].classList.add('set');placed++;}
+      if(score>=90) flag.classList.add('up');
+      shown=CHECKS.slice(); feed.innerHTML=CHECKS.map(c=>`<li class="ok"><span>✓</span><span>${c}</span></li>`).join('');
+      const nb=f.length;
+      sub.textContent = nb===0 ? '✓ Analyse terminée — aucun problème détecté'
+        : (score>=85?'✓ Analyse terminée — bon niveau':'⚠ Analyse terminée — '+nb+' point(s) à corriger');
+      barstatus.textContent='Terminé';
+      setTimeout(showResults,900);
+    }
+  },55);
+}
+
+/* ============ RÉSULTATS ============ */
+function showResults(){
+  document.getElementById('run').classList.remove('on');
+  const r=document.getElementById('results'); r.classList.add('on');
+  const {f,score,url}=STATE;
+  document.getElementById('rscore').textContent=score;
+  document.getElementById('verdict').textContent =
+    f.length===0 ? 'Aucun problème détecté dans le code fourni.'
+    : score>=85 ? 'Bon niveau — quelques points à peaufiner.'
+    : score>=55 ? 'À renforcer — plusieurs corrections recommandées.'
+    : 'Vulnérable — corrections prioritaires nécessaires.';
+  const order={critique:0,eleve:1,moyen:2,info:3};
+  const sevLbl={critique:'Critique',eleve:'Élevé',moyen:'Moyen',info:'Info'};
+  document.getElementById('findings').innerHTML = f.length?
+    f.sort((a,b)=>order[a.sev]-order[b.sev]).map(x=>
+      `<div class="find ${x.sev}"><div class="top"><span class="lbl">${x.lbl||x.label}</span>
+      <span class="sev">${sevLbl[x.sev]}</span></div>
+      <div class="detail">${x.detail}</div><div class="reco">→ ${x.reco}</div></div>`).join('')
+    : '<div class="find info"><div class="lbl">Rien à signaler sur le code fourni 👍</div></div>';
+  document.getElementById('serverbox').innerHTML =
+    '<b>À vérifier aussi côté hébergeur</b> (impossible depuis le code seul) : redirection HTTPS forcée, '+
+    'en-têtes HTTP de sécurité (HSTS, X-Frame-Options), certificat TLS, et absence de fichiers sensibles '+
+    'exposés (.env, .git). Ces points dépendent de ton serveur/hébergeur.';
+  document.getElementById('promptout').value=buildPrompt(url,f);
+}
+function buildPrompt(url,f){
+  let p='Tu es un expert en sécurité web. Voici l\'analyse de sécurité de ma page'+(url?' ('+url+')':'')+
+    '. Corrige mon code pour chacun des points ci-dessous, sans changer le design ni le contenu visible. '+
+    'Rends-moi le code complet corrigé, puis un court résumé des changements.\n\n';
+  if(f.length===0){p+='Aucun problème majeur détecté — propose quand même les bonnes pratiques de durcissement (CSP, SRI, en-têtes).';}
+  else{p+='Problèmes détectés :\n';f.forEach((x,i)=>{p+=(i+1)+'. ['+x.sev.toUpperCase()+'] '+(x.lbl||x.label)+' — '+x.detail+'\n   Correction attendue : '+x.reco+'\n';});}
+  p+='\nVoici mon code :\n[COLLE TON CODE ICI]';
+  return p;
+}
+function buildReport(url,f,score){
+  let r='# Rapport de sécurité MySam Secure\n\nPage : '+(url||'(non précisée)')+'\nScore : '+score+'/100\n\n';
+  if(f.length===0) r+='Aucun problème détecté dans le code fourni.\n';
+  else f.forEach((x,i)=>{r+='## '+(i+1)+'. '+(x.lbl||x.label)+' ['+x.sev+']\n'+x.detail+'\nCorrection : '+x.reco+'\n\n';});
+  r+='\n## À vérifier côté hébergeur\nRedirection HTTPS, en-têtes de sécurité (HSTS, X-Frame-Options), certificat TLS, fichiers sensibles exposés (.env, .git).\n';
+  return r;
+}
+
+/* ============ UI ============ */
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1600);}
+const WORKER_URL="https://mysam-cyber.samuel-mauviard.workers.dev"; // moteur de scan MySam
+document.getElementById('introform').addEventListener('submit',e=>{
+  e.preventDefault();
+  let u=document.getElementById('url').value.trim();
+  const code=document.getElementById('code').value;
+  if(u && !/^https?:\/\//i.test(u)) u='https://'+u;
+  if(code.trim()){ runAnalysis(u, analyze(code,u)); return; }           // mode code (sans moteur)
+  if(u && WORKER_URL){                                                   // mode URL (via moteur)
+    toast('Scan en cours…');
+    fetch(WORKER_URL+'?url='+encodeURIComponent(u))
+      .then(r=>r.json())
+      .then(d=>{ if(d.error){toast('Erreur : '+d.error);return;} runAnalysis(d.url||u, d.findings||[]); })
+      .catch(()=>toast('Moteur injoignable — vérifie l\'URL du Worker'));
+    return;
+  }
+  if(u && !WORKER_URL){ toast('Scan par URL : déploie d\'abord ton moteur gratuit, puis colle son URL dans le code. Sinon, colle le code de la page.'); return; }
+  toast('Mets une URL (avec moteur) ou colle le code.');
+});
+document.getElementById('how').addEventListener('click',()=>{
+  const n=document.getElementById('codewrap');n.style.display=n.style.display==='none'?'block':'none';});
+document.getElementById('copyprompt').addEventListener('click',()=>{
+  const t=document.getElementById('promptout');t.select();
+  navigator.clipboard?.writeText(t.value).then(()=>toast('Prompt copié ✓')).catch(()=>{document.execCommand('copy');toast('Prompt copié ✓');});});
+document.getElementById('dlreport').addEventListener('click',()=>{
+  const rep=buildReport(STATE.url,STATE.f,STATE.score);
+  const done=()=>toast('Rapport copié ✓');
+  if(navigator.clipboard) navigator.clipboard.writeText(rep).then(done).catch(()=>{fallbackCopy(rep);done();});
+  else {fallbackCopy(rep);done();}
+});
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+  ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+document.getElementById('again').addEventListener('click',()=>location.reload());
+</script>
+</body>
+</html>
