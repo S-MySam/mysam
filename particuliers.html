@@ -1341,7 +1341,7 @@ function mountBilan(root){
       '<li><b>Un plan d’action concret</b><span>Des pistes de métiers et les prochaines étapes à suivre.</span></li>'+
     '</ol>'+
     '<div class="actions"><a class="btn btn--primary" href="#humain" data-route="humain" data-objet="Bilan de parcours">Demander mon bilan'+I.arrow+'</a></div>'+
-    '<p class="small" id="bl-price" style="margin:16px 0 0;color:var(--tm)">Tarif de lancement : '+esc(BILAN_PRIX)+'.</p>'+
+    '<p class="small" style="margin:16px 0 0;color:var(--tm)">Le prix est annoncé dans la demande de rendez-vous, avant l’envoi.</p>'+
     '<p class="small muted" style="margin:24px 0 0;max-width:64ch">Ce bilan n’est pas un bilan de compétences encadré par le Code du travail. Il n’est pas finançable par le CPF.</p></section>';
 }
 
@@ -1365,11 +1365,11 @@ var OBJETS = ["À l’heure","Relecture de CV","Entretien blanc","Bilan de parco
 function mountHumain(root){
   root.innerHTML =
     '<ul class="offers" role="list">'+OFFERS.map(function(o){
-      return '<li class="offer"><div><div class="offer__name">'+o.name+'</div><div class="offer__price" style="margin-top:8px">'+(o.price ? esc(o.price)+' <small>'+esc(o.per)+'</small>' : '')+'</div></div>'+
+      return '<li class="offer"><div><div class="offer__name">'+o.name+'</div></div></div>'+
         '<ul>'+o.items.map(function(i){ return "<li>"+i+"</li>"; }).join("")+'</ul>'+
         '<button class="btn btn--ghost" type="button" data-pick="'+esc(o.objet)+'">Choisir'+I.arrow+'</button></li>';
     }).join("")+'</ul>'+
-    '<p class="small muted" style="margin:16px 0 0">Tarifs de lancement pendant la bêta. L’expert vous dit combien d’heures il faut avant de commencer.</p>'+
+    '<p class="small muted" style="margin:16px 0 0">L’expert vous dit combien d’heures il faut avant de commencer. Le prix s’affiche dans la demande de rendez-vous, avant l’envoi.</p>'+
     '<section class="tool" id="rdv" aria-labelledby="rdv-t"><h2 class="h2" id="rdv-t">Demander un rendez-vous</h2><p class="muted" style="margin:8px 0 24px">Un expert MySam vous répond pour fixer un créneau.</p>'+
       '<form id="rdv-form" novalidate><div class="stack">'+
         '<label class="f"><span>Objet</span><select class="select" id="rdv-objet">'+OBJETS.map(function(o){ return '<option'+(o===state.objet?" selected":"")+'>'+o+'</option>'; }).join("")+'</select></label>'+
@@ -1377,13 +1377,24 @@ function mountHumain(root){
         '<label class="f"><span>E-mail</span><input class="input" id="rdv-mail" type="email" autocomplete="email" value="'+esc(state.account ? state.account.email : "")+'"></label></div>'+
         '<label class="f"><span>Vos disponibilités</span><select class="select" id="rdv-h"><option>Peu importe</option><option>Le matin</option><option>Le midi</option><option>L’après-midi</option><option>En fin de journée</option></select></label>'+
         '<label class="f"><span>Un mot sur votre besoin <em>(facultatif)</em></span><textarea class="textarea" id="rdv-msg" rows="3"></textarea></label>'+
-      '</div><div class="actions"><button class="btn btn--primary" type="submit">Envoyer ma demande'+I.arrow+'</button></div>'+
+      '</div><p class="small" id="rdv-prix" style="margin:18px 0 0;color:var(--dp);font-weight:600"></p><div class="actions"><button class="btn btn--primary" type="submit">Envoyer ma demande'+I.arrow+'</button></div>'+
       '<p class="status" id="rdv-st" aria-live="polite"></p></form>'+
       '<p class="small" style="margin:24px 0 0;color:var(--tm)">Vous préférez appeler&nbsp;? <a href="tel:+33669255304">06 69 25 53 04</a>, du lundi au samedi, 9 h – 18 h. Ou écrivez à <a href="mailto:mysam.officiel@gmail.com">mysam.officiel@gmail.com</a>.</p>'+
     '</section>'+
     '<aside class="mention" style="background:var(--ow)"><p><strong>Programme Zodiac.</strong> Pour les personnes très éloignées de l’emploi. Le programme est en construction.</p><a class="btn btn--ghost" href="zodiac.html">Découvrir Zodiac</a></aside>';
   state.objet = "";
   $$("[data-pick]", root).forEach(function(b){ b.addEventListener("click", function(){ $("#rdv-objet", root).value = b.getAttribute("data-pick"); $("#rdv", root).scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block:"start" }); setTimeout(function(){ $("#rdv-nom", root).focus({ preventScroll:true }); }, reduce.matches ? 0 : 500); }); });
+  function prixPour(objet){
+    var o = null;
+    OFFERS.forEach(function(x){ if (x.objet === objet || (/bilan/i.test(objet) && /bilan/i.test(x.name))) o = x; });
+    if (!o && objet !== "Autre") OFFERS.forEach(function(x){ if (!o && /heure/i.test(x.name)) o = x; });
+    if (!o || !o.price) return "Le prix est annoncé par l’expert avant de commencer.";
+    return "Prix annoncé : " + o.price + (o.per ? " " + o.per.replace(/^les\s/, "pour ") : "") + ".";
+  }
+  function majPrix(){ var el = $("#rdv-prix", root); if (el) el.textContent = prixPour($("#rdv-objet", root).value); }
+  $("#rdv-objet", root).addEventListener("change", majPrix);
+  $$("[data-pick]", root).forEach(function(b){ b.addEventListener("click", function(){ setTimeout(majPrix, 0); }); });
+  majPrix();
   $("#rdv-form", root).addEventListener("submit", function(e){
     e.preventDefault();
     var st = $("#rdv-st", root), nom = $("#rdv-nom", root).value.trim(), mail = $("#rdv-mail", root).value.trim();
