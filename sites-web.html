@@ -40,6 +40,20 @@
     @media(max-width:768px){.nav-links,.nav-login{display:none}.hburg{display:flex}}
     main{padding-top:72px}
 
+    /* Défilement vivant (assets/fluide.js) */
+    .hero{position:relative;overflow:hidden}
+    .hero>*:not(.fx){position:relative;z-index:1}
+    .fx{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+    .fx-a{width:360px;height:360px;right:-90px;top:-120px;background:radial-gradient(circle,rgba(255,107,53,.28),transparent 68%)}
+    .fx-b{width:300px;height:300px;left:-80px;bottom:-140px;background:radial-gradient(circle,rgba(201,184,240,.30),transparent 68%)}
+    .showcase{padding:clamp(3rem,8vw,5rem) 2rem;background:#fff;overflow:hidden}
+    .showcase-stage{max-width:960px;margin:0 auto;perspective:1000px}
+    .showcase-card{border:3px solid var(--dp);border-radius:22px;padding:10px;background:var(--dp);box-shadow:0 30px 60px -20px rgba(59,31,107,.35),0 12px 24px -12px rgba(59,31,107,.25);transform-origin:50% 100%;will-change:transform}
+    .showcase-card img{display:block;width:100%;height:auto;border-radius:14px;background:var(--ll)}
+    .showcase-note{text-align:center;margin-top:1.6rem;color:var(--tm);font-size:.92rem}
+    .showcase-note a{color:var(--mp);font-weight:600;text-decoration:underline}
+    @media(max-width:768px){.showcase-card{border-radius:16px;padding:6px}.showcase-card img{border-radius:10px}.fx-a{width:240px;height:240px}.fx-b{width:200px;height:200px}}
+
     .breadcrumb{padding:16px 2rem 0;max-width:1200px;margin:0 auto;font-size:.82rem;color:var(--tl)}
     .breadcrumb a{color:var(--mp)}
 
@@ -125,9 +139,22 @@
         <p class="breadcrumb"><a href="entreprises.html">Entreprises</a> / Cr&eacute;ation &amp; Refonte de sites web</p>
 
         <section class="hero">
+            <span class="fx fx-a" data-parallax="0.18" aria-hidden="true"></span>
+            <span class="fx fx-b" data-parallax="-0.12" aria-hidden="true"></span>
             <div class="hero-eyebrow">🌐 Sites Web</div>
             <h1>Une pr&eacute;sence web<br/>&agrave; la hauteur de votre ambition.</h1>
             <p class="hero-subtitle">UX/UI, d&eacute;veloppement, SEO et maintenance&nbsp;: un site professionnel, rapide et pens&eacute; pour convertir.</p>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-t">
+            <h2 class="section-title" id="showcase-t">Un site, vu de près</h2>
+            <p class="section-sub">Voici à quoi ressemble un site vitrine avec réservation en ligne.</p>
+            <div class="showcase-stage">
+                <div class="showcase-card" data-scroll-card>
+                    <img src="assets/realisations/barbier.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Aperçu du site fictif L'Atelier Marcel, barbier, avec réservation en ligne">
+                </div>
+            </div>
+            <p class="showcase-note">Exemple fictif réalisé par MySam. <a href="exemples/barbier/">Ouvrir l'exemple</a></p>
         </section>
 
         <section class="process">
@@ -187,6 +214,7 @@
     });
     </script>
 <script src="assets/nav-mobile.js"></script>
+<script src="assets/fluide.js" defer></script>
 <script src="assets/mysam.js"></script>
 <script>
 (function(){
