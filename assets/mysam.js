@@ -139,7 +139,7 @@
   }
 
 
-  var EX_NOMS = { entreprises: "Entreprises", particuliers: "Particuliers", commerces: "Commerces" };
+  var EX_NOMS = { entreprises: "Entreprises", particuliers: "Particuliers", commerces: "Commerces", independants: "Indépendants" };
   var EX_DOM = { rh: "RH & Conseil", communication: "Communication", sites: "Création de sites web" };
   var EX_SUB = {
     rh: "Des cas concrets en RH : le problème de départ, ce qui a été mis en place et le résultat.",
@@ -157,7 +157,11 @@
       var u = el.getAttribute("data-exemples");
       if (!EX_SUB[u]) u = "tous";
       var isDom = !!EX_DOM[u];
-      var items = list.filter(function (r) { return u === "tous" || (isDom ? r.domaine === u : r.univers === u); }).slice(0, 3);
+      var match = function (r) { return u === "tous" || (isDom ? r.domaine === u : r.univers === u); };
+      var hasSites = list.some(function (r) { return match(r) && r.domaine === "sites"; });
+      /* un exemple mis en avant (« enAvant ») passe en premier partout où il y a des exemples de sites */
+      var items = list.filter(function (r) { return match(r) || (r.enAvant && hasSites); })
+        .sort(function (x, y) { return (y.enAvant ? 1 : 0) - (x.enAvant ? 1 : 0); }).slice(0, 3);
       var href = "realisations.html" + (u === "tous" ? "" : (isDom ? "#" + u : "?univers=" + u));
       var body = items.length ? '<div class="msb-ex-grid">' + items.map(function (r) {
         var im = safeImg(r.image1), client = r.anonyme ? "" : r.client;

@@ -49,7 +49,9 @@
   if (!root) return;
   var stage = root.querySelector(".mwf-stage");
   var NS = "http://www.w3.org/2000/svg";
-  var BG = "#1A1030", INK = "#F3EEFF", ORANGE = "#FF6B35";
+  var BG = "#1A1030";
+  /* couleurs relevées sur le logo : my violet, s magenta, a rose, m orange */
+  var COLORS = ["#6D1AFC", "#6D1AFC", "#BA41CE", "#EB4C7C", "#FE6308"], SPARK = "#6D1AFC";
   var SX = 1.5, STROKE = 30, KNOCK = 16;
   var GLYPHS = {
     m: { d: "M10 -112 L6 0 M10 -70 C18 -102 34 -114 50 -114 C68 -114 76 -100 74 -66 L72 0 M74 -70 C82 -102 98 -114 114 -114 C132 -114 140 -100 138 -66 L136 0", w: 146 },
@@ -63,11 +65,15 @@
   var letters = [], x = 0, minX = Infinity, maxX = -Infinity, top = Infinity, bottom = -Infinity;
   for (var n = 0; n < WORD.length; n++) {
     var ch = WORD[n], g = GLYPHS[ch], h = HAND[n % HAND.length], w = g.w * SX, y = h.dy;
-    letters.push({ strokes: g.d.split(/(?=M)/).map(function (t) { return t.trim(); }), x: x, y: y, w: w, r: h.r, cx: x + w / 2, cy: y - 60, i: n, color: n < 2 ? INK : ORANGE });
+    letters.push({ strokes: g.d.split(/(?=M)/).map(function (t) { return t.trim(); }), x: x, y: y, w: w, r: h.r, cx: x + w / 2, cy: y - 60, i: n, color: COLORS[n], sw: STROKE });
     minX = Math.min(minX, x); maxX = Math.max(maxX, x + w);
     top = Math.min(top, y - 116); bottom = Math.max(bottom, y + (g.desc ? 64 : 4));
     x += w + h.adv;
   }
+  /* les trois traits au-dessus du m, comme sur le logo */
+  var lm = letters[letters.length - 1];
+  letters.push({ strokes: ["M132 -140 L128 -176", "M146 -132 L168 -160", "M154 -114 L184 -120"], x: lm.x, y: lm.y, w: lm.w, r: 0, cx: lm.x + 160 * SX, cy: lm.y - 140, i: letters.length, color: SPARK, sw: 12 });
+  top = Math.min(top, lm.y - 180); maxX = Math.max(maxX, lm.x + 186 * SX);
   var pad = 18 + STROKE / 2;
   var vb = [minX - pad, top - pad, maxX - minX + pad * 2, bottom - top + pad * 2];
 
@@ -87,7 +93,7 @@
     var inG = document.createElementNS(NS, "g"); inG.setAttribute("class", "mwf-in"); inG.style.setProperty("--i", i);
     var lg = document.createElementNS(NS, "g"); lg.setAttribute("class", "mwf-l"); lg.setAttribute("data-i", i);
     var sc = document.createElementNS(NS, "g"); sc.setAttribute("transform", "scale(" + SX + " 1)");
-    [[BG, STROKE + KNOCK], [l.color, STROKE]].forEach(function (pass) {
+    [[BG, l.sw + KNOCK], [l.color, l.sw]].forEach(function (pass) {
       l.strokes.forEach(function (d, j) {
         var p = document.createElementNS(NS, "path");
         p.setAttribute("class", "mwf-dr"); p.setAttribute("d", d); p.setAttribute("pathLength", "1");

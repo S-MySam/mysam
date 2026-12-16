@@ -1,5 +1,19 @@
 [
   {
+    "titre": "Nails by Kelly, un site pour une prothésiste ongulaire avec réservation en ligne",
+    "univers": "independants",
+    "client": "Nails by Kelly",
+    "anonyme": false,
+    "date": "2026-12",
+    "besoin": "Kelly lance son activité de prothésiste ongulaire à domicile, à Rouen. Elle voulait présenter ses prestations et recevoir des demandes de rendez-vous sans passer ses soirées sur Instagram.",
+    "action": "Site en plusieurs pages, réservation en étapes avec photos des prestations, carte de fidélité, espace cliente et espace de gestion pour Kelly.",
+    "image1": "assets/realisations/nails-by-kelly.webp",
+    "lien": "https://my-sam.pro/nails-by-kelly/",
+    "accord": true,
+    "domaine": "sites",
+    "enAvant": true
+  },
+  {
     "titre": "Corolle, un site pour une fleuriste sur commande",
     "univers": "entreprises",
     "client": "Exemple fictif",
