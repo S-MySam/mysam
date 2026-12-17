@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le grand quiz My Sam</title>
+<meta name="description" content="Jeu de quiz multijoueur en temps réel aux couleurs de My Sam, dans l'esprit de KCulture ou JKLM. Un hôte crée un salon avec un code, les joueurs le rejoignent depuis leur téléphone et répondent en QCM ou en tapant leur réponse, avec un classement en direct. Thèmes au choix : culture générale, pays du monde avec drapeaux, culture du vide (télé-réalité, food buzz) et mèmes internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9ff,#120a22);--ink:light-dark(#1a1030,#f3eeff);--soft:light-dark(#5b4d78,#b9aad6);--deep:#3b1f6b;--vio:#5a2fa3;--vl:#7b4fcf;--lil:light-dark(#ede7ff,#251543);--card:light-dark(#fff,#1c1135);--line:light-dark(#ddd3f5,#3a2862);--or:#ff6b35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:0 22px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input{font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;letter-spacing:.2px}
+.brand b{color:var(--or);font-weight:700}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.chip strong{color:var(--or);letter-spacing:2px}
+</style>
+<header class="top"><div class="wrap"><div class="brand">My Sam <b>·</b> le grand quiz</div><div class="chip" id="status">Hors ligne · mode solo</div></div></header>
+
+<style>
+.stage{background:var(--deep);color:#fff;padding:28px 0 56px}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.stage .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;color:#1a1030;border-radius:16px;padding:26px}
+:root[data-theme=dark] .panel{background:#1c1135;color:#f3eeff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel{background:#1c1135;color:#f3eeff}}
+.side{background:rgba(255,255,255,.08);border-radius:16px;padding:22px}
+.side h3{font-size:24px;margin-bottom:12px}
+.kicker{font-size:14px;font-weight:600;color:var(--or);margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.hero p{color:var(--soft);max-width:60ch;margin:0 0 22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 180px;width:auto}
+.btn-or{background:var(--or);color:#1a1030}
+.btn-v{background:var(--vio);color:#fff}
+.btn-gh{background:transparent;color:inherit;border:1.5px solid currentColor}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+@media(max-width:560px){.split{grid-template-columns:minmax(0,1fr)}}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.box h3{font-size:20px;margin-bottom:6px}
+.err{color:#d43c0c;font-size:14px;font-weight:600;min-height:20px;margin-top:8px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.themes{grid-template-columns:minmax(0,1fr)}}
+.th{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:16px;min-height:84px;padding:14px 16px;background:var(--lil);color:var(--ink);border:2px solid transparent;font-weight:500}
+.th b{font-family:"Playfair Display",serif;font-size:19px}
+.th span{font-size:13px;color:var(--soft)}
+.th[aria-pressed=true]{border-color:var(--vio);background:var(--vio);color:#fff}
+.th[aria-pressed=true] span{color:#e5dbff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:var(--lil);color:var(--ink);min-height:44px;padding:0 16px}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.code{font-family:"Playfair Display",serif;font-size:clamp(44px,8vw,72px);letter-spacing:8px;color:var(--or);line-height:1}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border-radius:10px;padding:9px 12px}
+.plist li.me{background:rgba(255,107,53,.22)}
+.plist .sc{font-weight:700;font-variant-numeric:tabular-nums}
+.plist .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:10px}
+.bar{height:8px;border-radius:99px;background:var(--lil);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:100%;background:var(--or);border-radius:99px}
+.qtext{font-size:clamp(24px,3.4vw,34px);margin-bottom:20px}
+.flag{display:block;width:min(320px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 22px;box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(59,31,107,.18)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border-radius:16px;min-height:72px;padding:12px 18px;text-align:left;background:var(--lil);color:var(--ink);font-weight:600;font-size:17px;border:2px solid transparent;transition:transform .12s}
+.opt:not(:disabled):hover{transform:translateY(-2px);border-color:var(--vl)}
+.opt:disabled{opacity:.8}
+.opt.pick{border-color:var(--vio);background:var(--vio);color:#fff;opacity:1}
+.opt.good{background:var(--or);color:#1a1030;border-color:var(--or);opacity:1}
+.opt.bad{text-decoration:line-through;opacity:.55}
+.verdict{margin-top:20px;border-radius:16px;padding:16px 18px;background:var(--lil);font-weight:600}
+.verdict.ok{background:var(--or);color:#1a1030}
+.verdict big{display:block;font-family:"Playfair Display",serif;font-size:26px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0 20px}
+.pod{background:var(--lil);border-radius:14px 14px 4px 4px;text-align:center;padding:12px 8px}
+.pod b{display:block;font-family:"Playfair Display",serif;font-size:30px;color:var(--vio)}
+.pod.p1{background:var(--or);color:#1a1030;min-height:150px}.pod.p1 b{color:#1a1030}
+.pod.p2{min-height:120px}.pod.p3{min-height:100px}
+.pod span{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<main class="stage"><div class="wrap">
+  <section class="panel" id="main"></section>
+  <aside class="side">
+    <h3 id="sideT">Joueurs</h3>
+    <ul class="plist" id="plist"><li><span class="nm">Personne pour l'instant</span></li></ul>
+    <p class="small" id="sideN" style="color:#cbbdf0;margin:14px 0 0"></p>
+  </aside>
+</div></main>
+
+<style>
+.how{padding:48px 0 64px}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:4px solid var(--vio);padding-top:14px}
+.steps b{display:block;font-family:"Playfair Display",serif;font-size:22px;margin-bottom:4px}
+.steps p{margin:0;color:var(--soft)}
+.note{margin-top:28px;max-width:75ch}
+</style>
+<section class="how"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <div class="steps">
+    <div><b>Tu crées le salon</b><p>Choisis les thèmes, le nombre de questions et le mode : QCM à 4 choix ou réponse tapée au clavier.</p></div>
+    <div><b>Tes potes rejoignent</b><p>Ils ouvrent ce lien sur leur tel et tapent le code à 4 lettres. Ils apparaissent direct dans la liste.</p></div>
+    <div><b>Plus t'es rapide, plus tu gagnes</b><p>Bonne réponse : de 500 à 1 000 points selon ta vitesse. Classement après chaque question.</p></div>
+  </div>
+  <p class="small note">Pas besoin de compte : il suffit d'ouvrir ce lien. Garde l'écran allumé pendant la partie.</p>
+</div></section>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const BANK=[
+// ——— Culture générale
+{t:'cg',q:"Quelle planète est la plus proche du Soleil ?",a:"Mercure",w:["Vénus","Mars","Terre"]},
+{t:'cg',q:"Combien de côtés a un hexagone ?",a:"6",w:["5","7","8"],alt:["six"]},
+{t:'cg',q:"Qui a peint La Joconde ?",a:"Léonard de Vinci",w:["Michel-Ange","Raphaël","Botticelli"],alt:["de vinci","vinci","leonard"]},
+{t:'cg',q:"Quel est le plus long fleuve de France ?",a:"La Loire",w:["La Seine","Le Rhône","La Garonne"]},
+{t:'cg',q:"Quel est le symbole chimique de l'or ?",a:"Au",w:["Ag","Or","Go"]},
+{t:'cg',q:"En quelle année a lieu la prise de la Bastille ?",a:"1789",w:["1792","1776","1815"]},
+{t:'cg',q:"Quel est le plus grand océan du monde ?",a:"Pacifique",w:["Atlantique","Indien","Arctique"],alt:["ocean pacifique"]},
+{t:'cg',q:"Combien de joueurs par équipe sur un terrain de foot ?",a:"11",w:["10","12","9"],alt:["onze"]},
+{t:'cg',q:"Qui a écrit Les Misérables ?",a:"Victor Hugo",w:["Émile Zola","Honoré de Balzac","Alexandre Dumas"],alt:["hugo"]},
+{t:'cg',q:"Quelle langue parle-t-on principalement au Brésil ?",a:"Portugais",w:["Espagnol","Brésilien","Anglais"]},
+{t:'cg',q:"Combien de minutes y a-t-il dans une journée ?",a:"1 440",w:["1 240","1 400","1 640"],alt:["1440"]},
+{t:'cg',q:"Quel est l'animal terrestre le plus rapide ?",a:"Le guépard",w:["Le lion","L'antilope","Le lévrier"]},
+{t:'cg',q:"Qui a écrit Le Petit Prince ?",a:"Antoine de Saint-Exupéry",w:["Jules Verne","Albert Camus","Jacques Prévert"],alt:["saint exupery","saint-exupery","st exupery"]},
+{t:'cg',q:"Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?",a:"Le dioxyde de carbone",w:["L'oxygène","L'azote","L'hélium"],alt:["co2","gaz carbonique","dioxyde carbone"]},
+{t:'cg',q:"Combien de pattes a une araignée ?",a:"8",w:["6","10","12"],alt:["huit"]},
+{t:'cg',q:"Quelle est la monnaie du Japon ?",a:"Le yen",w:["Le won","Le yuan","Le ringgit"]},
+{t:'cg',q:"Qui a été le premier humain à marcher sur la Lune ?",a:"Neil Armstrong",w:["Buzz Aldrin","Youri Gagarine","Michael Collins"],alt:["armstrong"]},
+{t:'cg',q:"Combien d'os compte le squelette d'un adulte ?",a:"206",w:["186","226","306"]},
+{t:'cg',q:"Quel est l'organe qui pompe le sang dans le corps ?",a:"Le cœur",w:["Le foie","Les poumons","Les reins"],alt:["coeur"]},
+{t:'cg',q:"Combien de continents compte-t-on habituellement en France ?",a:"5",w:["4","6","7"],alt:["cinq"],qcm:1},
+// ——— Pays du monde : drapeaux
+{t:'pays',f:'jp',a:"Japon",w:["Corée du Sud","Chine","Bangladesh"]},
+{t:'pays',f:'br',a:"Brésil",w:["Portugal","Colombie","Argentine"],alt:["bresil"]},
+{t:'pays',f:'ca',a:"Canada",w:["Suisse","Pérou","Danemark"]},
+{t:'pays',f:'de',a:"Allemagne",w:["Belgique","Espagne","Ouganda"]},
+{t:'pays',f:'it',a:"Italie",w:["Irlande","Mexique","Hongrie"]},
+{t:'pays',f:'kr',a:"Corée du Sud",w:["Japon","Taïwan","Corée du Nord"],alt:["coree"]},
+{t:'pays',f:'in',a:"Inde",w:["Niger","Irlande","Pakistan"]},
+{t:'pays',f:'za',a:"Afrique du Sud",w:["Jamaïque","Kenya","Zimbabwe"]},
+{t:'pays',f:'se',a:"Suède",w:["Finlande","Norvège","Danemark"],alt:["suede"]},
+{t:'pays',f:'ar',a:"Argentine",w:["Uruguay","Grèce","Guatemala"]},
+{t:'pays',f:'tr',a:"Turquie",w:["Tunisie","Pakistan","Azerbaïdjan"]},
+{t:'pays',f:'gr',a:"Grèce",w:["Uruguay","Israël","Finlande"],alt:["grece"]},
+{t:'pays',f:'pt',a:"Portugal",w:["Espagne","Brésil","Maroc"]},
+{t:'pays',f:'ma',a:"Maroc",w:["Vietnam","Tunisie","Turquie"]},
+{t:'pays',f:'dz',a:"Algérie",w:["Pakistan","Mauritanie","Libye"],alt:["algerie"]},
+{t:'pays',f:'sn',a:"Sénégal",w:["Mali","Guinée","Cameroun"],alt:["senegal"]},
+{t:'pays',f:'ch',a:"Suisse",w:["Danemark","Autriche","Tonga"]},
+{t:'pays',f:'au',a:"Australie",w:["Nouvelle-Zélande","Royaume-Uni","Fidji"]},
+{t:'pays',f:'np',a:"Népal",w:["Bhoutan","Tibet","Sri Lanka"],alt:["nepal"]},
+{t:'pays',f:'ie',a:"Irlande",w:["Côte d'Ivoire","Italie","Inde"]},
+{t:'pays',f:'ng',a:"Nigeria",w:["Niger","Zambie","Ghana"],alt:["nigéria"]},
+{t:'pays',f:'be',a:"Belgique",w:["Allemagne","Roumanie","Tchad"]},
+{t:'pays',f:'cn',a:"Chine",w:["Vietnam","Corée du Nord","Hong Kong"]},
+// ——— Pays du monde : capitales
+{t:'pays',q:"Quelle est la capitale de l'Australie ?",a:"Canberra",w:["Sydney","Melbourne","Perth"]},
+{t:'pays',q:"Quelle est la capitale du Canada ?",a:"Ottawa",w:["Toronto","Montréal","Vancouver"]},
+{t:'pays',q:"Quelle est la capitale du Brésil ?",a:"Brasília",w:["Rio de Janeiro","São Paulo","Salvador"],alt:["brasilia"]},
+{t:'pays',q:"Quelle est la capitale de la Turquie ?",a:"Ankara",w:["Istanbul","Izmir","Antalya"]},
+{t:'pays',q:"Quelle est la capitale du Maroc ?",a:"Rabat",w:["Casablanca","Marrakech","Fès"]},
+{t:'pays',q:"Quelle est la capitale de la Suisse ?",a:"Berne",w:["Zurich","Genève","Bâle"],alt:["bern"]},
+{t:'pays',q:"Quelle est la capitale du Nigeria ?",a:"Abuja",w:["Lagos","Kano","Ibadan"]},
+{t:'pays',q:"Quelle est la capitale du Vietnam ?",a:"Hanoï",w:["Hô Chi Minh-Ville","Da Nang","Hué"],alt:["hanoi"]},
+{t:'pays',q:"Quelle est la capitale de la Nouvelle-Zélande ?",a:"Wellington",w:["Auckland","Christchurch","Queenstown"]},
+{t:'pays',q:"Quel est le plus grand pays du monde par sa superficie ?",a:"La Russie",w:["Le Canada","La Chine","Les États-Unis"],alt:["russie"]},
+// ——— Culture du vide
+{t:'vide',q:"Tasty Crousty, le resto qui a retourné TikTok, c'est surtout connu pour…",a:"Sa barquette riz + poulet pané + sauce maison",w:["Ses tacos géants","Ses smash burgers","Ses bubble teas"],qcm:1},
+{t:'vide',q:"Dans quelle ville du Val-de-Marne se trouve l'un des tout premiers Tasty Crousty ?",a:"L'Haÿ-les-Roses",w:["Créteil","Vitry-sur-Seine","Ivry-sur-Seine"],alt:["l hay les roses","hay les roses","lhay les roses"]},
+{t:'vide',q:"Sur quelle chaîne passent Les Marseillais ?",a:"W9",w:["NRJ12","TFX","M6"]},
+{t:'vide',q:"« Allô, non mais allô quoi » : Nabilla le sort dans quelle émission ?",a:"Les Anges de la téléréalité",w:["Secret Story","Les Marseillais","Koh-Lanta"],alt:["les anges","anges"]},
+{t:'vide',q:"Avec qui Julien Tanti (Les Marseillais) est-il marié ?",a:"Manon Marsault",w:["Jessica Thivenin","Maeva Ghennam","Carla Moreau"],alt:["manon"]},
+{t:'vide',q:"Qui est le mari de Jessica Thivenin ?",a:"Thibault Garcia",w:["Kevin Guedj","Julien Tanti","Paga"],alt:["thibault"]},
+{t:'vide',q:"Dans Secret Story, comment s'appelle celle qui parle aux candidats ?",a:"La Voix",w:["Big Mother","L'Œil","La Maîtresse"],alt:["voix"]},
+{t:'vide',q:"Qui présente Koh-Lanta ?",a:"Denis Brogniart",w:["Christophe Dechavanne","Arthur","Nikos Aliagas"],alt:["brogniart","denis"]},
+{t:'vide',q:"Dans « Les Marseillais vs le Reste du monde », contre qui s'affrontent les Marseillais ?",a:"Le reste du monde",w:["Les Ch'tis","Les Parisiens","Les Belges"],qcm:1},
+{t:'vide',q:"Labubu, la figurine que tout le monde s'arrache, est vendue par quelle marque ?",a:"Pop Mart",w:["Funko","Sanrio","Bandai"],alt:["popmart"]},
+{t:'vide',q:"Le « chocolat de Dubaï » est fourré avec…",a:"Pistache et cheveux d'ange (kadayif)",w:["Caramel et dattes","Noisette et miel","Coco et mangue"],qcm:1},
+{t:'vide',q:"Sur quelle chaîne passait La Villa des cœurs brisés ?",a:"TFX",w:["W9","TF1","C8"],alt:["nt1"]},
+// ——— Mèmes & internet
+{t:'meme',q:"Selon le bilan Google 2026, quelle expression les Français ont-ils le plus cherché à comprendre ?",a:"Six seven",w:["OKLM","BTW","Tchiper"],alt:["67","6 7","six-seven"]},
+{t:'meme',q:"Le mème « For sure » de 2026 vient d'un discours de Macron à Davos où il portait…",a:"Des lunettes de soleil",w:["Une casquette","Un bonnet","Un masque"],alt:["lunettes"],qcm:1},
+{t:'meme',q:"La notification « Test Cédric », envoyée par erreur, venait de quelle banque ?",a:"Crédit Agricole",w:["BNP Paribas","Société Générale","LCL"],alt:["credit agricole","le credit agricole"]},
+{t:'meme',q:"Quel est le mot de l'année 2026 pour le dictionnaire Le Robert ?",a:"Aura",w:["Prompter","Coercitif","Brainrot"]},
+{t:'meme',q:"L'« aura farming » est parti d'un gamin qui danse…",a:"À l'avant d'une pirogue de course, en Indonésie",w:["Sur un toit de métro à Tokyo","Dans une cour d'école à Marseille","Sur un plongeoir à Rio"],qcm:1},
+{t:'meme',q:"Dans l'« Italian brainrot », Tralalero Tralala, c'est…",a:"Un requin en baskets",w:["Un crocodile-avion","Une ballerine-tasse de café","Un bout de bois avec une batte"],qcm:1},
+{t:'meme',q:"Qui a créé le Z Event, le marathon caritatif de streamers ?",a:"ZeratoR",w:["Squeezie","Gotaga","Amixem"],alt:["zerator"]},
+{t:'meme',q:"Le GP Explorer de Squeezie, c'est une course de…",a:"Formule 4",w:["Karting","Rallye","Moto GP"],alt:["f4","formule quatre"]},
+{t:'meme',q:"Quel sommet Inoxtag a-t-il gravi dans son film Kaizen ?",a:"L'Everest",w:["Le Mont-Blanc","Le K2","Le Kilimandjaro"],alt:["everest","mont everest"]},
+{t:'meme',q:"Hamza « la douane », le buzz de l'été 2026 : où réclamait-il son « droit de passage » ?",a:"Au canal Saint-Martin",w:["Sur le pont des Arts","Aux Buttes-Chaumont","Sur le Vieux-Port"],alt:["canal saint martin","saint martin"]},
+{t:'meme',q:"Combien coûtait le « péage » de Hamza la douane ?",a:"2 euros",w:["1 euro","5 euros","10 euros"],alt:["2","2€","deux euros"]},
+{t:'meme',q:"Avec quoi Hamza la douane arrosait-il ceux qui ne payaient pas ?",a:"Un pistolet à eau",w:["Un seau","Un tuyau d'arrosage","Une bouteille"],alt:["pistolet a eau","pistolet"]},
+{t:'meme',q:"Tung Tung Tung Sahur, c'est…",a:"Un bout de bois avec une batte",w:["Un requin en baskets","Un chat-banane","Un crocodile-avion"],qcm:1},
+];
+const TH={cg:["Culture générale","Les classiques pour chauffer la salle"],pays:["Pays du monde","Drapeaux et capitales"],vide:["Culture du vide","Télé-réalité, food buzz, objets du moment"],meme:["Mèmes & internet","Ce qui a tourné en 2025-2026"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qtext=q=>q.q||"À quel pays appartient ce drapeau ?";
+const opts=q=>[q.a,...q.w];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(le|la|les|l|un|une|des|du|de|d)\b/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const isTyped=(q,mode)=>mode==='txt'&&!q.qcm;
+function check(q,v,mode){
+  if(!isTyped(q,mode))return v===0;
+  const g=norm(v);if(!g)return false;
+  return [q.a,...(q.alt||[])].some(x=>{const t=norm(x);const tol=t.length>=9?2:t.length>=5?1:0;return g===t||g.replace(/ /g,'')===t.replace(/ /g,'')||lev(g,t)<=tol});
+}
+let store=null;try{store=window.localStorage}catch(e){}
+const S={scr:'home',name:'',code:'',host:false,room:null,r:null,me:'solo',st:null,cfg:{th:['cg','pays','vide','meme'],n:15,mode:'qcm',dur:15},myAns:null,recvAt:0,deadline:0,key:'',err:'',hostGone:false};
+try{S.name=store?.getItem('msq-name')||''}catch(e){}
+let G=null;
+
+/* ——— rendu ——— */
+function setStatus(){
+  const s=$('status');
+  if(S.code)s.innerHTML='Salon <strong>'+esc(S.code)+'</strong>';
+  else s.textContent=S.room?'En ligne':'Connexion…';
+}
+function players(){
+  if(S.host)return G?Object.entries(G.sc).map(([p,x])=>({p,name:x.name,score:x.score})):[];
+  if(S.st)return S.st.sc.map(x=>({p:x[0],name:x[1],score:x[2]}));
+  return [];
+}
+function side(){
+  const ps=players().sort((a,b)=>b.score-a.score);
+  const ingame=S.st&&S.st.ph!=='lobby';
+  $('sideT').textContent=ingame?'Classement':'Joueurs';
+  $('plist').innerHTML=ps.length?ps.map((x,i)=>'<li class="'+(x.p===S.me?'me':'')+'"><span class="nm">'+(ingame?(i+1)+'. ':'')+esc(x.name||'Anonyme')+(x.p===S.me?' (toi)':'')+'</span>'+(ingame?'<span class="sc">'+x.score+'</span>':'')+'</li>').join(''):'<li><span class="nm">Personne pour l\'instant</span></li>';
+  let n='';
+  if(S.st&&S.st.ph==='q')n=S.st.na+' / '+S.st.sc.length+' ont répondu';
+  else if(S.code&&S.scr==='lobby')n=ps.length+' joueur'+(ps.length>1?'s':'')+' dans le salon';
+  $('sideN').textContent=n;
+}
+function view(){
+  const st=S.st;
+  if(S.scr==='home')return 'home';
+  if(S.hostGone)return 'gone';
+  if(!st)return 'wait';
+  return st.ph+'-'+st.i+'-'+(S.myAns?1:0);
+}
+function render(force){
+  setStatus();side();
+  const k=view();
+  if(k===S.key&&!force){tickUI();return}
+  S.key=k;
+  const m=$('main');
+  const st=S.st;
+  if(k==='home')m.innerHTML=homeHTML();
+  else if(k==='gone')m.innerHTML='<div class="hero"><div class="kicker">Salon fermé</div><h1>L\'hôte a quitté la partie.</h1><p>Retourne à l\'accueil pour en lancer une nouvelle.</p><button class="btn-or" data-act="home">Retour à l\'accueil</button></div>';
+  else if(k==='wait')m.innerHTML='<div class="hero"><div class="kicker">Salon '+esc(S.code)+'</div><h1>On attend l\'hôte…</h1><p>Si rien ne bouge d\'ici quelques secondes, vérifie le code avec la personne qui a créé le salon.</p><button class="btn-gh" data-act="home">Changer de code</button></div>';
+  else if(st.ph==='lobby')m.innerHTML=S.host?lobbyHostHTML():'<div class="hero"><div class="kicker">Tu es dans le salon '+esc(S.code)+'</div><h1>C\'est bon, t\'es dedans.</h1><p>La partie démarre quand l\'hôte la lance. Garde cet écran ouvert.</p><button class="btn-gh" data-act="home">Quitter</button></div>';
+  else if(st.ph==='q')m.innerHTML=qHTML(false);
+  else if(st.ph==='rev')m.innerHTML=qHTML(true);
+  else if(st.ph==='end')m.innerHTML=endHTML();
+  tickUI();
+  const inp=m.querySelector('#ans');if(inp&&!S.myAns)inp.focus();
+}
+function homeHTML(){
+  const multi=!!S.room;
+  return '<div class="hero"><div class="kicker">Quiz multijoueur en temps réel</div><h1>Culture G, drapeaux et culture du vide.</h1><p>Crée un salon, envoie le code à ta team, tout le monde répond depuis son tel. Le plus rapide prend le plus de points.</p>'+
+  '<div class="field"><label for="pseudo">Ton pseudo</label><input id="pseudo" maxlength="16" autocomplete="nickname" value="'+esc(S.name)+'" placeholder="Ex : Sam"></div>'+
+  '<div class="split"><div class="box"><h3>Créer un salon</h3><p class="small" style="margin:0 0 12px">Tu choisis les thèmes et tu lances.</p><div class="row"><button class="btn-or" data-act="create"'+(multi?'':' disabled')+'>Créer</button><button class="btn-gh" data-act="solo">Jouer seul</button></div></div>'+
+  '<div class="box"><h3>Rejoindre</h3><div class="row"><input id="code" maxlength="4" autocomplete="off" placeholder="CODE" style="text-transform:uppercase;letter-spacing:4px;font-weight:700"><button class="btn-v" data-act="join"'+(multi?'':' disabled')+'>Go</button></div></div></div>'+
+  '<div class="err" id="err">'+esc(S.err||(multi?'':''))+'</div></div>';
+}
+function lobbyHostHTML(){
+  const c=S.cfg;
+  const cnt=t=>BANK.filter(q=>q.t===t).length;
+  const seg=(key,vals)=>'<div class="seg">'+vals.map(([v,l])=>'<button data-set="'+key+'" data-v="'+v+'" aria-pressed="'+(c[key]==v)+'">'+l+'</button>').join('')+'</div>';
+  return '<div class="kicker">'+(S.code?'Code du salon — à donner à tes potes':'Partie solo')+'</div>'+(S.code?'<div class="code">'+esc(S.code)+'</div><p class="small" style="margin:8px 0 22px">Ils ouvrent ce lien, tapent leur pseudo et ce code.</p>':'<h1 style="font-size:40px;margin-bottom:22px">Règle ta partie</h1>')+
+  '<div class="field"><label>Thèmes</label><div class="themes">'+Object.entries(TH).map(([k,[n,d]])=>'<button class="th" data-th="'+k+'" aria-pressed="'+c.th.includes(k)+'"><b>'+n+'</b><span>'+d+' · '+cnt(k)+' questions</span></button>').join('')+'</div></div>'+
+  '<div class="field"><label>Nombre de questions</label>'+seg('n',[[10,'10'],[15,'15'],[20,'20'],[30,'30']])+'</div>'+
+  '<div class="field"><label>Mode de réponse</label>'+seg('mode',[['qcm','QCM · 4 choix'],['txt','Réponse tapée']])+'<p class="small" style="margin:6px 0 0">En réponse tapée, les petites fautes et les accents sont tolérés. Certaines questions restent en QCM.</p></div>'+
+  '<div class="field"><label>Temps par question</label>'+seg('dur',[[10,'10 s'],[15,'15 s'],[20,'20 s'],[30,'30 s']])+'</div>'+
+  '<div class="row" style="margin-top:8px"><button class="btn-or" data-act="start"'+(c.th.length?'':' disabled')+'>Lancer la partie</button><button class="btn-gh" data-act="home">Quitter</button></div><div class="err">'+(c.th.length?'':'Choisis au moins un thème.')+'</div>';
+}
+function qHTML(rev){
+  const st=S.st,q=BANK[st.qid];
+  const typed=isTyped(q,st.mode);
+  const mine=st.sc.find(x=>x[0]===S.me);
+  let h='<div class="qhead"><span>Question '+(st.i+1)+' / '+st.n+' · '+TH[q.t][0]+'</span><span id="secs"></span></div><div class="bar"><i id="tbar"></i></div><h2 class="qtext">'+esc(qtext(q))+'</h2>';
+  if(q.f)h+='<img class="flag" src="flags/'+q.f+'.svg" alt="Drapeau à deviner">';
+  if(typed){
+    const v=S.myAns?S.myAns.v:'';
+    h+='<form id="tform" class="row"><input id="ans" maxlength="60" autocomplete="off" placeholder="Ta réponse" value="'+esc(v)+'"'+(S.myAns||rev?' disabled':'')+'><button class="btn-or"'+(S.myAns||rev?' disabled':'')+'>Valider</button></form>';
+  }else{
+    const o=opts(q);
+    h+='<div class="opts">'+st.ord.map(ix=>{
+      let cls='opt';
+      const picked=S.myAns&&S.myAns.v===ix;
+      if(rev){if(ix===0)cls+=' good';else if(picked)cls+=' bad'}else if(picked)cls+=' pick';
+      return '<button class="'+cls+'" data-ans="'+ix+'"'+(S.myAns||rev?' disabled':'')+'>'+esc(o[ix])+'</button>';
+    }).join('')+'</div>';
+  }
+  if(rev){
+    const ok=mine&&mine[4];
+    h+='<div class="verdict'+(ok?' ok':'')+'"><big>'+(mine?(ok?'Bien joué, +'+mine[3]:'Raté'):'Réponse')+'</big>La bonne réponse : '+esc(q.a)+'</div>';
+  }else if(S.myAns){
+    h+='<p class="small" style="margin-top:16px">Réponse envoyée. On attend les autres…</p>';
+  }
+  h+='<div class="row" style="margin-top:18px">'+(S.host?'<button class="btn-gh" data-act="skip">'+(rev?'Question suivante':'Révéler maintenant')+'</button>':'')+'<button class="btn-gh" data-act="home">'+(S.host?'Arrêter la partie':'Quitter')+'</button></div>';
+  return h;
+}
+function endHTML(){
+  const ps=S.st.sc.map(x=>({p:x[0],name:x[1],score:x[2]})).sort((a,b)=>b.score-a.score);
+  const top=[ps[1],ps[0],ps[2]];
+  const cls=['p2','p1','p3'],rk=[2,1,3];
+  const me=ps.findIndex(x=>x.p===S.me);
+  return '<div class="kicker">Partie terminée</div><h1 style="font-size:clamp(32px,5vw,48px)">'+(ps[0]?esc(ps[0].name)+' gagne avec '+ps[0].score+' points.':'Partie terminée.')+'</h1>'+
+  '<div class="podium">'+top.map((x,i)=>x?'<div class="pod '+cls[i]+'"><b>'+rk[i]+'</b><span>'+esc(x.name)+'</span>'+x.score+'</div>':'<div></div>').join('')+'</div>'+
+  (me>=0?'<p>Tu finis <strong>'+(me+1)+(me?'e':'er')+'</strong> sur '+ps.length+'.</p>':'')+
+  (S.host?'<div class="row"><button class="btn-or" data-act="again">Rejouer</button><button class="btn-gh" data-act="home">Quitter</button></div>':'<p class="small">L\'hôte peut relancer une partie.</p><button class="btn-gh" data-act="home">Quitter</button>');
+}
+function tickUI(){
+  const st=S.st;if(!st||st.ph!=='q')return;
+  const bar=$('tbar'),secs=$('secs');if(!bar)return;
+  const left=Math.max(0,S.deadline-Date.now());
+  bar.style.width=(100*left/(st.dur*1000))+'%';
+  secs.textContent=Math.ceil(left/1000)+' s';
+}
+(function loop(){tickUI();requestAnimationFrame(loop)})();
+
+/* ——— hôte ——— */
+function hostInit(){
+  G={ph:'lobby',qids:[],i:-1,ans:{},sc:{},deadline:0,until:0};
+  G.sc[S.me]={name:S.name,score:0,lp:0,lo:false};
+  syncPeers();push();
+}
+const conns={};
+function syncPeers(){}
+function onConn(c){
+  conns[c.peer]=c;
+  c.on('data',d=>{
+    if(!G||!d||typeof d!=='object')return;
+    if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[c.peer])G.sc[c.peer]={name:nm,score:0,lp:0,lo:false};else G.sc[c.peer].name=nm;push()}
+    else if(d.type==='ans'&&d.i===G.i)record(c.peer,d.v,Number(d.ms)||0);
+  });
+  c.on('close',()=>{delete conns[c.peer];if(G&&G.ph==='lobby'){delete G.sc[c.peer];push()}});
+}
+function startGame(){
+  const pool=shuf(BANK.map((q,i)=>i).filter(i=>S.cfg.th.includes(BANK[i].t)));
+  G.qids=pool.slice(0,S.cfg.n);G.i=-1;G.mode=S.cfg.mode;G.dur=S.cfg.dur;
+  for(const x of Object.values(G.sc)){x.score=0;x.lp=0;x.lo=false}
+  next();
+}
+function next(){
+  G.i++;
+  if(G.i>=G.qids.length){G.ph='end';push();return}
+  G.ph='q';G.ans={};G.ord=shuf([0,1,2,3]);G.t0=Date.now();G.deadline=G.t0+G.dur*1000;
+  S.myAns=null;S.recvAt=G.t0;S.deadline=G.deadline;
+  push();
+}
+function record(peer,v,ms){
+  if(G.ph!=='q'||G.ans[peer]||!G.sc[peer])return;
+  const q=BANK[G.qids[G.i]];
+  if(isTyped(q,G.mode))v=String(v??'').slice(0,60);else v=Number(v);
+  const ok=check(q,v,G.mode);
+  const dur=G.dur*1000;ms=Math.min(Math.max(ms,0),dur);
+  const pts=ok?Math.round(500+500*(1-ms/dur)):0;
+  G.ans[peer]=1;const s=G.sc[peer];s.score+=pts;s.lp=pts;s.lo=ok;
+  if(Object.keys(G.ans).length>=Object.keys(G.sc).length)reveal();else push();
+}
+function reveal(){
+  for(const [p,s] of Object.entries(G.sc))if(!G.ans[p]){s.lp=0;s.lo=false}
+  G.ph='rev';G.until=Date.now()+6000;push();
+}
+function push(){
+  const st={ph:G.ph,i:G.i,n:G.qids.length,qid:G.qids[G.i]??0,ord:G.ord||[0,1,2,3],mode:G.mode||S.cfg.mode,dur:G.dur||S.cfg.dur,rem:Math.max(0,G.deadline-Date.now()),na:Object.keys(G.ans).length,sc:Object.entries(G.sc).map(([p,s])=>[p,s.name,s.score,s.lp,s.lo])};
+  S.st=st;render();
+  for(const c of Object.values(conns)){try{if(c.open)c.send({type:'st',st})}catch(e){}}
+}
+setInterval(()=>{
+  if(!S.host||!G)return;
+  const now=Date.now();
+  if(G.ph==='q'&&now>=G.deadline)reveal();
+  else if(G.ph==='rev'&&now>=G.until)next();
+},250);
+setInterval(()=>{if(S.host&&G&&S.code)push()},2000);
+
+/* ——— joueur ——— */
+function onHostState(raw){
+  S.hostGone=false;
+  if(!raw||typeof raw!=='object'||!Array.isArray(raw.sc)||!BANK[raw.qid|0])return;
+  const N=x=>Math.max(0,Number(x)||0)|0;
+  const ord=Array.isArray(raw.ord)?raw.ord.map(Number).filter(x=>x>=0&&x<4):[];
+  const st={ph:['lobby','q','rev','end'].includes(raw.ph)?raw.ph:'lobby',i:N(raw.i),n:N(raw.n),qid:N(raw.qid),ord:ord.length===4?ord:[0,1,2,3],mode:raw.mode==='txt'?'txt':'qcm',dur:N(raw.dur)||15,rem:N(raw.rem),na:N(raw.na),sc:raw.sc.slice(0,60).map(x=>[String(x[0]),String(x[1]||'Anonyme').slice(0,16),N(x[2]),N(x[3]),!!x[4]])};
+  const prev=S.st;
+  if(st.ph==='q'&&(!prev||prev.ph!=='q'||prev.i!==st.i)){S.myAns=null;S.recvAt=Date.now();S.deadline=Date.now()+Math.min(Number(st.rem)||0,st.dur*1000)}
+  if(st.ph==='lobby')S.myAns=null;
+  S.st=st;render();
+}
+
+/* ——— actions ——— */
+function readName(){
+  const v=($('pseudo')?.value||'').trim().slice(0,16);
+  if(!v){S.err='Mets un pseudo d\'abord.';render(true);return false}
+  S.name=v;S.err='';try{store?.setItem('msq-name',v)}catch(e){}
+  return true;
+}
+async function goHome(){
+  if(S.peer){try{S.peer.destroy()}catch(e){}}
+  for(const k in conns)delete conns[k];
+  S.peer=null;S.conn=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
+}
+const PID=c=>'mysam-quiz-'+c.toLowerCase();
+function newPeer(id){return new Promise((ok,ko)=>{const p=id?new Peer(id):new Peer();const t=setTimeout(()=>ko(new Error('timeout')),12000);p.on('open',()=>{clearTimeout(t);ok(p)});p.on('error',e=>{clearTimeout(t);ko(e)})})}
+async function create(){
+  if(!readName()||!S.room)return;
+  const L='ABCDEFGHJKMNPQRSTUVWXYZ';
+  for(let k=0;k<4;k++){
+    let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];
+    try{
+      const p=await newPeer(PID(c));
+      S.peer=p;S.code=c;p.on('connection',onConn);
+      p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
+      S.host=true;S.me='host';S.scr='lobby';hostInit();return;
+    }catch(e){if(e.type!=='unavailable-id')break}
+  }
+  S.err='Impossible de créer le salon pour l\'instant. Vérifie ta connexion et réessaie.';render(true);
+}
+async function join(){
+  if(!readName()||!S.room)return;
+  const c=($('code')?.value||'').trim().toUpperCase();
+  if(!/^[A-Z]{4}$/.test(c)){S.err='Le code fait 4 lettres.';render(true);return}
+  S.err='Connexion au salon…';render(true);
+  let p;
+  try{p=await newPeer()}catch(e){S.err='Connexion impossible. Vérifie ton réseau.';render(true);return}
+  S.peer=p;S.me=p.id;
+  const conn=p.connect(PID(c),{reliable:true});
+  let opened=false;
+  const fail=setTimeout(()=>{if(!opened){S.err='Salon introuvable. Vérifie le code.';try{p.destroy()}catch(e){}S.peer=null;render(true)}},10000);
+  p.on('error',e=>{if(!opened&&e.type==='peer-unavailable'){clearTimeout(fail);S.err='Salon introuvable. Vérifie le code.';try{p.destroy()}catch(x){}S.peer=null;render(true)}});
+  conn.on('open',()=>{opened=true;clearTimeout(fail);S.conn=conn;S.code=c;S.host=false;S.err='';S.scr='play';conn.send({type:'hello',name:S.name});render(true)});
+  conn.on('data',d=>{if(d&&d.type==='st')onHostState(d.st)});
+  conn.on('close',()=>{if(S.scr==='play'){S.hostGone=true;render(true)}});
+}
+function solo(){
+  if(!readName())return;
+  S.host=true;S.code='';S.r=null;S.me='solo';S.scr='lobby';hostInit();
+}
+function answer(v){
+  const st=S.st;if(!st||st.ph!=='q'||S.myAns)return;
+  const ms=Date.now()-S.recvAt;
+  S.myAns={v};
+  if(S.host){record(S.me,v,ms);render()}
+  else{try{S.conn.send({type:'ans',i:st.i,v,ms})}catch(e){}render()}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const a=b.dataset.act;
+  if(a==='create')create();
+  else if(a==='join')join();
+  else if(a==='solo')solo();
+  else if(a==='home')goHome();
+  else if(a==='start'){startGame()}
+  else if(a==='skip'){if(G.ph==='q')reveal();else if(G.ph==='rev')next()}
+  else if(a==='again'){G.ph='lobby';G.i=-1;G.qids=[];G.ans={};S.myAns=null;push();render(true)}
+  else if(b.dataset.th){const t=b.dataset.th,th=S.cfg.th;S.cfg.th=th.includes(t)?th.filter(x=>x!==t):[...th,t];render(true)}
+  else if(b.dataset.set){const k=b.dataset.set;S.cfg[k]=k==='mode'?b.dataset.v:Number(b.dataset.v);render(true)}
+  else if(b.dataset.ans!==undefined)answer(Number(b.dataset.ans));
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='tform'){const v=$('ans').value.trim();if(v)answer(v)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();join()}
+});
+
+render(true);
+S.room=typeof Peer!=='undefined';if(!S.room)S.err='Le multijoueur n\'a pas pu se charger. Recharge la page.';render(true);
+}
+</script>
+</body>
+</html>
