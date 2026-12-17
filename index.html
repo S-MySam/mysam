@@ -84,7 +84,7 @@ body{background:var(--ow)}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:112px 24px 28px}
 .hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;color:var(--dp);text-align:center;margin:0 0 clamp(20px,3vw,32px)}
 /* Accordéon des profils (inspiré de 21st « Collapsing Cards Accordion ») */
-.cc{display:flex;gap:10px;width:100%;max-width:1280px;flex:1;min-height:440px;max-height:640px}
+.cc{display:flex;gap:10px;width:100%;max-width:1280px;flex:none;height:clamp(420px,calc(100svh - 215px),660px)}
 .cc-card{position:relative;flex:.7;min-width:92px;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-decoration:none;background:var(--c2);transition:flex .75s cubic-bezier(.2,1,.3,1),box-shadow .5s;will-change:flex;opacity:0;transform:translateY(24px);animation:cc-in .7s cubic-bezier(.2,1,.3,1) forwards;animation-delay:calc(var(--n)*80ms + 120ms)}
 @keyframes cc-in{to{opacity:1;transform:none}}
 .cc-card.active{flex:2.6;box-shadow:0 30px 60px -24px rgba(26,16,48,.45)}
@@ -94,9 +94,13 @@ body{background:var(--ow)}
 .cc-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cc-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(15,8,30,.62) 0%,rgba(15,8,30,.22) 38%,rgba(15,8,30,0) 62%,rgba(15,8,30,.18) 100%)}
 .cc-content{position:relative;z-index:2;height:100%;padding:24px;display:flex;flex-direction:column}
-.cc-idx{font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.78);font-weight:600}
-.cc-body{margin-top:auto;max-width:440px;opacity:0;transform:translateY(8px);transition:opacity .35s ease .15s,transform .5s cubic-bezier(.2,1,.3,1) .15s;pointer-events:none}
+.cc-idx{white-space:nowrap;font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.78);font-weight:600}
+.cc-body{margin-top:18px;max-width:440px;opacity:0;transform:translateY(8px);transition:opacity .35s ease .15s,transform .5s cubic-bezier(.2,1,.3,1) .15s;pointer-events:none}
 .cc-card.active .cc-body{opacity:1;transform:none}
+.cc-photo{position:relative;display:block;flex:none;height:calc(100% - 290px);min-height:100px;margin-top:14px;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(10,5,25,.6);outline:1px solid rgba(255,255,255,.22);outline-offset:-1px}
+.cc-photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);filter:saturate(.75) brightness(.85);transition:transform .9s cubic-bezier(.2,1,.3,1),filter .6s}
+.cc-card.active .cc-photo img{transform:scale(1);filter:none}
+.cc-body{margin-top:auto}
 .cc-eyebrow{display:block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFD3C2}
 .cc-title{display:block;margin-top:8px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;font-weight:700}
 .cc-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -117,10 +121,34 @@ body{background:var(--ow)}
  .cc-idx{position:absolute;right:18px;top:50%;translate:0 -50%;transition:opacity .3s}
  .cc-card.active .cc-idx{position:static;translate:none}
  .cc-content{padding:18px}
+ .cc-photo{display:none}
+ .cc-card.active .cc-photo{display:block;height:auto;flex:1 1 auto;min-height:90px;margin-top:10px}
+ .cc-list{display:none}
+ .cc-body{margin-top:12px}
  .cc-list li{font-size:.9rem}
  .cc-cta{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){.cc-card{animation:none;opacity:1;transform:none}.cc-card,.cc-bg,.cc-body,.cc-v{transition-duration:.15s!important}}
+@media (min-width:641px) and (max-height:800px){.hero{padding-top:90px}.hero h1{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:16px}.cc{height:clamp(400px,calc(100svh - 172px),620px)}}
+/* Réseaux (inspiré de 21st « Social Card ») */
+.social{padding:0 24px clamp(72px,10vw,110px)}
+.social h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--dp);margin:0 0 22px}
+.sc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:34/35;padding:22px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:var(--g);box-shadow:0 4px 10px -4px rgba(26,16,48,.25);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(26,16,48,.5)}
+.sc:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.sc-big{position:absolute;right:-36px;bottom:-36px;width:200px;height:200px;opacity:.2;filter:blur(3px);transition:transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.sc-big svg,.sc-ico svg{width:100%;height:100%;display:block}
+.sc:hover .sc-big{transform:scale(1.1) rotate(6deg)}
+.sc-ico{position:relative;display:grid;place-items:center;width:58px;height:58px;padding:14px;border-radius:16px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sc-txt{position:relative}
+.sc-name{display:block;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.sc-sub{display:block;margin-top:2px;font-size:.88rem;opacity:.85;overflow-wrap:anywhere}
+.sc-off{cursor:default}
+.sc-off:hover{transform:none;box-shadow:0 4px 10px -4px rgba(26,16,48,.25)}
+.sc-off .sc-sub{display:inline-block;width:fit-content;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:.78rem;font-weight:600;opacity:1}
+@media (max-width:820px){.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{padding:16px;border-radius:20px}.sc-name{font-size:1.25rem}.sc-ico{width:48px;height:48px;padding:12px}.sc-big{width:150px;height:150px}}
+@media (prefers-reduced-motion:reduce){.sc,.sc-big{transition:none}.sc:hover{transform:none}.sc:hover .sc-big{transform:none}}
 /* Tuiles « MySam, c'est quoi ? » (inspirées de 21st « Bento Grid ») */
 .about{padding:clamp(72px,10vw,120px) 24px}
 .about-in{max-width:1080px;margin:0 auto}
@@ -200,6 +228,7 @@ body{background:var(--ow)}
       <span class="cc-v" aria-hidden="true">Particuliers</span>
       <span class="cc-content">
         <span class="cc-idx" aria-hidden="true">01 / 05</span>
+        <span class="cc-photo"><img src="assets/profils/particuliers.webp" width="1000" height="563" alt="Une femme prépare ses candidatures à sa table de cuisine, carnet et ordinateur ouverts" style="object-position:42% 40%" fetchpriority="high" decoding="async"></span>
         <span class="cc-body">
           <span class="cc-eyebrow">Particuliers</span>
           <span class="cc-title">Je cherche un emploi</span>
@@ -213,6 +242,7 @@ body{background:var(--ow)}
       <span class="cc-v" aria-hidden="true">Entreprises</span>
       <span class="cc-content">
         <span class="cc-idx" aria-hidden="true">02 / 05</span>
+        <span class="cc-photo"><img src="assets/profils/entreprises.webp" width="1000" height="563" alt="Trois collègues échangent autour d'une table dans un bureau lumineux" style="object-position:58% 35%" loading="lazy" decoding="async"></span>
         <span class="cc-body">
           <span class="cc-eyebrow">Entreprises</span>
           <span class="cc-title">Je gère une équipe</span>
@@ -226,6 +256,7 @@ body{background:var(--ow)}
       <span class="cc-v" aria-hidden="true">Indépendants</span>
       <span class="cc-content">
         <span class="cc-idx" aria-hidden="true">03 / 05</span>
+        <span class="cc-photo"><img src="assets/profils/independants.webp" width="1000" height="563" alt="Un artisan trace un plan sur son établi dans son atelier" style="object-position:57% 35%" loading="lazy" decoding="async"></span>
         <span class="cc-body">
           <span class="cc-eyebrow">Indépendants</span>
           <span class="cc-title">Je me lance à mon compte</span>
@@ -239,6 +270,7 @@ body{background:var(--ow)}
       <span class="cc-v" aria-hidden="true">Commerces</span>
       <span class="cc-content">
         <span class="cc-idx" aria-hidden="true">04 / 05</span>
+        <span class="cc-photo"><img src="assets/profils/commerces.webp" width="1000" height="563" alt="Une commerçante sourit à une cliente derrière le comptoir de son épicerie" style="object-position:40% 40%" loading="lazy" decoding="async"></span>
         <span class="cc-body">
           <span class="cc-eyebrow">Commerces</span>
           <span class="cc-title">Je tiens un commerce</span>
@@ -252,6 +284,7 @@ body{background:var(--ow)}
       <span class="cc-v" aria-hidden="true">Programme Zodiac</span>
       <span class="cc-content">
         <span class="cc-idx" aria-hidden="true">05 / 05</span>
+        <span class="cc-photo"><img src="assets/profils/zodiac.webp" width="1000" height="563" alt="Deux femmes discutent face à face autour d'un carnet, dans un salon calme" style="object-position:70% 40%" loading="lazy" decoding="async"></span>
         <span class="cc-body">
           <span class="cc-eyebrow">Programme Zodiac</span>
           <span class="cc-title">Je suis éloigné·e de l’emploi</span>
@@ -267,19 +300,19 @@ body{background:var(--ow)}
   <div class="about-in">
     <h2 id="mysam-t">MySam, c&rsquo;est quoi&nbsp;?</h2>
     <div class="bento">
-      <article class="bt bt-2"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
-        <h3>Avancer sur un sujet concret</h3>
-        <p>Trouver un emploi, faire tourner une &eacute;quipe, lancer ou d&eacute;velopper son activit&eacute;. Chaque profil a sa page, avec ses offres, et rien d&rsquo;autre.</p>
+      <article class="bt bt-2"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11l4-4 3 3 3-3"/><path d="M3 12l5 5 3-3 3 3 7-7"/></svg></span>
+        <h3>L&rsquo;entraide &agrave; port&eacute;e de main</h3>
+        <p>MySam accompagne tout le monde, sans distinction&nbsp;: la personne qui cherche un emploi, le dirigeant qui recrute, la commer&ccedil;ante qui veut &ecirc;tre trouv&eacute;e, celle ou celui qui se lance ou qui repart de loin.</p>
         <div class="bt-chips"><a href="particuliers.html">Particuliers</a><a href="entreprises.html">Entreprises</a><a href="independants.html">Ind&eacute;pendants</a><a href="commerces.html">Commerces</a><a href="zodiac.html">Zodiac</a></div>
       </article>
-      <article class="bt"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h10"/></svg></span>
-        <h3>Simple</h3><p>Pas de jargon. On explique clairement ce qui est fait et pourquoi.</p>
+      <article class="bt"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+        <h3>L&rsquo;IA travaille pour vous</h3><p>Elle pr&eacute;pare, trie et fait gagner du temps&nbsp;: un CV en quelques minutes, un site plus vite. L&rsquo;&eacute;coute, les conseils et les d&eacute;cisions restent humains.</p>
       </article>
-      <article class="bt"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
-        <h3>Concret</h3><p>Chaque rendez-vous d&eacute;bouche sur une action que vous pouvez faire tout de suite.</p>
+      <article class="bt"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg></span>
+        <h3>Sans jargon</h3><p>On explique ce qu&rsquo;on fait et pourquoi, avec des mots simples. Vous repartez en sachant quoi faire.</p>
       </article>
       <article class="bt"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <h3>Transparent</h3><p>Le prix est annonc&eacute; avant de commencer. Pas de surprise apr&egrave;s.</p>
+        <h3>Prix annonc&eacute;</h3><p>Vous connaissez le prix avant de commencer. Pas de surprise apr&egrave;s.</p>
       </article>
       <article class="bt bt-sam"><span class="bt-wash" aria-hidden="true"><span class="spot"></span></span><span class="bt-ring" aria-hidden="true"><span class="spot"></span></span><img src="assets/sam.webp" width="240" height="240" alt="Sam, fondateur de MySam">
         <h3>Sam &ndash; Fondateur</h3>
@@ -287,6 +320,34 @@ body{background:var(--ow)}
       </article>
     </div>
     <div data-partenaires hidden></div>
+  </div>
+</section>
+
+<section class="social" aria-labelledby="social-t">
+  <div class="about-in">
+    <h2 id="social-t">Suivre MySam</h2>
+    <div class="sc-grid">
+      <div class="sc sc-off" aria-disabled="true" data-reseau="instagram" style="--g:linear-gradient(140deg,#6D1AFC 0%,#BA41CE 38%,#EB4C7C 68%,#FE6308 100%)" aria-label="Instagram, Bientôt">
+        <span class="sc-big" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></span>
+        <span class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></span>
+        <span class="sc-txt"><span class="sc-name">Instagram</span><span class="sc-sub">Bientôt</span></span>
+      </div>
+      <a class="sc" href="mailto:mysam.officiel@gmail.com" data-reseau="gmail" style="--g:linear-gradient(140deg,#5A2FA3,#3B1F6B)" aria-label="Gmail : écrire à mysam.officiel@gmail.com">
+        <span class="sc-big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="sc-txt"><span class="sc-name">Gmail</span><span class="sc-sub">Nous &eacute;crire</span></span>
+      </a>
+      <div class="sc sc-off" aria-disabled="true" data-reseau="github" style="--g:linear-gradient(140deg,#2A1A4A,#0E0820)" aria-label="GitHub, Bientôt">
+        <span class="sc-big" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></span>
+        <span class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></span>
+        <span class="sc-txt"><span class="sc-name">GitHub</span><span class="sc-sub">Bientôt</span></span>
+      </div>
+      <div class="sc sc-off" aria-disabled="true" data-reseau="tiktok" style="--g:linear-gradient(140deg,#EB4C7C,#BA41CE 55%,#3B1F6B)" aria-label="TikTok, Bientôt">
+        <span class="sc-big" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+        <span class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+        <span class="sc-txt"><span class="sc-name">TikTok</span><span class="sc-sub">Bientôt</span></span>
+      </div>
+    </div>
   </div>
 </section>
 </main>
