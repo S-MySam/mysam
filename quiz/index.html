@@ -127,7 +127,6 @@ input{font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(-
   <p class="small note">Pas besoin de compte : il suffit d'ouvrir ce lien. Garde l'écran allumé pendant la partie.</p>
 </div></section>
 
-<script src="mqtt.min.js"></script>
 <script>
 {
 const BANK=[
@@ -348,17 +347,17 @@ function tickUI(){
 function hostInit(){
   G={ph:'lobby',qids:[],i:-1,ans:{},sc:{},deadline:0,until:0};
   G.sc[S.me]={name:S.name,score:0,lp:0,lo:false};
-  syncPeers();push();
+  push(1);
 }
 const conns={};
 function syncPeers(){}
 function onIn(d){
   if(!G||!d||typeof d!=='object'||typeof d.id!=='string')return;
   const id=d.id.slice(0,24);
-  if(d.type==='ping'){push();return}
-  if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[id])G.sc[id]={name:nm,score:0,lp:0,lo:false};else G.sc[id].name=nm;push()}
+  if(d.type==='ping'){push(1);return}
+  if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[id])G.sc[id]={name:nm,score:0,lp:0,lo:false};else G.sc[id].name=nm;push(1)}
   else if(d.type==='ans'&&d.i===G.i)record(id,d.v,Number(d.ms)||0);
-  else if(d.type==='bye'&&G.ph==='lobby'&&G.sc[id]){delete G.sc[id];push()}
+  else if(d.type==='bye'&&G.ph==='lobby'&&G.sc[id]){delete G.sc[id];push(1)}
 }
 function startGame(){
   const pool=shuf(BANK.map((q,i)=>i).filter(i=>S.cfg.th.includes(BANK[i].t)));
@@ -368,10 +367,10 @@ function startGame(){
 }
 function next(){
   G.i++;
-  if(G.i>=G.qids.length){G.ph='end';push();return}
+  if(G.i>=G.qids.length){G.ph='end';push(1);return}
   G.ph='q';G.ans={};G.ord=shuf([0,1,2,3]);G.t0=Date.now();G.deadline=G.t0+G.dur*1000;
   S.myAns=null;S.recvAt=G.t0;S.deadline=G.deadline;
-  push();
+  push(1);
 }
 function record(peer,v,ms){
   if(G.ph!=='q'||G.ans[peer]||!G.sc[peer])return;
@@ -385,12 +384,14 @@ function record(peer,v,ms){
 }
 function reveal(){
   for(const [p,s] of Object.entries(G.sc))if(!G.ans[p]){s.lp=0;s.lo=false}
-  G.ph='rev';G.until=Date.now()+6000;push();
+  G.ph='rev';G.until=Date.now()+6000;push(1);
 }
-function push(){
+let net=false,pubT=0;
+function pubSt(){clearTimeout(pubT);pubT=setTimeout(()=>{if(!S.st||!S.code)return;const st={...S.st,rem:Math.max(0,G.deadline-Date.now())};pub(T(S.code,'st'),{type:'st',st})},250)}
+function push(n){net=!!n;
   const st={ph:G.ph,i:G.i,n:G.qids.length,qid:G.qids[G.i]??0,ord:G.ord||[0,1,2,3],mode:G.mode||S.cfg.mode,dur:G.dur||S.cfg.dur,rem:Math.max(0,G.deadline-Date.now()),na:Object.keys(G.ans).length,sc:Object.entries(G.sc).map(([p,s])=>[p,s.name,s.score,s.lp,s.lo])};
   S.st=st;render();
-  if(S.cli&&S.code)S.cli.publish(T(S.code,'st'),JSON.stringify(st),{retain:true,qos:0});
+  if(S.host&&S.code&&net)pubSt();
 }
 setInterval(()=>{
   if(!S.host||!G)return;
@@ -398,7 +399,7 @@ setInterval(()=>{
   if(G.ph==='q'&&now>=G.deadline)reveal();
   else if(G.ph==='rev'&&now>=G.until)next();
 },250);
-setInterval(()=>{if(S.host&&G&&S.code)push()},2000);
+
 
 /* ——— joueur ——— */
 function onHostState(raw){
@@ -421,53 +422,44 @@ function readName(){
   return true;
 }
 async function goHome(){
-  if(S.cli){try{if(S.host&&S.code)S.cli.publish(T(S.code,'st'),'',{retain:true});else if(S.code)S.cli.publish(T(S.code,'in'),JSON.stringify({type:'bye',id:S.me}));S.cli.end(false)}catch(e){}}
-  S.cli=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
+  if(S.code){if(S.host)pub(T(S.code,'st'),{type:'close'});else pub(T(S.code,'in'),{type:'bye',id:S.me})}
+  if(S.es){try{S.es.close()}catch(e){}}
+  S.es=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
 }
-const BROKER='wss://broker.emqx.io:8084/mqtt';
-const T=(c,x)=>'mysam-quiz-v1/'+c+'/'+x;
+const NTFY='https://ntfy.sh/';
+const T=(c,x)=>'mysamquiz-x7k2-'+c.toLowerCase()+'-'+x;
 const rid=()=>Math.random().toString(36).slice(2,12);
-function connect(will){return new Promise((ok,ko)=>{
-  const o={clientId:'msq_'+rid(),clean:true,reconnectPeriod:2000,connectTimeout:10000};
-  if(will)o.will=will;
-  const c=mqtt.connect(BROKER,o);
-  const t=setTimeout(()=>{try{c.end(true)}catch(e){}ko(new Error('timeout'))},12000);
-  c.once('connect',()=>{clearTimeout(t);ok(c)});
-})}
+function pub(topic,obj){try{return fetch(NTFY+topic,{method:'POST',body:JSON.stringify(obj),keepalive:true}).catch(()=>{})}catch(e){}}
+function listen(topic,since,fn){
+  const es=new EventSource(NTFY+topic+'/sse'+(since?'?since='+since:''));
+  es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message'&&m.message)fn(JSON.parse(m.message))}catch(x){}};
+  return es;
+}
+addEventListener('pagehide',()=>{if(S.code){if(S.host)pub(T(S.code,'st'),{type:'close'});else pub(T(S.code,'in'),{type:'bye',id:S.me})}});
 async function create(){
-  if(!readName()||!S.room)return;
+  if(!readName())return;
   const L='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];
-  S.err='Création du salon…';render(true);
-  let cli;
-  try{cli=await connect({topic:T(c,'st'),payload:'',retain:true,qos:0})}catch(e){S.err='Impossible de créer le salon. Vérifie ta connexion et réessaie.';render(true);return}
-  S.cli=cli;S.code=c;S.err='';
-  cli.subscribe(T(c,'in'));
-  cli.on('message',(tp,msg)=>{if(tp===T(c,'in')){try{onIn(JSON.parse(msg.toString()))}catch(e){}}});
+  S.code=c;S.err='';
+  S.es=listen(T(c,'in'),0,onIn);
   S.host=true;S.me='host';S.scr='lobby';hostInit();
 }
 async function join(){
-  if(!readName()||!S.room)return;
+  if(!readName())return;
   const c=($('code')?.value||'').trim().toUpperCase();
   if(!/^[A-Z]{4}$/.test(c)){S.err='Le code fait 4 lettres.';render(true);return}
   S.err='Connexion au salon…';render(true);
-  const id=rid();
-  let cli;
-  try{cli=await connect({topic:T(c,'in'),payload:JSON.stringify({type:'bye',id}),qos:0})}catch(e){S.err='Connexion impossible. Vérifie ton réseau.';render(true);return}
-  S.cli=cli;S.me=id;
+  const id=rid();S.me=id;
   let found=false;
-  const fail=setTimeout(()=>{if(!found){S.err='Salon introuvable. Vérifie le code.';try{cli.end(true)}catch(e){}S.cli=null;render(true)}},9000);
-  const hello=()=>cli.publish(T(c,'in'),JSON.stringify({type:'hello',id,name:S.name}));
-  cli.on('message',(tp,msg)=>{
-    if(tp!==T(c,'st'))return;
-    const txt=msg.toString();
-    if(!txt){if(found){S.hostGone=true;render(true)}return}
-    let st;try{st=JSON.parse(txt)}catch(e){return}
-    if(!found){found=true;clearTimeout(fail);S.code=c;S.host=false;S.err='';S.scr='play';hello()}
-    onHostState(st);
+  const es=listen(T(c,'st'),'2m',d=>{
+    if(d.type==='close'){if(found){S.hostGone=true;render(true)}return}
+    if(d.type!=='st')return;
+    if(!found){found=true;clearTimeout(fail);clearInterval(pi);S.code=c;S.host=false;S.err='';S.scr='play';pub(T(c,'in'),{type:'hello',id,name:S.name})}
+    onHostState(d.st);
   });
-  cli.on('connect',()=>{if(found)hello()});
-  cli.subscribe(T(c,'st'),()=>{cli.publish(T(c,'in'),JSON.stringify({type:'ping',id}))});
-  const pi=setInterval(()=>{if(found||!S.cli)clearInterval(pi);else cli.publish(T(c,'in'),JSON.stringify({type:'ping',id}))},1500);
+  S.es=es;
+  es.onopen=()=>pub(T(c,'in'),{type:'ping',id});
+  const pi=setInterval(()=>{if(!found)pub(T(c,'in'),{type:'ping',id})},4000);
+  const fail=setTimeout(()=>{if(!found){clearInterval(pi);S.err='Salon introuvable. Vérifie le code et que l\'hôte a bien créé le salon.';try{es.close()}catch(e){}S.es=null;render(true)}},13000);
 }
 function solo(){
   if(!readName())return;
@@ -478,7 +470,7 @@ function answer(v){
   const ms=Date.now()-S.recvAt;
   S.myAns={v};
   if(S.host){record(S.me,v,ms);render()}
-  else{try{S.cli.publish(T(S.code,'in'),JSON.stringify({type:'ans',id:S.me,i:st.i,v,ms}))}catch(e){}render()}
+  else{pub(T(S.code,'in'),{type:'ans',id:S.me,i:st.i,v,ms});render()}
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -489,7 +481,7 @@ document.addEventListener('click',e=>{
   else if(a==='home')goHome();
   else if(a==='start'){startGame()}
   else if(a==='skip'){if(G.ph==='q')reveal();else if(G.ph==='rev')next()}
-  else if(a==='again'){G.ph='lobby';G.i=-1;G.qids=[];G.ans={};S.myAns=null;push();render(true)}
+  else if(a==='again'){G.ph='lobby';G.i=-1;G.qids=[];G.ans={};S.myAns=null;push(1);render(true)}
   else if(b.dataset.th){const t=b.dataset.th,th=S.cfg.th;S.cfg.th=th.includes(t)?th.filter(x=>x!==t):[...th,t];render(true)}
   else if(b.dataset.set){const k=b.dataset.set;S.cfg[k]=k==='mode'?b.dataset.v:Number(b.dataset.v);render(true)}
   else if(b.dataset.ans!==undefined)answer(Number(b.dataset.ans));
@@ -503,7 +495,7 @@ document.addEventListener('keydown',e=>{
 });
 
 render(true);
-S.room=typeof mqtt!=='undefined';if(!S.room)S.err='Le multijoueur n\'a pas pu se charger. Recharge la page.';render(true);
+S.room=true;render(true);
 }
 </script>
 </body>
