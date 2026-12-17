@@ -129,6 +129,56 @@
 @keyframes wsd5{to{transform:translate(36px,14px)}}
 @media (max-width:1000px){.waves-side{display:none}}
 @media (prefers-reduced-motion:reduce){.waves-side path{animation:none}}
+
+    /* Ce qui vous freine (inspiré de 21st « Expandable Card ») */
+    .pb{padding:clamp(3rem,8vw,5rem) 2rem}
+    .pb-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;align-items:start}
+    .pb-card{border:1.5px solid var(--bd);border-radius:20px;background:#fff;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+    .pb-card[data-open]{border-color:var(--lm);box-shadow:0 20px 40px -24px rgba(59,31,107,.35)}
+    .pb-q{display:flex;align-items:flex-start;gap:14px;width:100%;padding:22px 22px 20px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+    .pb-q:focus-visible{outline:2px solid var(--mp);outline-offset:-4px;border-radius:20px}
+    .pb-mark{flex:none;font-family:'Playfair Display',serif;font-size:2.4rem;line-height:.8;color:var(--or)}
+    .pb-quote{flex:1;font-family:'Playfair Display',serif;font-size:1.22rem;line-height:1.35;color:var(--dp);font-weight:700}
+    .pb-who{display:block;margin-top:6px;font-family:Inter,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tl)}
+    .pb-plus{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ll);color:var(--mp);transition:transform .35s cubic-bezier(.2,1,.3,1),background .25s}
+    .pb-card[data-open] .pb-plus{transform:rotate(45deg);background:var(--mp);color:#fff}
+    .pb-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,1,.3,1)}
+    .pb-card[data-open] .pb-a{grid-template-rows:1fr}
+    .pb-a>div{overflow:hidden}
+    .pb-a-in{padding:0 22px 22px 66px}
+    .pb-a h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mp);margin-bottom:8px}
+    .pb-a ul{margin:0 0 14px;padding-left:18px;color:var(--tm);font-size:.94rem;line-height:1.65}
+    .pb-a a{font-weight:700;color:var(--mp);font-size:.92rem}
+    @media(max-width:760px){.pb-grid{grid-template-columns:1fr}.pb-a-in{padding-left:22px}}
+    /* Comment ça se passe (inspiré de 21st « Process Timeline ») */
+    .how{padding:clamp(3rem,8vw,5rem) 2rem;background:var(--ow)}
+    .how-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+    .how-side{position:sticky;top:110px}
+    .how-side .section-title,.how-side .section-sub{text-align:left;margin-left:0}
+    .how-side .section-sub{margin-bottom:1.6rem}
+    .how-bar{height:6px;border-radius:999px;background:var(--ll);overflow:hidden}
+    .how-bar span{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--mp),var(--or));border-radius:inherit;transition:width .5s cubic-bezier(.2,1,.3,1)}
+    .how-steps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+    .how-step{position:relative;padding:24px 24px 24px 76px;border-radius:20px;background:#fff;border:1.5px solid var(--bd);opacity:.45;transform:translateX(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,1,.3,1),border-color .5s,box-shadow .5s}
+    .how-step.on{opacity:1;transform:none;border-color:var(--lm);box-shadow:0 16px 36px -24px rgba(59,31,107,.4)}
+    .how-n{position:absolute;left:22px;top:22px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ll);color:var(--mp);font-weight:800;transition:background .5s,color .5s}
+    .how-step.on .how-n{background:var(--or);color:#fff}
+    .how-step h3{font-size:1.1rem;color:var(--dp);margin-bottom:6px}
+    .how-step p{font-size:.94rem;color:var(--tm);line-height:1.65}
+    .how-step small{display:block;margin-top:10px;font-size:.84rem;font-weight:600;color:var(--mp)}
+    @media(max-width:860px){.how-in{grid-template-columns:1fr;gap:24px}.how-side{position:static}.how-step{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.how-step,.how-bar span,.pb-a,.pb-plus{transition:none}.how-step{opacity:1;transform:none}}
+    /* Questions fréquentes */
+    .faq{padding:clamp(3rem,8vw,5rem) 2rem}
+    .faq-list{max-width:780px;margin:0 auto;display:grid;gap:10px}
+    .faq details{border:1.5px solid var(--bd);border-radius:16px;background:#fff;padding:0 20px;transition:border-color .25s}
+    .faq details[open]{border-color:var(--lm)}
+    .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:700;color:var(--dp);cursor:pointer}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--mp);border-bottom:2px solid var(--mp);transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+    .faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+    .faq summary:focus-visible{outline:2px solid var(--mp);outline-offset:4px;border-radius:8px}
+    .faq details p{padding:0 0 18px;color:var(--tm);line-height:1.7;font-size:.95rem}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -219,17 +269,47 @@
             <p class="real-cta" data-realisations="entreprises" hidden><a href="realisations.html" class="btn btn-or">Voir des exemples concrets &rarr;</a></p>
         </section>
 
-        <section class="model">
-            <h2 class="section-title">Un accompagnement progressif</h2>
-            <p class="section-sub">En 3 &eacute;tapes.</p>
-            <ol class="model-grid">
-                <li class="model-card"><span class="model-num">1</span><h4>Diagnostic</h4><p>Un premier &eacute;change pour comprendre vos enjeux et objectifs.</p></li>
-                <li class="model-card"><span class="model-num">2</span><h4>Accompagnement</h4><p>Un plan d&rsquo;action concret, avec un suivi r&eacute;gulier.</p></li>
-                <li class="model-card"><span class="model-num">3</span><h4>Suivi dans la dur&eacute;e</h4><p>On reste &agrave; vos c&ocirc;t&eacute;s apr&egrave;s la mission pour que les r&eacute;sultats tiennent dans le temps.</p></li>
-            </ol>
+        <section class="pb" aria-labelledby="pb-t">
+            <h2 class="section-title" id="pb-t">Ce qui vous freine</h2>
+            <p class="section-sub">Les phrases qu&rsquo;on entend le plus souvent. Touchez-en une pour voir ce qu&rsquo;on fait.</p>
+            <ul class="pb-grid">
+                <li class="pb-card">
+                    <button class="pb-q" type="button" aria-expanded="false" aria-controls="pb-a0"><span class="pb-mark" aria-hidden="true">&laquo;</span><span class="pb-quote">Nos annonces restent en ligne des mois, personne ne postule.<span class="pb-who">Recrutement</span></span><span class="pb-plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+                    <div class="pb-a" id="pb-a0" role="region"><div><div class="pb-a-in"><h4>Ce qu&rsquo;on fait</h4><ul><li>On relit vos annonces avec le regard d&rsquo;un candidat et on les r&eacute;&eacute;crit.</li><li>On choisit les canaux o&ugrave; sont vraiment les profils que vous cherchez.</li><li>On raccourcit votre processus pour ne plus perdre les bons candidats en route.</li></ul><a href="rh-conseil.html">Voir RH &amp; Conseil &rarr;</a></div></div></div>
+                </li>
+                <li class="pb-card">
+                    <button class="pb-q" type="button" aria-expanded="false" aria-controls="pb-a1"><span class="pb-mark" aria-hidden="true">&laquo;</span><span class="pb-quote">La moiti&eacute; de nos recrues repart avant six mois.<span class="pb-who">Int&eacute;gration</span></span><span class="pb-plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+                    <div class="pb-a" id="pb-a1" role="region"><div><div class="pb-a-in"><h4>Ce qu&rsquo;on fait</h4><ul><li>On regarde ce qui se passe entre la signature et la fin de la p&eacute;riode d&rsquo;essai.</li><li>On construit un parcours d&rsquo;accueil simple : premier jour, premi&egrave;res semaines, points d&rsquo;&eacute;tape.</li><li>On forme les managers qui accueillent.</li></ul><a href="rh-conseil.html">Voir RH &amp; Conseil &rarr;</a></div></div></div>
+                </li>
+                <li class="pb-card">
+                    <button class="pb-q" type="button" aria-expanded="false" aria-controls="pb-a2"><span class="pb-mark" aria-hidden="true">&laquo;</span><span class="pb-quote">En dehors du quartier, personne ne nous conna&icirc;t.<span class="pb-who">Communication</span></span><span class="pb-plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+                    <div class="pb-a" id="pb-a2" role="region"><div><div class="pb-a-in"><h4>Ce qu&rsquo;on fait</h4><ul><li>On d&eacute;finit ce que vous voulez qu&rsquo;on retienne de vous.</li><li>On choisit deux ou trois canaux, pas dix, et on pr&eacute;pare les premiers contenus.</li><li>On vous laisse un rythme de publication tenable.</li></ul><a href="communication.html">Voir Communication &rarr;</a></div></div></div>
+                </li>
+                <li class="pb-card">
+                    <button class="pb-q" type="button" aria-expanded="false" aria-controls="pb-a3"><span class="pb-mark" aria-hidden="true">&laquo;</span><span class="pb-quote">Notre site ne nous ressemble plus et ne rapporte rien.<span class="pb-who">Site web</span></span><span class="pb-plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+                    <div class="pb-a" id="pb-a3" role="region"><div><div class="pb-a-in"><h4>Ce qu&rsquo;on fait</h4><ul><li>On part de ce que vos clients cherchent quand ils arrivent sur le site.</li><li>On refait le site ou on le corrige, avec un prix annonc&eacute; avant de commencer.</li><li>On vous montre comment le mettre &agrave; jour vous-m&ecirc;me.</li></ul><a href="sites-web.html">Voir Sites web &rarr;</a></div></div></div>
+                </li>
+            </ul>
         </section>
 
-<section data-exemples="entreprises" aria-label="Exemples de réalisations"></section>
+        <section class="how" aria-labelledby="how-t">
+            <div class="how-in">
+                <div class="how-side">
+                    <h2 class="section-title" id="how-t">Comment &ccedil;a se passe</h2>
+                    <p class="section-sub">Quatre &eacute;tapes, toujours dans le m&ecirc;me ordre. Vous savez &agrave; chaque fois ce qui vient ensuite.</p>
+                    <div class="how-bar" aria-hidden="true"><span id="how-bar"></span></div>
+                </div>
+                <ol class="how-steps" id="how-steps"><li class="how-step"><span class="how-n">1</span><h3>Premier &eacute;change</h3><p>Par t&eacute;l&eacute;phone ou en visio. Vous expliquez la situation, on pose les questions qui permettent de comprendre.</p><small>Vous savez si MySam peut vous aider.</small></li><li class="how-step"><span class="how-n">2</span><h3>Diagnostic</h3><p>On regarde ce qui se passe vraiment : chiffres, documents, &eacute;changes avec les personnes concern&eacute;es.</p><small>Un &eacute;tat des lieux &eacute;crit.</small></li><li class="how-step"><span class="how-n">3</span><h3>Plan d&rsquo;action</h3><p>Les actions class&eacute;es : tout de suite, &agrave; pr&eacute;parer, plus tard. Le prix et le d&eacute;lai sont annonc&eacute;s avant de commencer.</p><small>Un plan que vous validez.</small></li><li class="how-step"><span class="how-n">4</span><h3>Mise en place et suivi</h3><p>On r&eacute;alise avec vous, puis on revient faire le point pour v&eacute;rifier que &ccedil;a tient.</p><small>Des r&eacute;sultats qui restent apr&egrave;s notre d&eacute;part.</small></li></ol>
+            </div>
+        </section>
+
+
+<section data-exemples="rh" aria-label="Exemples concrets en RH"></section>
+
+        <section class="faq" aria-labelledby="faq-t">
+            <h2 class="section-title" id="faq-t">Questions fr&eacute;quentes</h2>
+            <div class="faq-list"><details><summary>Combien &ccedil;a co&ucirc;te ?</summary><p>Le prix d&eacute;pend de ce qu&rsquo;il y a &agrave; faire. Il est annonc&eacute; dans le plan d&rsquo;action, avant de commencer. Le premier &eacute;change ne vous engage &agrave; rien.</p></details><details><summary>Combien de temps &ccedil;a prend ?</summary><p>Le d&eacute;lai est donn&eacute; avec le devis, apr&egrave;s le premier &eacute;change. Il d&eacute;pend du sujet et de vos disponibilit&eacute;s.</p></details><details><summary>Vous travaillez &agrave; distance ou sur place ?</summary><p>Les deux. Le premier &eacute;change se fait par t&eacute;l&eacute;phone ou en visio. Pour la suite, on vient sur place quand c&rsquo;est utile.</p></details><details><summary>Mon entreprise est petite, c&rsquo;est pour moi ?</summary><p>Oui. MySam accompagne les structures de toutes tailles, sans distinction de secteur.</p></details></div>
+        </section>
 
         <section class="cta">
             <h2>Discutons de votre projet</h2>
@@ -266,5 +346,26 @@
     </script>
 <script src="assets/nav-mobile.js"></script>
 <script src="assets/mysam.js"></script>
+<script>
+(function(){
+  "use strict";
+  [].forEach.call(document.querySelectorAll('.pb-q'),function(b){
+    b.addEventListener('click',function(){
+      var card=b.parentNode,open=!card.hasAttribute('data-open');
+      if(open)card.setAttribute('data-open','');else card.removeAttribute('data-open');
+      b.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  var steps=[].slice.call(document.querySelectorAll('.how-step')),bar=document.getElementById('how-bar');
+  if(!steps.length)return;
+  if(!('IntersectionObserver' in window)){steps.forEach(function(s){s.classList.add('on');});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});
+    var n=steps.filter(function(s){return s.classList.contains('on');}).length;
+    if(bar)bar.style.setProperty('--p',(n/steps.length*100)+'%');
+  },{rootMargin:'0px 0px -35% 0px'});
+  steps.forEach(function(s){io.observe(s);});
+})();
+</script>
 </body>
 </html>
