@@ -430,7 +430,11 @@ const NTFY='https://ntfy.sh/';
 const T=(c,x)=>'mysamquiz-x7k2-'+c.toLowerCase()+'-'+x;
 const rid=()=>Math.random().toString(36).slice(2,12);
 const DG={open:0,err:0,pub:'-',rx:0};
-function pub(topic,obj){try{return fetch(NTFY+topic,{method:'POST',body:JSON.stringify(obj)}).then(r=>{DG.pub=String(r.status)}).catch(e=>{DG.pub='échec'})}catch(e){DG.pub='exception'}}
+function pub(topic,obj){
+  const body=JSON.stringify(obj);
+  return fetch(NTFY+topic,{method:'POST',mode:'no-cors',body}).then(()=>{DG.pub='ok'}).catch(()=>
+    fetch(NTFY+topic+'/publish?message='+encodeURIComponent(body),{mode:'no-cors'}).then(()=>{DG.pub='ok2'}).catch(()=>{DG.pub='échec'}));
+}
 function listen(topic,since,fn){
   const es=new EventSource(NTFY+topic+'/sse'+(since?'?since='+since:''));
   es.addEventListener('open',()=>{DG.open++});es.onerror=()=>{DG.err++};
