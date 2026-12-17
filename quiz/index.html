@@ -426,19 +426,24 @@ async function goHome(){
   if(S.es){try{S.es.close()}catch(e){}}
   S.es=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
 }
-const NTFY='https://ntfy.sh/';
-const T=(c,x)=>'mysamquiz-x7k2-'+c.toLowerCase()+'-'+x;
+const DB='https://sb4yth-default-rtdb.europe-west1.firebasedatabase.app/mysamquiz/';
+const T=(c,x)=>c.toLowerCase()+'/'+x;
 const rid=()=>Math.random().toString(36).slice(2,12);
 const DG={open:0,err:0,pub:'-',rx:0};
+function req(path,method,obj){return fetch(DB+path+'.json',{method,body:obj===undefined?undefined:JSON.stringify(obj)}).then(r=>{DG.pub=String(r.status)}).catch(()=>{DG.pub='échec'})}
 function pub(topic,obj){
-  const body=JSON.stringify(obj);
-  return fetch(NTFY+topic,{method:'POST',mode:'no-cors',body}).then(()=>{DG.pub='ok'}).catch(()=>
-    fetch(NTFY+topic+'/publish?message='+encodeURIComponent(body),{mode:'no-cors'}).then(()=>{DG.pub='ok2'}).catch(()=>{DG.pub='échec'}));
+  if(topic.endsWith('/st'))return obj.type==='close'?req(topic,'DELETE'):req(topic,'PUT',obj);
+  return req(topic,'POST',obj);
 }
-function listen(topic,since,fn){
-  const es=new EventSource(NTFY+topic+'/sse'+(since?'?since='+since:''));
+function listen(topic,mode,fn){
+  const es=new EventSource(DB+topic+'.json');
   es.addEventListener('open',()=>{DG.open++});es.onerror=()=>{DG.err++};
-  es.onmessage=e=>{DG.rx++;try{const m=JSON.parse(e.data);if(m.event==='message'&&m.message)fn(JSON.parse(m.message))}catch(x){}};
+  const h=e=>{DG.rx++;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(mode==='st'){if(m.path==='/')fn(m.data||{type:'close'});return}
+    if(m.path==='/'){if(m.data&&typeof m.data==='object')Object.values(m.data).forEach(v=>v&&fn(v))}
+    else if(m.data&&typeof m.data==='object')fn(m.data);
+  };
+  es.addEventListener('put',h);es.addEventListener('patch',h);
   return es;
 }
 addEventListener('pagehide',()=>{if(S.code){if(S.host)pub(T(S.code,'st'),{type:'close'});else pub(T(S.code,'in'),{type:'bye',id:S.me})}});
@@ -446,7 +451,8 @@ async function create(){
   if(!readName())return;
   const L='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];
   S.code=c;S.err='';
-  S.es=listen(T(c,'in'),0,onIn);
+  await req(T(c,'in'),'DELETE');
+  S.es=listen(T(c,'in'),'in',onIn);
   S.host=true;S.me='host';S.scr='lobby';hostInit();
 }
 async function join(){
@@ -456,14 +462,14 @@ async function join(){
   S.err='Connexion au salon…';render(true);
   const id=rid();S.me=id;
   let found=false;
-  const es=listen(T(c,'st'),'2m',d=>{
+  const es=listen(T(c,'st'),'st',d=>{
     if(d.type==='close'){if(found){S.hostGone=true;render(true)}return}
     if(d.type!=='st')return;
     if(!found){found=true;clearTimeout(fail);clearInterval(pi);S.code=c;S.host=false;S.err='';S.scr='play';pub(T(c,'in'),{type:'hello',id,name:S.name})}
     onHostState(d.st);
   });
   S.es=es;
-  es.addEventListener('open',()=>pub(T(c,'in'),{type:'ping',id}));
+  pub(T(c,'in'),{type:'ping',id});
   const pi=setInterval(()=>{if(!found)pub(T(c,'in'),{type:'ping',id})},4000);
   const fail=setTimeout(()=>{if(!found){clearInterval(pi);S.err='Salon introuvable. Vérifie le code et que l\'hôte a bien créé le salon. [diag : écoute '+DG.open+'/'+DG.err+', envoi '+DG.pub+', reçus '+DG.rx+']';try{es.close()}catch(e){}S.es=null;render(true)}},13000);
 }
