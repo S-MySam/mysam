@@ -355,6 +355,7 @@ function syncPeers(){}
 function onIn(d){
   if(!G||!d||typeof d!=='object'||typeof d.id!=='string')return;
   const id=d.id.slice(0,24);
+  if(d.type==='ping'){push();return}
   if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[id])G.sc[id]={name:nm,score:0,lp:0,lo:false};else G.sc[id].name=nm;push()}
   else if(d.type==='ans'&&d.i===G.i)record(id,d.v,Number(d.ms)||0);
   else if(d.type==='bye'&&G.ph==='lobby'&&G.sc[id]){delete G.sc[id];push()}
@@ -423,7 +424,7 @@ async function goHome(){
   if(S.cli){try{if(S.host&&S.code)S.cli.publish(T(S.code,'st'),'',{retain:true});else if(S.code)S.cli.publish(T(S.code,'in'),JSON.stringify({type:'bye',id:S.me}));S.cli.end(false)}catch(e){}}
   S.cli=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
 }
-const BROKER='wss://broker.hivemq.com:8884/mqtt';
+const BROKER='wss://broker.emqx.io:8084/mqtt';
 const T=(c,x)=>'mysam-quiz-v1/'+c+'/'+x;
 const rid=()=>Math.random().toString(36).slice(2,12);
 function connect(will){return new Promise((ok,ko)=>{
@@ -454,7 +455,7 @@ async function join(){
   try{cli=await connect({topic:T(c,'in'),payload:JSON.stringify({type:'bye',id}),qos:0})}catch(e){S.err='Connexion impossible. Vérifie ton réseau.';render(true);return}
   S.cli=cli;S.me=id;
   let found=false;
-  const fail=setTimeout(()=>{if(!found){S.err='Salon introuvable. Vérifie le code.';try{cli.end(true)}catch(e){}S.cli=null;render(true)}},6000);
+  const fail=setTimeout(()=>{if(!found){S.err='Salon introuvable. Vérifie le code.';try{cli.end(true)}catch(e){}S.cli=null;render(true)}},9000);
   const hello=()=>cli.publish(T(c,'in'),JSON.stringify({type:'hello',id,name:S.name}));
   cli.on('message',(tp,msg)=>{
     if(tp!==T(c,'st'))return;
@@ -465,7 +466,8 @@ async function join(){
     onHostState(st);
   });
   cli.on('connect',()=>{if(found)hello()});
-  cli.subscribe(T(c,'st'));
+  cli.subscribe(T(c,'st'),()=>{cli.publish(T(c,'in'),JSON.stringify({type:'ping',id}))});
+  const pi=setInterval(()=>{if(found||!S.cli)clearInterval(pi);else cli.publish(T(c,'in'),JSON.stringify({type:'ping',id}))},1500);
 }
 function solo(){
   if(!readName())return;
