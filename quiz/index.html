@@ -127,7 +127,7 @@ input{font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(-
   <p class="small note">Pas besoin de compte : il suffit d'ouvrir ce lien. Garde l'écran allumé pendant la partie.</p>
 </div></section>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
 <script>
 {
 const BANK=[
@@ -352,14 +352,12 @@ function hostInit(){
 }
 const conns={};
 function syncPeers(){}
-function onConn(c){
-  conns[c.peer]=c;
-  c.on('data',d=>{
-    if(!G||!d||typeof d!=='object')return;
-    if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[c.peer])G.sc[c.peer]={name:nm,score:0,lp:0,lo:false};else G.sc[c.peer].name=nm;push()}
-    else if(d.type==='ans'&&d.i===G.i)record(c.peer,d.v,Number(d.ms)||0);
-  });
-  c.on('close',()=>{delete conns[c.peer];if(G&&G.ph==='lobby'){delete G.sc[c.peer];push()}});
+function onIn(d){
+  if(!G||!d||typeof d!=='object'||typeof d.id!=='string')return;
+  const id=d.id.slice(0,24);
+  if(d.type==='hello'){const nm=String(d.name||'Anonyme').slice(0,16);if(!G.sc[id])G.sc[id]={name:nm,score:0,lp:0,lo:false};else G.sc[id].name=nm;push()}
+  else if(d.type==='ans'&&d.i===G.i)record(id,d.v,Number(d.ms)||0);
+  else if(d.type==='bye'&&G.ph==='lobby'&&G.sc[id]){delete G.sc[id];push()}
 }
 function startGame(){
   const pool=shuf(BANK.map((q,i)=>i).filter(i=>S.cfg.th.includes(BANK[i].t)));
@@ -391,7 +389,7 @@ function reveal(){
 function push(){
   const st={ph:G.ph,i:G.i,n:G.qids.length,qid:G.qids[G.i]??0,ord:G.ord||[0,1,2,3],mode:G.mode||S.cfg.mode,dur:G.dur||S.cfg.dur,rem:Math.max(0,G.deadline-Date.now()),na:Object.keys(G.ans).length,sc:Object.entries(G.sc).map(([p,s])=>[p,s.name,s.score,s.lp,s.lo])};
   S.st=st;render();
-  for(const c of Object.values(conns)){try{if(c.open)c.send({type:'st',st})}catch(e){}}
+  if(S.cli&&S.code)S.cli.publish(T(S.code,'st'),JSON.stringify(st),{retain:true,qos:0});
 }
 setInterval(()=>{
   if(!S.host||!G)return;
@@ -422,41 +420,52 @@ function readName(){
   return true;
 }
 async function goHome(){
-  if(S.peer){try{S.peer.destroy()}catch(e){}}
-  for(const k in conns)delete conns[k];
-  S.peer=null;S.conn=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
+  if(S.cli){try{if(S.host&&S.code)S.cli.publish(T(S.code,'st'),'',{retain:true});else if(S.code)S.cli.publish(T(S.code,'in'),JSON.stringify({type:'bye',id:S.me}));S.cli.end(false)}catch(e){}}
+  S.cli=null;S.r=null;S.code='';S.host=false;S.st=null;G=null;S.myAns=null;S.hostGone=false;S.scr='home';S.me='solo';render(true);
 }
-const PID=c=>'mysam-quiz-'+c.toLowerCase();
-function newPeer(id){return new Promise((ok,ko)=>{const p=id?new Peer(id):new Peer();const t=setTimeout(()=>ko(new Error('timeout')),12000);p.on('open',()=>{clearTimeout(t);ok(p)});p.on('error',e=>{clearTimeout(t);ko(e)})})}
+const BROKER='wss://broker.hivemq.com:8884/mqtt';
+const T=(c,x)=>'mysam-quiz-v1/'+c+'/'+x;
+const rid=()=>Math.random().toString(36).slice(2,12);
+function connect(will){return new Promise((ok,ko)=>{
+  const o={clientId:'msq_'+rid(),clean:true,reconnectPeriod:2000,connectTimeout:10000};
+  if(will)o.will=will;
+  const c=mqtt.connect(BROKER,o);
+  const t=setTimeout(()=>{try{c.end(true)}catch(e){}ko(new Error('timeout'))},12000);
+  c.once('connect',()=>{clearTimeout(t);ok(c)});
+})}
 async function create(){
   if(!readName()||!S.room)return;
-  const L='ABCDEFGHJKMNPQRSTUVWXYZ';
-  for(let k=0;k<4;k++){
-    let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];
-    try{
-      const p=await newPeer(PID(c));
-      S.peer=p;S.code=c;p.on('connection',onConn);
-      p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
-      S.host=true;S.me='host';S.scr='lobby';hostInit();return;
-    }catch(e){if(e.type!=='unavailable-id')break}
-  }
-  S.err='Impossible de créer le salon pour l\'instant. Vérifie ta connexion et réessaie.';render(true);
+  const L='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];
+  S.err='Création du salon…';render(true);
+  let cli;
+  try{cli=await connect({topic:T(c,'st'),payload:'',retain:true,qos:0})}catch(e){S.err='Impossible de créer le salon. Vérifie ta connexion et réessaie.';render(true);return}
+  S.cli=cli;S.code=c;S.err='';
+  cli.subscribe(T(c,'in'));
+  cli.on('message',(tp,msg)=>{if(tp===T(c,'in')){try{onIn(JSON.parse(msg.toString()))}catch(e){}}});
+  S.host=true;S.me='host';S.scr='lobby';hostInit();
 }
 async function join(){
   if(!readName()||!S.room)return;
   const c=($('code')?.value||'').trim().toUpperCase();
   if(!/^[A-Z]{4}$/.test(c)){S.err='Le code fait 4 lettres.';render(true);return}
   S.err='Connexion au salon…';render(true);
-  let p;
-  try{p=await newPeer()}catch(e){S.err='Connexion impossible. Vérifie ton réseau.';render(true);return}
-  S.peer=p;S.me=p.id;
-  const conn=p.connect(PID(c),{reliable:true});
-  let opened=false;
-  const fail=setTimeout(()=>{if(!opened){S.err='Salon introuvable. Vérifie le code.';try{p.destroy()}catch(e){}S.peer=null;render(true)}},10000);
-  p.on('error',e=>{if(!opened&&e.type==='peer-unavailable'){clearTimeout(fail);S.err='Salon introuvable. Vérifie le code.';try{p.destroy()}catch(x){}S.peer=null;render(true)}});
-  conn.on('open',()=>{opened=true;clearTimeout(fail);S.conn=conn;S.code=c;S.host=false;S.err='';S.scr='play';conn.send({type:'hello',name:S.name});render(true)});
-  conn.on('data',d=>{if(d&&d.type==='st')onHostState(d.st)});
-  conn.on('close',()=>{if(S.scr==='play'){S.hostGone=true;render(true)}});
+  const id=rid();
+  let cli;
+  try{cli=await connect({topic:T(c,'in'),payload:JSON.stringify({type:'bye',id}),qos:0})}catch(e){S.err='Connexion impossible. Vérifie ton réseau.';render(true);return}
+  S.cli=cli;S.me=id;
+  let found=false;
+  const fail=setTimeout(()=>{if(!found){S.err='Salon introuvable. Vérifie le code.';try{cli.end(true)}catch(e){}S.cli=null;render(true)}},6000);
+  const hello=()=>cli.publish(T(c,'in'),JSON.stringify({type:'hello',id,name:S.name}));
+  cli.on('message',(tp,msg)=>{
+    if(tp!==T(c,'st'))return;
+    const txt=msg.toString();
+    if(!txt){if(found){S.hostGone=true;render(true)}return}
+    let st;try{st=JSON.parse(txt)}catch(e){return}
+    if(!found){found=true;clearTimeout(fail);S.code=c;S.host=false;S.err='';S.scr='play';hello()}
+    onHostState(st);
+  });
+  cli.on('connect',()=>{if(found)hello()});
+  cli.subscribe(T(c,'st'));
 }
 function solo(){
   if(!readName())return;
@@ -467,7 +476,7 @@ function answer(v){
   const ms=Date.now()-S.recvAt;
   S.myAns={v};
   if(S.host){record(S.me,v,ms);render()}
-  else{try{S.conn.send({type:'ans',i:st.i,v,ms})}catch(e){}render()}
+  else{try{S.cli.publish(T(S.code,'in'),JSON.stringify({type:'ans',id:S.me,i:st.i,v,ms}))}catch(e){}render()}
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -492,7 +501,7 @@ document.addEventListener('keydown',e=>{
 });
 
 render(true);
-S.room=typeof Peer!=='undefined';if(!S.room)S.err='Le multijoueur n\'a pas pu se charger. Recharge la page.';render(true);
+S.room=typeof mqtt!=='undefined';if(!S.room)S.err='Le multijoueur n\'a pas pu se charger. Recharge la page.';render(true);
 }
 </script>
 </body>
