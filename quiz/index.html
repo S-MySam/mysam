@@ -315,14 +315,6 @@ const BANK=[
 {t:'vide',q:"Chocolatine ou pain au chocolat : où dit-on « chocolatine » ?",a:"Dans le Sud-Ouest",w:["En Bretagne","En Alsace","Dans le Nord"],alt:["sud ouest","sud-ouest"]},
 {t:'vide',q:"Quel youtubeur a lancé les pizzas surgelées Delamama ?",a:"Mister V",w:["Squeezie","Cyprien","Michou"],alt:["mister v","misterv","mr v"]},
 // ——— Mèmes & internet (suite)
-{t:'meme',q:"Quel est ce mème : un chien assis dans une pièce en feu, tasse à la main, l'air serein ?",a:"This is fine",w:["Doge","Grumpy Cat","Bad Luck Brian"],alt:["this is fine dog","thisisfine"]},
-{t:'meme',q:"Quel est ce mème : un mec se retourne pour mater une autre fille, sous le regard outré de sa copine ?",a:"Distracted Boyfriend",w:["Hide the Pain Harold","Roll Safe","Success Kid"],alt:["copain distrait","distracted boyfriend","le copain distrait"]},
-{t:'meme',q:"Quel est ce mème : une femme qui hurle en pointant du doigt, face à un chat blanc attablé devant une assiette ?",a:"Woman Yelling at a Cat",w:["Grumpy Cat","Nyan Cat","Keyboard Cat"],alt:["woman yelling at cat","femme qui crie sur un chat","femme qui hurle sur un chat"]},
-{t:'meme',q:"Quel est ce mème : un monsieur âgé qui sourit… avec un regard plein de douleur ?",a:"Hide the Pain Harold",w:["Distracted Boyfriend","Bad Luck Brian","Roll Safe"],alt:["harold","hide the pain"]},
-{t:'meme',q:"Quel est ce mème : un shiba inu entouré de phrases en Comic Sans ?",a:"Doge",w:["Cheems","Grumpy Cat","Nyan Cat"]},
-{t:'meme',q:"Quel est ce mème : un rappeur qui refuse d'un geste, puis approuve en pointant du doigt ?",a:"Drake (Hotline Bling)",w:["Roll Safe","Success Kid","Spider-Man pointing"],alt:["drake","drakeposting","hotline bling"]},
-{t:'meme',q:"Quel est ce mème : un bébé sur la plage qui serre le poing, l'air déterminé ?",a:"Success Kid",w:["Bad Luck Brian","Disaster Girl","Roll Safe"],alt:["success kid","successkid"]},
-{t:'meme',q:"Quel est ce mème : deux Spider-Man identiques qui se pointent du doigt ?",a:"Spider-Man pointing",w:["Drake (Hotline Bling)","Distracted Boyfriend","This is fine"],alt:["spiderman","spider man","spider-man"]},
 {t:'meme',q:"Se faire « rickroller », c'est tomber par surprise sur quelle chanson ?",a:"Never Gonna Give You Up",w:["Take On Me","Gangnam Style","Africa"],alt:["never gonna give you up","rick astley"]},
 {t:'meme',q:"Nyan Cat, le chat qui vole avec un arc-en-ciel, a un corps en forme de…",a:"Pop-Tart",w:["Donut","Cookie","Part de pizza"],alt:["pop tart","poptart"]},
 {t:'meme',q:"Grumpy Cat, c'est un chat qui a l'air…",a:"Grincheux",w:["Surpris","Endormi","Amoureux"],alt:["grognon","enerve","de mauvaise humeur","bougon"]},
@@ -376,12 +368,157 @@ const BANK=[
 {t:'zik',q:"Qui a lancé le morceau collectif Bande organisée ?",a:"Jul",w:["Soprano","SCH","Naps"]},
 {t:'zik',q:"Quel DJ français est derrière Titanium ?",a:"David Guetta",w:["Martin Solveig","Bob Sinclar","DJ Snake"],alt:["guetta"]},
 {t:'zik',q:"Quel groupe a sorti Bohemian Rhapsody ?",a:"Queen",w:["The Beatles","Led Zeppelin","The Rolling Stones"]},
+// ——— Culture générale (lot 3)
+{t:'cg',q:"Quelle planète est surnommée la planète rouge ?",a:"Mars",w:["Vénus","Jupiter","Mercure"]},
+{t:'cg',q:"Combien de planètes compte le système solaire ?",a:"8",w:["7","9","10"],alt:["huit"]},
+{t:'cg',q:"Quelle est la plus grande planète du système solaire ?",a:"Jupiter",w:["Saturne","Neptune","Uranus"]},
+{t:'cg',q:"Qui a écrit Roméo et Juliette ?",a:"William Shakespeare",w:["Molière","Victor Hugo","Charles Dickens"],alt:["shakespeare"]},
+{t:'cg',q:"Qui a découvert la pénicilline ?",a:"Alexander Fleming",w:["Louis Pasteur","Marie Curie","Robert Koch"],alt:["fleming"]},
+{t:'cg',q:"Qui a formulé la théorie de la relativité ?",a:"Albert Einstein",w:["Isaac Newton","Stephen Hawking","Niels Bohr"],alt:["einstein"]},
+{t:'cg',q:"En quelle année est tombé le mur de Berlin ?",a:"1989",w:["1991","1985","1979"]},
+{t:'cg',q:"En quelle année commence la Première Guerre mondiale ?",a:"1914",w:["1918","1912","1939"]},
+{t:'cg',q:"En quelle année se termine la Seconde Guerre mondiale ?",a:"1945",w:["1944","1946","1939"]},
+{t:'cg',q:"Qui a été le premier président de la Ve République ?",a:"Charles de Gaulle",w:["Georges Pompidou","François Mitterrand","Valéry Giscard d'Estaing"],alt:["de gaulle"]},
+{t:'cg',q:"Combien de degrés dans un angle droit ?",a:"90",w:["45","180","100"],alt:["quatre vingt dix"]},
+{t:'cg',q:"Quelle est la racine carrée de 144 ?",a:"12",w:["14","11","16"],alt:["douze"]},
+{t:'cg',q:"Combien font 7 × 8 ?",a:"56",w:["54","48","64"]},
+{t:'cg',q:"Combien de secondes dans une heure ?",a:"3 600",w:["360","6 000","1 440"],alt:["3600"]},
+{t:'cg',q:"Quel gaz est le plus abondant dans l'air ?",a:"L'azote",w:["L'oxygène","Le CO2","L'hydrogène"],alt:["azote"]},
+{t:'cg',q:"Quel est le symbole chimique du fer ?",a:"Fe",w:["Fr","Ir","F"]},
+{t:'cg',q:"Quel est le plus grand animal du monde ?",a:"La baleine bleue",w:["L'éléphant d'Afrique","Le requin-baleine","La girafe"],alt:["baleine bleue","rorqual bleu"]},
+{t:'cg',q:"Quel est le seul mammifère capable de vraiment voler ?",a:"La chauve-souris",w:["L'écureuil volant","Le colugo","Le pingouin"],alt:["chauve souris"]},
+{t:'cg',q:"Combien de pattes a un insecte ?",a:"6",w:["8","4","10"],alt:["six"]},
+{t:'cg',q:"Quelle est la monnaie du Royaume-Uni ?",a:"La livre sterling",w:["L'euro","Le dollar","La couronne"],alt:["livre","pound"]},
+{t:'cg',q:"Quel est le plus grand pays d'Afrique ?",a:"L'Algérie",w:["Le Nigeria","L'Égypte","La RD Congo"],alt:["algerie"]},
+{t:'cg',q:"Combien d'États compte les États-Unis ?",a:"50",w:["48","51","52"],alt:["cinquante"]},
+{t:'cg',q:"Qui a peint Guernica ?",a:"Pablo Picasso",w:["Salvador Dalí","Joan Miró","Francisco Goya"],alt:["picasso"]},
+{t:'cg',q:"Qui a sculpté Le Penseur ?",a:"Auguste Rodin",w:["Michel-Ange","Camille Claudel","Auguste Bartholdi"],alt:["rodin"]},
+{t:'cg',q:"Dans quel musée est exposée La Joconde ?",a:"Le Louvre",w:["Le musée d'Orsay","Le Centre Pompidou","Le Prado"],alt:["louvre"]},
+{t:'cg',q:"Combien de joueurs par équipe sur un terrain de handball ?",a:"7",w:["6","5","9"],alt:["sept"]},
+{t:'cg',q:"Quel sport pratique Teddy Riner ?",a:"Le judo",w:["La lutte","Le karaté","La boxe"],alt:["judo"]},
+{t:'cg',q:"Combien de fois Rafael Nadal a-t-il gagné Roland-Garros ?",a:"14",w:["10","12","9"],alt:["quatorze"]},
+{t:'cg',q:"Quelle langue compte le plus de locuteurs natifs au monde ?",a:"Le mandarin",w:["L'anglais","L'espagnol","L'hindi"],alt:["mandarin","chinois"]},
+{t:'cg',q:"Combien de cordes a une guitare classique ?",a:"6",w:["4","5","7"],alt:["six"]},
+{t:'cg',q:"Qui a été le premier humain dans l'espace ?",a:"Youri Gagarine",w:["Neil Armstrong","Buzz Aldrin","John Glenn"],alt:["gagarine","gagarin"]},
+{t:'cg',q:"Quelle est la devise de la France ?",a:"Liberté, Égalité, Fraternité",w:["Travail, Famille, Patrie","Un pour tous, tous pour un","Paix, Justice, Progrès"],alt:["liberte egalite fraternite"]},
+{t:'cg',q:"Combien de jours compte une année bissextile ?",a:"366",w:["365","364","367"]},
+{t:'cg',q:"Quel organe produit l'insuline ?",a:"Le pancréas",w:["Le foie","Les reins","La rate"],alt:["pancreas"]},
+{t:'cg',q:"Quel groupe sanguin est le donneur universel ?",a:"O négatif",w:["AB positif","A positif","B négatif"],alt:["o negatif","o-","o moins"]},
+{t:'cg',q:"Combien de dents a un adulte, dents de sagesse comprises ?",a:"32",w:["28","30","36"],alt:["trente deux"]},
+{t:'cg',q:"Dans quelle bataille Napoléon a-t-il été définitivement battu en 1815 ?",a:"Waterloo",w:["Austerlitz","Trafalgar","Iéna"]},
+{t:'cg',q:"Pour quelle Exposition universelle la tour Eiffel a-t-elle été construite ?",a:"1889",w:["1900","1867","1878"]},
+{t:'cg',q:"Combien de couleurs compte-t-on dans un arc-en-ciel ?",a:"7",w:["5","6","8"],alt:["sept"]},
+{t:'cg',q:"Quel est l'hymne national français ?",a:"La Marseillaise",w:["Le Chant des partisans","Le Temps des cerises","Ah ! ça ira"],alt:["marseillaise"]},
+// ——— Pays du monde : capitales (lot 3)
+{t:'pays',q:"Quelle est la capitale du Portugal ?",a:"Lisbonne",w:["Porto","Madrid","Faro"]},
+{t:'pays',q:"Quelle est la capitale de la Norvège ?",a:"Oslo",w:["Stockholm","Bergen","Helsinki"]},
+{t:'pays',q:"Quelle est la capitale du Danemark ?",a:"Copenhague",w:["Oslo","Aarhus","Stockholm"]},
+{t:'pays',q:"Quelle est la capitale de l'Argentine ?",a:"Buenos Aires",w:["Montevideo","Córdoba","Santiago"]},
+{t:'pays',q:"Quelle est la capitale du Pérou ?",a:"Lima",w:["Quito","Cuzco","La Paz"]},
+{t:'pays',q:"Quelle est la capitale de la Corée du Sud ?",a:"Séoul",w:["Busan","Pyongyang","Tokyo"],alt:["seoul"]},
+{t:'pays',q:"Quelle est la capitale de la Thaïlande ?",a:"Bangkok",w:["Phuket","Chiang Mai","Hanoï"]},
+{t:'pays',q:"Quelle est la capitale de la Colombie ?",a:"Bogota",w:["Medellín","Cali","Caracas"]},
+{t:'pays',q:"Quelle est la capitale de la Pologne ?",a:"Varsovie",w:["Cracovie","Prague","Gdańsk"]},
+{t:'pays',q:"Quelle est la capitale de la Hongrie ?",a:"Budapest",w:["Bucarest","Vienne","Prague"]},
+{t:'pays',q:"Quelle est la capitale du Sénégal ?",a:"Dakar",w:["Saint-Louis","Bamako","Thiès"]},
+{t:'pays',q:"Quelle est la capitale officielle de la Côte d'Ivoire ?",a:"Yamoussoukro",w:["Abidjan","Bouaké","Accra"]},
+{t:'pays',q:"Quelle est la capitale de la Finlande ?",a:"Helsinki",w:["Oslo","Tallinn","Stockholm"]},
+{t:'pays',q:"Quelle est la capitale de l'Irlande ?",a:"Dublin",w:["Belfast","Cork","Édimbourg"]},
+// ——— Films en emojis (lot 2)
+{t:'film',e:'🕷️🧑🏙️',a:"Spider-Man",w:["Batman","Ant-Man","Venom"],alt:["spiderman","spider man"]},
+{t:'film',e:'🦇🃏🌃',a:"The Dark Knight",w:["Joker","Suicide Squad","Watchmen"],alt:["batman","dark knight"]},
+{t:'film',e:'🏴‍☠️🦜💰',a:"Pirates des Caraïbes",w:["Peter Pan","L'Île au trésor","Hook"],alt:["pirates des caraibes","pirates"]},
+{t:'film',e:'🧜‍♀️🌊🦀',a:"La Petite Sirène",w:["Vaiana","Le Monde de Nemo","Aquaman"],alt:["petite sirene"]},
+{t:'film',e:'👸🍎💤',a:"Blanche-Neige",w:["La Belle au bois dormant","Cendrillon","Raiponce"],alt:["blanche neige"]},
+{t:'film',e:'🐉🧒🔥',a:"Dragons",w:["Mulan","Shrek","Le Hobbit"],alt:["dragons","how to train your dragon"]},
+{t:'film',e:'🚀⭐⚔️',a:"Star Wars",w:["Star Trek","Interstellar","Dune"],alt:["la guerre des etoiles"]},
+{t:'film',e:'🦍🏙️🗼',a:"King Kong",w:["Godzilla","La Planète des singes","Jumanji"],alt:["kong"]},
+{t:'film',e:'🤖❤️🌱',a:"WALL-E",w:["Le Géant de fer","Les Mondes de Ralph","Robots"],alt:["wall e","walle"]},
+{t:'film',e:'🎈🏠👴',a:"Là-haut",w:["Toy Story","Coco","Le Voyage d'Arlo"],alt:["la haut","up"]},
+{t:'film',e:'🚗🔙🕰️',a:"Retour vers le futur",w:["Interstellar","Cars","Terminator"],alt:["retour vers le futur","back to the future"]},
+{t:'film',e:'👨‍🚀🌌🕳️',a:"Interstellar",w:["Gravity","Seul sur Mars","Apollo 13"]},
+{t:'film',e:'🧛‍♂️🐺💘',a:"Twilight",w:["Dracula","Van Helsing","Hôtel Transylvanie"]},
+{t:'film',e:'⚡👓🧙',a:"Harry Potter",w:["Le Seigneur des anneaux","Les Animaux fantastiques","Narnia"],alt:["harry potter"]},
+{t:'film',e:'👹💚🏰',a:"Shrek",w:["Les Trolls","Le Grinch","Monstres et Cie"]},
+{t:'film',e:'🥊🏃‍♂️🇺🇸',a:"Rocky",w:["Creed","Raging Bull","Million Dollar Baby"]},
+{t:'film',e:'🧊🐘🐿️',a:"L'Âge de glace",w:["Madagascar","Le Roi Lion","Frère des ours"],alt:["age de glace","ice age"]},
+{t:'film',e:'🦓🦒🦁🗽',a:"Madagascar",w:["Le Roi Lion","Zootopie","L'Âge de glace"]},
+{t:'film',e:'🔨⚡🧔',a:"Thor",w:["Hercule","Aquaman","Captain America"]},
+{t:'film',e:'🏹👧🔥',a:"Hunger Games",w:["Rebelle","Divergente","Le Labyrinthe"],alt:["hunger games"]},
+{t:'film',e:'🌹👸🐃',a:"La Belle et la Bête",w:["Shrek","Cendrillon","Raiponce"],alt:["la belle et la bete","belle et la bete"]},
+{t:'film',e:'🧞‍♂️🪔🐒',a:"Aladdin",w:["Le Livre de la jungle","Tarzan","Sinbad"],alt:["aladin"]},
+{t:'film',e:'🐘👂✈️',a:"Dumbo",w:["Babar","Horton","Le Livre de la jungle"]},
+{t:'film',e:'🏰👠🕛',a:"Cendrillon",w:["Blanche-Neige","La Belle au bois dormant","Raiponce"],alt:["cinderella"]},
+{t:'film',e:'💇‍♀️🏰🦎',a:"Raiponce",w:["Rebelle","Cendrillon","La Reine des neiges"],alt:["rapunzel"]},
+{t:'film',e:'🌊🛶🌺',a:"Vaiana",w:["Lilo et Stitch","La Petite Sirène","Pocahontas"],alt:["moana"]},
+{t:'film',e:'🃏🤡🪜',a:"Joker",w:["Ça","The Dark Knight","Suicide Squad"]},
+{t:'film',e:'🕶️👽⬛',a:"Men in Black",w:["E.T.","Independence Day","Matrix"],alt:["mib"]},
+{t:'film',e:'💊🔴🔵🕶️',a:"Matrix",w:["Inception","Tron","Blade Runner"],alt:["the matrix"]},
+{t:'film',e:'🏎️💨👨‍👨‍👦',a:"Fast & Furious",w:["Cars","Taxi","Need for Speed"],alt:["fast and furious","fast furious"]},
+{t:'film',e:'🧠😀😡😢',a:"Vice-Versa",w:["Coco","Soul","Les Mondes de Ralph"],alt:["vice versa","inside out"]},
+{t:'film',e:'🚪👹😱',a:"Monstres et Cie",w:["Shrek","Hôtel Transylvanie","Le Grinch"],alt:["monstres et compagnie","monstres et cie"]},
+{t:'film',e:'🐵🌍🗽',a:"La Planète des singes",w:["King Kong","Tarzan","Jumanji"],alt:["planete des singes"]},
+{t:'film',e:'🧑🏿‍🦱♿🤝',a:"Intouchables",w:["Le Dîner de cons","Les Petits Mouchoirs","Bienvenue chez les Ch'tis"],alt:["les intouchables"]},
+{t:'film',e:'⛺🌞🏖️',a:"Camping",w:["Les Bronzés","Les Vacances de M. Hulot","Babysitting"]},
+{t:'film',e:'📮🌧️🍟',a:"Bienvenue chez les Ch'tis",w:["Les Tuche","Rien à déclarer","Camping"],alt:["bienvenue chez les chtis","les chtis","chtis"]},
+{t:'film',e:'🛡️🍗🏛️',a:"Astérix",w:["Gladiator","Troie","Les Visiteurs"],alt:["asterix","asterix et obelix"]},
+{t:'film',e:'🎤🐨🐷',a:"Tous en scène",w:["Zootopie","Les Trolls","Moi, moche et méchant"],alt:["tous en scene","sing"]},
+{t:'film',e:'🍌👓💛',a:"Les Minions",w:["Les Trolls","Shrek","Les Schtroumpfs"],alt:["minions","moi moche et mechant"]},
+// ——— Séries en emojis
+{t:'serie',e:'🧪💎🚐',a:"Breaking Bad",w:["Narcos","Ozark","Better Call Saul"]},
+{t:'serie',e:'🐉👑❄️',a:"Game of Thrones",w:["The Witcher","Vikings","House of the Dragon"],alt:["got","le trone de fer"]},
+{t:'serie',e:'🔺⚪🟥🎮',a:"Squid Game",w:["Alice in Borderland","Black Mirror","The Boys"]},
+{t:'serie',e:'🧇🚲👦👾',a:"Stranger Things",w:["Dark","Wednesday","Chair de poule"]},
+{t:'serie',e:'☕🛋️👫',a:"Friends",w:["How I Met Your Mother","The Big Bang Theory","Seinfeld"]},
+{t:'serie',e:'💰🎭🔴',a:"La Casa de Papel",w:["Lupin","Money Heist Korea","Prison Break"],alt:["casa de papel","money heist"]},
+{t:'serie',e:'🧟‍♂️🚶‍♂️🔫',a:"The Walking Dead",w:["The Last of Us","Z Nation","Black Summer"],alt:["walking dead","twd"]},
+{t:'serie',e:'👑🇬🇧🫖',a:"The Crown",w:["Downton Abbey","Bridgerton","Victoria"],alt:["crown"]},
+{t:'serie',e:'🖤🎻🖐️',a:"Mercredi",w:["La Famille Addams","Stranger Things","Riverdale"],alt:["wednesday"]},
+{t:'serie',e:'💼📄🏢',a:"The Office",w:["Suits","Mad Men","Silicon Valley"],alt:["office"]},
+{t:'serie',e:'🕵️‍♂️🎻🔍',a:"Sherlock",w:["Hercule Poirot","Columbo","Mindhunter"],alt:["sherlock holmes"]},
+{t:'serie',e:'🏝️✈️🔢',a:"Lost",w:["Koh-Lanta","Manifest","Yellowjackets"],alt:["lost les disparus"]},
+{t:'serie',e:'🍩🟡📺',a:"Les Simpson",w:["Family Guy","South Park","Futurama"],alt:["simpson","simpsons","the simpsons"]},
+{t:'serie',e:'🧽🍍🌊',a:"Bob l'éponge",w:["Les Simpson","Oggy et les cafards","Adventure Time"],alt:["bob l eponge","spongebob"]},
+{t:'serie',e:'🧪🛸👴👦',a:"Rick et Morty",w:["Futurama","Gravity Falls","Doctor Who"],alt:["rick and morty","rick et morty"]},
+{t:'serie',e:'🧢🔪🥃',a:"Peaky Blinders",w:["Boardwalk Empire","Gomorra","Narcos"],alt:["peaky blinders"]},
+{t:'serie',e:'🩺❤️🏥',a:"Grey's Anatomy",w:["Dr House","Urgences","Scrubs"],alt:["greys anatomy","grey s anatomy"]},
+{t:'serie',e:'🎩💎🇫🇷',a:"Lupin",w:["La Casa de Papel","Sherlock","Arsène et les voleurs"]},
+{t:'serie',e:'⚔️🍗🏰',a:"Kaamelott",w:["Game of Thrones","Merlin","Vikings"]},
+{t:'serie',e:'🩳🏖️🚨',a:"Alerte à Malibu",w:["Les Feux de l'amour","Sous le soleil","Dawson"],alt:["alerte a malibu","baywatch"]},
+{t:'serie',e:'💊🦯🩺',a:"Dr House",w:["Grey's Anatomy","Scrubs","Urgences"],alt:["house","docteur house"]},
+{t:'serie',e:'🦸‍♂️🩸🥛',a:"The Boys",w:["Invincible","Daredevil","Watchmen"],alt:["boys"]},
+// ——— Qui suis-je ? (célébrités)
+{t:'star',q:"Qui suis-je ? Acteur américain, j'ai joué dans Fight Club, gagné un Oscar pour Once Upon a Time in Hollywood, et j'ai été marié à Angelina Jolie.",a:"Brad Pitt",w:["Leonardo DiCaprio","Johnny Depp","George Clooney"],alt:["pitt"]},
+{t:'star',q:"Qui suis-je ? J'ai formé un duo avec Fred, eu un César pour Intouchables et joué Assane dans Lupin.",a:"Omar Sy",w:["Jamel Debbouze","Ahmed Sylla","Thomas Ngijol"],alt:["omar"]},
+{t:'star',q:"Qui suis-je ? J'ai créé le Jamel Comedy Club et joué Numérobis dans Astérix Mission Cléopâtre.",a:"Jamel Debbouze",w:["Gad Elmaleh","Omar Sy","Kev Adams"],alt:["jamel","debbouze"]},
+{t:'star',q:"Qui suis-je ? Né en 1998, j'ai grandi à Bondy, je suis champion du monde 2018 et je joue au Real Madrid.",a:"Kylian Mbappé",w:["Ousmane Dembélé","Antoine Griezmann","Eduardo Camavinga"],alt:["mbappe","kylian"]},
+{t:'star',q:"Qui suis-je ? Champion du monde 1998 avec deux buts de la tête en finale, et un coup de boule célèbre en 2006.",a:"Zinédine Zidane",w:["Thierry Henry","Didier Deschamps","Youri Djorkaeff"],alt:["zidane","zizou"]},
+{t:'star',q:"Qui suis-je ? Ancienne des Destiny's Child, mariée à Jay-Z, surnommée Queen B.",a:"Beyoncé",w:["Rihanna","Alicia Keys","Kelly Rowland"],alt:["beyonce"]},
+{t:'star',q:"Qui suis-je ? Chanteuse née à la Barbade, j'ai lancé la marque de beauté Fenty.",a:"Rihanna",w:["Beyoncé","Nicki Minaj","Cardi B"]},
+{t:'star',q:"Qui suis-je ? Chanteuse américaine, mon Eras Tour est devenu la tournée la plus rentable de l'histoire.",a:"Taylor Swift",w:["Billie Eilish","Ariana Grande","Lady Gaga"],alt:["taylor","swift"]},
+{t:'star',q:"Qui suis-je ? J'ai coulé avec le Titanic et j'ai enfin eu mon Oscar pour The Revenant.",a:"Leonardo DiCaprio",w:["Brad Pitt","Matt Damon","Tom Hardy"],alt:["dicaprio","leo"]},
+{t:'star',q:"Qui suis-je ? Patron de Tesla et de SpaceX, j'ai racheté Twitter et je l'ai renommé X.",a:"Elon Musk",w:["Jeff Bezos","Mark Zuckerberg","Bill Gates"],alt:["musk","elon"]},
+{t:'star',q:"Qui suis-je ? Youtubeur français, j'organise le GP Explorer et j'ai fait le parcours de Fort Boyard version youtubeurs.",a:"Squeezie",w:["Gotaga","Michou","Inoxtag"]},
+{t:'star',q:"Qui suis-je ? Nageur français, j'ai gagné 4 médailles d'or aux JO de Paris 2024.",a:"Léon Marchand",w:["Florent Manaudou","Maxime Grousset","Yannick Agnel"],alt:["leon marchand","marchand"]},
+{t:'star',q:"Qui suis-je ? Argentin, 8 Ballons d'Or et champion du monde 2022.",a:"Lionel Messi",w:["Diego Maradona","Ángel Di María","Sergio Agüero"],alt:["messi","leo messi"]},
+{t:'star',q:"Qui suis-je ? Portugais, 5 Ballons d'Or, et ma célébration « Siuuu » a fait le tour du monde.",a:"Cristiano Ronaldo",w:["Luís Figo","Bruno Fernandes","Ricardo Quaresma"],alt:["ronaldo","cr7","cristiano"]},
+{t:'star',q:"Qui suis-je ? Chanteuse québécoise, j'ai chanté la chanson du film Titanic.",a:"Céline Dion",w:["Lara Fabian","Isabelle Boulay","Garou"],alt:["celine dion","celine"]},
+{t:'star',q:"Qui suis-je ? Star de télé-réalité, j'ai lancé « Allô ? Non mais allô quoi » en 2013.",a:"Nabilla",w:["Maeva Ghennam","Jessica Thivenin","Carla Moreau"],alt:["nabilla benattia","nabila"]},
+{t:'star',q:"Qui suis-je ? Star de Keeping Up with the Kardashians, j'ai lancé la marque Skims.",a:"Kim Kardashian",w:["Kylie Jenner","Khloé Kardashian","Paris Hilton"],alt:["kim","kardashian"]},
+{t:'star',q:"Qui suis-je ? Ancien catcheur surnommé The Rock, devenu acteur.",a:"Dwayne Johnson",w:["John Cena","Vin Diesel","Jason Statham"],alt:["the rock","dwayne"]},
+{t:'star',q:"Qui suis-je ? Le Prince de Bel-Air, et la gifle des Oscars 2022.",a:"Will Smith",w:["Jamie Foxx","Denzel Washington","Chris Rock"],alt:["will"]},
+{t:'star',q:"Qui suis-je ? Humoriste français, Chouchou, c'est moi.",a:"Gad Elmaleh",w:["Kev Adams","Franck Dubosc","Elie Semoun"],alt:["gad"]},
+{t:'star',q:"Qui suis-je ? Astronaute français, j'ai fait deux missions dans la Station spatiale internationale.",a:"Thomas Pesquet",w:["Jean-Loup Chrétien","Philippe Perrin","Sophie Adenot"],alt:["pesquet"]},
+{t:'star',q:"Qui suis-je ? J'ai eu l'Oscar du meilleur acteur pour The Artist, et j'ai joué OSS 117.",a:"Jean Dujardin",w:["Gilles Lellouche","Omar Sy","Vincent Cassel"],alt:["dujardin"]},
+{t:'star',q:"Qui suis-je ? J'ai eu l'Oscar de la meilleure actrice en jouant Édith Piaf dans La Môme.",a:"Marion Cotillard",w:["Audrey Tautou","Léa Seydoux","Juliette Binoche"],alt:["cotillard"]},
+{t:'star',q:"Qui suis-je ? Basketteur français de 2,24 m, je joue aux San Antonio Spurs.",a:"Victor Wembanyama",w:["Rudy Gobert","Tony Parker","Evan Fournier"],alt:["wembanyama","wemby","wembanyama victor"]},
+{t:'star',q:"Qui suis-je ? Judoka français, plusieurs fois champion olympique, je mesure 2,04 m.",a:"Teddy Riner",w:["David Douillet","Clarisse Agbegnenou","Djamel Bouras"],alt:["riner","teddy"]},
 ];
-const TH={cg:["Culture générale","Les classiques pour chauffer la salle"],pays:["Pays du monde","Drapeaux, silhouettes, capitales"],vide:["Culture du vide","Télé-réalité, food buzz, objets du moment"],meme:["Mèmes & internet","Quel est ce mème, l'argot du net"],film:["Films & séries","Devine le film en emojis, répliques cultes"],zik:["Musique","Rap FR, pop, légendes"]};
+const TH={cg:["Culture générale","Les classiques pour chauffer la salle"],pays:["Pays du monde","Drapeaux, silhouettes, capitales"],vide:["Culture du vide","Télé-réalité, food buzz, objets du moment"],meme:["Mèmes & internet","Buzz du net, argot, youtubeurs"],film:["Films","Devine le film en emojis, répliques cultes"],serie:["Séries","Devine la série en emojis"],star:["Qui suis-je ?","Devine la célébrité avec les indices"],zik:["Musique","Rap FR, pop, légendes"]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const qtext=q=>q.q||(q.f?"À quel pays appartient ce drapeau ?":q.s?"À quel pays appartient cette silhouette ?":q.e?"Quel film se cache derrière ces emojis ?":"");
+const qtext=q=>q.q||(q.f?"À quel pays appartient ce drapeau ?":q.s?"À quel pays appartient cette silhouette ?":q.e?(q.t==='serie'?"Quelle série se cache derrière ces emojis ?":"Quel film se cache derrière ces emojis ?"):"");
 const opts=q=>[q.a,...q.w];
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(le|la|les|l|un|une|des|du|de|d)\b/g,' ').replace(/\s+/g,' ').trim();
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
@@ -401,7 +538,7 @@ function check(q,v,mode){
   });
 }
 let store=null;try{store=window.localStorage}catch(e){}
-const S={scr:'home',name:'',code:'',host:false,room:null,r:null,me:'solo',st:null,cfg:{th:['cg','pays','vide','meme','film','zik'],n:15,mode:'qcm',dur:15},myAns:null,recvAt:0,deadline:0,key:'',err:'',hostGone:false};
+const S={scr:'home',name:'',code:'',host:false,room:null,r:null,me:'solo',st:null,cfg:{th:['cg','pays','vide','meme','film','serie','star','zik'],n:15,mode:'qcm',dur:15},myAns:null,recvAt:0,deadline:0,key:'',err:'',hostGone:false};
 try{S.name=store?.getItem('msq-name')||''}catch(e){}
 let G=null;
 
@@ -482,7 +619,8 @@ function lobbyHostHTML(){
   const cnt=t=>BANK.filter(q=>q.t===t).length;
   const seg=(key,vals)=>'<div class="seg">'+vals.map(([v,l])=>'<button data-set="'+key+'" data-v="'+v+'" aria-pressed="'+(c[key]==v)+'">'+l+'</button>').join('')+'</div>';
   return '<div class="kicker">'+(S.code?'Code du salon — à donner à tes potes':'Partie solo')+'</div>'+(S.code?'<div class="code">'+esc(S.code)+'</div><p class="small" style="margin:8px 0 22px">Ils ouvrent ce lien, tapent leur pseudo et ce code.</p>':'<h1 style="font-size:40px;margin-bottom:22px">Règle ta partie</h1>')+
-  '<div class="field"><label>Thèmes</label><div class="themes">'+Object.entries(TH).map(([k,[n,d]])=>'<button class="th" data-th="'+k+'" aria-pressed="'+c.th.includes(k)+'"><b>'+n+'</b><span>'+d+' · '+cnt(k)+' questions</span></button>').join('')+'</div></div>'+
+  '<div class="field"><label>Thèmes</label><div class="themes">'+Object.entries(TH).map(([k,[n,d]])=>'<button class="th" data-th="'+k+'" aria-pressed="'+c.th.includes(k)+'"><b>'+n+'</b><span>'+d+' · '+cnt(k)+' questions · '+seenPct(k)+' % déjà jouées</span></button>').join('')+'</div></div>'+
+  '<p class="small" style="margin:-6px 0 18px">Le jeu sort d\'abord les questions jamais jouées sur cet appareil. <button class="btn-gh" style="min-height:36px;padding:0 14px;font-size:14px;margin-left:6px" data-act="resetseen">Remettre à zéro</button></p>'+
   '<div class="field"><label>Nombre de questions</label>'+seg('n',[[10,'10'],[15,'15'],[20,'20'],[30,'30']])+'</div>'+
   '<div class="field"><label>Mode de réponse</label>'+seg('mode',[['qcm','QCM · 4 choix'],['txt','Réponse tapée']])+'<p class="small" style="margin:6px 0 0">En réponse tapée, les petites fautes et les accents sont tolérés. Certaines questions restent en QCM.</p></div>'+
   '<div class="field"><label>Temps par question</label>'+seg('dur',[[10,'10 s'],[15,'15 s'],[20,'20 s'],[30,'30 s']])+'</div>'+
@@ -556,9 +694,19 @@ function onIn(d){
   else if(d.type==='ans'&&d.i===G.i)record(id,d.v,Number(d.ms)||0);
   else if(d.type==='bye'&&G.ph==='lobby'&&G.sc[id]){delete G.sc[id];push(1)}
 }
+const qkey=q=>q.t+'|'+(q.q||(q.f?'f:'+q.f:q.s?'s:'+q.s:'e:'+q.e));
+function seenMap(){try{return JSON.parse(store?.getItem('msq-seen')||'{}')||{}}catch(e){return {}}}
+function seenPct(t){const m=seenMap(),qs=BANK.filter(q=>q.t===t);return qs.length?Math.round(100*qs.filter(q=>m[qkey(q)]).length/qs.length):0}
 function startGame(){
-  const pool=shuf(BANK.map((q,i)=>i).filter(i=>S.cfg.th.includes(BANK[i].t)));
-  G.qids=pool.slice(0,S.cfg.n);G.i=-1;G.mode=S.cfg.mode;G.dur=S.cfg.dur;
+  const m=seenMap();
+  const ids=BANK.map((q,i)=>i).filter(i=>S.cfg.th.includes(BANK[i].t));
+  // les questions jamais jouées d'abord, puis les moins jouées, puis les plus anciennes ; au hasard à égalité
+  const pool=shuf(ids).sort((a,b)=>{const x=m[qkey(BANK[a])],y=m[qkey(BANK[b])];return (x?x[0]:0)-(y?y[0]:0)||(x?x[1]:0)-(y?y[1]:0)});
+  const pick=pool.slice(0,S.cfg.n);
+  // on mélange les thèmes pour éviter 3 questions du même type d'affilée
+  G.qids=shuf(pick);
+  const now=Date.now();for(const i of pick){const k=qkey(BANK[i]);const v=m[k]||[0,0];m[k]=[v[0]+1,now]}
+  try{store?.setItem('msq-seen',JSON.stringify(m))}catch(e){}G.i=-1;G.mode=S.cfg.mode;G.dur=S.cfg.dur;
   for(const x of Object.values(G.sc)){x.score=0;x.lp=0;x.lo=false;x.rc=0}
   G.bad=[];G.prev={};
   next();
@@ -710,6 +858,7 @@ document.addEventListener('click',e=>{
   else if(a==='solo')solo();
   else if(a==='home')goHome();
   else if(a==='reload')location.reload();
+  else if(a==='resetseen'){try{store?.removeItem('msq-seen')}catch(e){}render(true)}
   else if(a==='start'){startGame()}
   else if(a==='skip'){if(G.ph==='q')reveal();else if(G.ph==='rev')next()}
   else if(a==='again'){G.ph='lobby';G.i=-1;G.qids=[];G.ans={};S.myAns=null;push(1);render(true)}
